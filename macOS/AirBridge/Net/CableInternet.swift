@@ -65,23 +65,23 @@ nonisolated enum CableNet {
     }
 
     /// Every network service macOS knows, with the hardware port behind it, in the system's own order.
+    ///
+    /// `networksetup -listnetworkserviceorder` prints the services as pairs of lines:
+    ///     (1) Wi-Fi
+    ///     (Hardware Port: Wi-Fi, Device: en0)
     static func serviceList() -> [Service] {
         let order = run("/usr/sbin/networksetup", ["-listnetworkserviceorder"]).text
         var list: [Service] = []
         var name: String?
         for line in order.split(whereSeparator: \.isNewline).map(String.init) {
-            guard line.hasPrefix("("), let r = line.range(of: ") ") else { continue }
-            let body = String(line[r.upperBound...]).trimmingCharacters(in: CharacterSet(charactersIn: ")"))
-            if body.hasPrefix("Hardware Port: ") {
+            guard line.hasPrefix("(") else { continue }
+            if line.hasPrefix("(Hardware Port:") {
+                let body = String(line.dropFirst("(Hardware Port: ".count).dropLast())
                 let parts = body.components(separatedBy: ", Device: ")
-                if let name, parts.count == 2 {
-                    list.append(Service(name: name,
-                                        port: String(parts[0].dropFirst("Hardware Port: ".count)),
-                                        device: parts[1]))
-                }
-            } else {
-                name = body
+                if let name, parts.count == 2 { list.append(Service(name: name, port: parts[0], device: parts[1])) }
+                continue
             }
+            if let r = line.range(of: ") ") { name = String(line[r.upperBound...]) }
         }
         return list
     }
