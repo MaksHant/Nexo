@@ -12,7 +12,7 @@ namespace AirBridge.Net
     public sealed record DiscoveredHost(string Id, string Name, string Plat, int Port, IReadOnlyList<IPAddress> Addresses, DateTime LastSeen);
 
     /// <summary>
-    /// mDNS advertise + browse for _airbridge._tcp (§2.3) using one Makaretu MulticastService.
+    /// mDNS advertise + browse for _nexo._tcp (§2.3) using one Makaretu MulticastService.
     /// The service is recreated on network changes so advertised A records track the current addresses.
     /// </summary>
     public sealed class Discovery : IDisposable
