@@ -792,7 +792,7 @@ struct MenuView: View {
                 .padding(.horizontal, -Theme.sm)
             }
 
-            Divider()
+            Rectangle().fill(Theme.gradient.opacity(0.35)).frame(height: 1)
 
             VStack(alignment: .leading, spacing: 0) {
                 Button { SettingsWindow.shared.show() } label: {
