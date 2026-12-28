@@ -30,9 +30,9 @@ BEAM_B = (0x2A, 0x78, 0xFF)        # the right beam: blue
 
 CORNER = 0.225                     # squircle radius, in a 0..1 square
 # Three stars: two at the bottom, one up top — the corners of an A.
-STARS = [(0.252, 0.738, 0.124), (0.748, 0.738, 0.124), (0.50, 0.252, 0.124)]
+STARS = [(0.262, 0.780, 0.130), (0.738, 0.780, 0.130), (0.50, 0.200, 0.130)]
 # The beams between them.
-BEAMS = [((0.252, 0.738), (0.50, 0.252)), ((0.50, 0.252), (0.748, 0.738))]
+BEAMS = [((0.262, 0.780), (0.50, 0.200)), ((0.50, 0.200), (0.738, 0.780))]
 BEAM_CORE = 0.007                  # half thickness of the bright core of a beam
 BEAM_GLOW = 0.042                  # how far the light of a beam reaches
 
