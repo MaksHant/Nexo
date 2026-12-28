@@ -6,12 +6,12 @@
       <stop offset="1" stop-color="#04060A"/>
     </linearGradient>
     <linearGradient id="beamL" x1="276" y1="737" x2="512" y2="276" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#5FF3FF"/>
-      <stop offset="1" stop-color="#3E8BFF"/>
+      <stop offset="0" stop-color="#3EE7C8"/>
+      <stop offset="1" stop-color="#2E9BFF"/>
     </linearGradient>
     <linearGradient id="beamR" x1="512" y1="276" x2="748" y2="737" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#5FF3FF"/>
-      <stop offset="1" stop-color="#3E8BFF"/>
+      <stop offset="0" stop-color="#3EE7C8"/>
+      <stop offset="1" stop-color="#2E9BFF"/>
     </linearGradient>
     <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
       <feGaussianBlur stdDeviation="18"/>
