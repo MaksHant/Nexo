@@ -315,6 +315,20 @@ final class RelayAuto {
     }
 }
 
+/// A text field that sits on the sky like the cards do: tinted glass, not the system's white (or black) box.
+extension View {
+    func skyField() -> some View {
+        self
+            .textFieldStyle(.plain)
+            .font(.caption)
+            .padding(.horizontal, 8)
+            .padding(.vertical, 6)
+            .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(Theme.card))
+            .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous)
+                .strokeBorder(Color.primary.opacity(0.12), lineWidth: 1))
+    }
+}
+
 /// Settings › "my server": its address, its key and the switch. Few lines, because the rest is automatic.
 struct RelaySettingsSection: View {
     @AppStorage(Relay.addressKey) private var address = ""
