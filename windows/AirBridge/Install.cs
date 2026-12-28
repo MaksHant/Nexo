@@ -200,7 +200,7 @@ namespace AirBridge
         private static void RegisterUninstall()
         {
             using var k = Registry.CurrentUser.CreateSubKey(UninstallKey);
-            k.SetValue("DisplayName", "Nexo");
+            k.SetValue("DisplayName", "Nexo Astra");
             k.SetValue("DisplayVersion", MyVersion.ToString(3));
             k.SetValue("Publisher", "Shazan Zaidi");
             k.SetValue("DisplayIcon", Exe);
