@@ -21,8 +21,8 @@
     <line x1="276" y1="737" x2="512" y2="276" stroke="#3EE7C8" stroke-width="54" stroke-linecap="round"/>
     <line x1="512" y1="276" x2="748" y2="737" stroke="#2E9BFF" stroke-width="54" stroke-linecap="round"/>
   </g>
-  <line x1="276" y1="737" x2="512" y2="276" stroke="url(#beamL)" stroke-width="23" stroke-linecap="round"/>
-  <line x1="512" y1="276" x2="748" y2="737" stroke="url(#beamR)" stroke-width="23" stroke-linecap="round"/>
+  <line x1="276" y1="737" x2="512" y2="276" stroke="url(#beam)" stroke-width="23" stroke-linecap="round"/>
+  <line x1="512" y1="276" x2="748" y2="737" stroke="url(#beam)" stroke-width="23" stroke-linecap="round"/>
 
   <!-- three four-pointed stars -->
   <g fill="#FFFFFF" filter="url(#glow)" opacity="0.8">
