@@ -12,6 +12,14 @@ enum AppearanceMode: String, CaseIterable, Identifiable {
         case .dark: tr("Dark")
         }
     }
+
+    var icon: String {
+        switch self {
+        case .system: "circle.lefthalf.filled"
+        case .light: "sun.max"
+        case .dark: "moon"
+        }
+    }
 }
 
 enum Appearance {
