@@ -65,8 +65,8 @@ def sample(u, v):
     # Light is collected in floats and added to the sky at the end.
     light = [0.0, 0.0, 0.0]
 
-    # One gradient for the whole letter: green at the left star, blue at the right one, blending through the top.
-    t = (u - 0.27) / (0.73 - 0.27)
+    # Each beam has its own sweep: green at the bottom, blue at the top (the same on both, so the A reads as one).
+    t = (0.72 - v) / (0.72 - 0.27)
     c = mix(BEAM_A, BEAM_B, 0.0 if t < 0 else 1.0 if t > 1 else t)
     for a, b in BEAMS:
         d, h = sd_segment(u, v, a, b)
