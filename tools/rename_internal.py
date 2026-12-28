@@ -143,21 +143,18 @@ def git(*args, quiet=False):
 def left_overs():
     """Where AirBridge still is after the run: it should only be the protected spots."""
     found = []
-    for dirpath, dirnames, filenames in os.walk(ROOT):
-        dirnames[:] = [d for d in dirnames if d != ".git"]
-        for name in filenames:
-            p = Path(dirpath) / name
-            if skipped(p.relative_to(ROOT)):
-                continue
-            text = read_text(p)
-            if text is None:
-                continue
-            bare = text
-            for token in PROTECT:
-                bare = bare.replace(token, "")
-            hits = bare.count("AirBridge") + bare.count("airbridge") + bare.count("AIRBRIDGE")
-            if hits:
-                found.append((p.relative_to(ROOT), hits))
+    for p in tracked():
+        if not p.exists() or skipped(p.relative_to(ROOT)):
+            continue
+        text = read_text(p)
+        if text is None:
+            continue
+        bare = text
+        for token in PROTECT:
+            bare = bare.replace(token, "")
+        hits = bare.count("AirBridge") + bare.count("airbridge") + bare.count("AIRBRIDGE")
+        if hits:
+            found.append((p.relative_to(ROOT), hits))
     return found
 
 
