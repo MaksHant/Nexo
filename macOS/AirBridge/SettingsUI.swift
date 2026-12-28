@@ -391,7 +391,9 @@ struct SettingsView: View {
                 }
             }
             .buttonStyle(MenuRowButtonStyle())
-            .padding(Theme.md)
+            .padding(.horizontal, Theme.md)
+            .padding(.bottom, Theme.md)
+            .padding(.top, 34)          // room for the traffic lights now that the title bar is gone
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .background(PanelBackdrop())
