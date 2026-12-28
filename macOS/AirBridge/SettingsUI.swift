@@ -342,6 +342,9 @@ struct RelaySettingsSection: View {
             Divider().padding(.vertical, Theme.xs)
             SendHotkeyRow()
         }
+        .padding(.vertical, 6)
+        .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Color.primary.opacity(0.09)))
+        .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(Color.primary.opacity(0.10), lineWidth: 1))
         .fixedSize(horizontal: false, vertical: true)
     }
 }
