@@ -86,13 +86,15 @@ def sample(u, v):
         # A four-pointed star: the astroid |x|^½ + |y|^½ = 1, which is a diamond with concave sides.
         s = math.sqrt(abs(dx)) + math.sqrt(abs(dy))
         if s < 1.0:
+            # An opaque star: the light of the beams behind it must not show through.
             k = 1.0 - 0.35 * s
             for i in range(3):
-                light[i] += STAR[i] * k * 0.97
-        # A tighter, weaker halo: a wide white glow on top of a blue beam turns it turquoise.
-        g = math.exp(-(dx * dx + dy * dy) / 0.5) * 0.22
-        for i in range(3):
-            light[i] += STAR[i] * g
+                light[i] = STAR[i] * k * 0.97
+        else:
+            # A tighter, weaker halo: a wide white glow on top of a blue beam turns it turquoise.
+            g = math.exp(-(dx * dx + dy * dy) / 0.5) * 0.22
+            for i in range(3):
+                light[i] += STAR[i] * g
 
     r8 = min(255, int(base[0] + light[0] + 0.5))
     g8 = min(255, int(base[1] + light[1] + 0.5))
