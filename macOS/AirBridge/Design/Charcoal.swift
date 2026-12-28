@@ -30,8 +30,8 @@ enum Ink {
     static var gradient: LinearGradient {
         LinearGradient(colors: [neon, neonBlue], startPoint: .topLeading, endPoint: .bottomTrailing)
     }
-    /// The light a switched-on thing throws around itself.
-    static var glow: Color { neon.opacity(dark ? 0.35 : 0.0) }
+    /// Nothing glows here.
+    static var glow: Color { .clear }
 
     /// Device groups, by lightness.
     static let mac = dyn(0xE6F6FF, 0x27272A)
