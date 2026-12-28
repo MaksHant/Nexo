@@ -35,7 +35,7 @@ struct PanelBackdrop: View {
                         let big = i % 9 == 0                      // every ninth one is a proper little star
                         if big {
                             let r = 3.0 + 2.5 * rnd(i, 5)
-                            context.fill(star(at: CGPoint(x: x, y: y), radius: r), with: .color(ink.opacity(alpha)))
+                            context.fill(astroid(at: CGPoint(x: x, y: y), radius: r), with: .color(ink.opacity(alpha)))
                         } else {
                             let r = 0.5 + 0.9 * rnd(i, 5)
                             context.fill(Path(ellipseIn: CGRect(x: x - r, y: y - r, width: r * 2, height: r * 2)),
