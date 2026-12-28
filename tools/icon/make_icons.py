@@ -33,8 +33,8 @@ CORNER = 0.225                     # squircle radius, in a 0..1 square
 STARS = [(0.27, 0.72, 0.105), (0.73, 0.72, 0.090), (0.50, 0.27, 0.125)]
 # The beams between them.
 BEAMS = [((0.27, 0.72), (0.50, 0.27)), ((0.50, 0.27), (0.73, 0.72))]
-BEAM_CORE = 0.011                  # half thickness of the bright core of a beam
-BEAM_GLOW = 0.055                  # how far the light of a beam reaches
+BEAM_CORE = 0.007                  # half thickness of the bright core of a beam
+BEAM_GLOW = 0.042                  # how far the light of a beam reaches
 
 
 def mix(a, b, t):
