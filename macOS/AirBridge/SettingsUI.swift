@@ -502,10 +502,8 @@ nonisolated enum Cable {
     }
 }
 
-/// The switch in Settings › General: a phone on the other end of a USB cable. While it is on, this Mac looks for
-/// that phone and takes both roads over the cable at once - the AirBridge channel itself (clipboard, files, the
-/// screen, input) and, when the Mac has no internet of its own, the phone's internet as well. The phone needs
-/// nothing but "USB debugging" allowed: AirBridge there already listens for a computer.
+/// The switch in Settings › General. While it is on, this Mac looks for a phone on the other end of a USB cable:
+/// the phone needs nothing but "USB debugging" allowed, AirBridge there already listens for a computer.
 @MainActor
 final class CableLink {
     static let shared = CableLink()
@@ -520,11 +518,10 @@ final class CableLink {
 
     var isOn: Bool { UserDefaults.standard.bool(forKey: Cable.onKey) }
 
-    /// Called when the app starts: the switch is remembered, the pipes are not.
+    /// Called when the app starts: the switch is remembered, the pipe is not.
     func resumeIfOn() {
-        guard isOn else { return }
-        if timer == nil { start() }
-        CableInternet.shared.setEnabled(true)
+        guard isOn, timer == nil else { return }
+        start()
     }
 
     func setOn(_ on: Bool) {
@@ -545,7 +542,6 @@ final class CableLink {
         timer?.invalidate()
         timer = nil
         setStatus(nil)
-        CableInternet.shared.setEnabled(false)
         Task { await drop() }
     }
 
@@ -564,7 +560,6 @@ final class CableLink {
         let found = Cable.parseDevices(list.text)
         guard let serial = found.ready.first else {
             PeerManager.shared.dropCable()
-            CableInternet.shared.setEnabled(false)   // no phone, no internet through it either
             setStatus(found.waiting ? tr("Allow USB debugging on the phone") : tr("No phone on the cable"))
             return
         }
@@ -580,12 +575,9 @@ final class CableLink {
             pipe = (serial, local)
             setStatus(nil)
             PeerManager.shared.joinCable(port: local)
-            // The same cable, the same phone: the internet comes with it (unless the Mac has its own).
-            CableInternet.shared.setEnabled(true)
             return
         }
         PeerManager.shared.dropCable()
-        CableInternet.shared.setEnabled(false)
         setStatus(tr("No phone on the cable"))
     }
 
