@@ -406,6 +406,7 @@ struct SettingsView: View {
                              hint: tr("Hide their cards after 5 seconds"), isOn: $autoHideCards)
                 .onChange(of: autoHideCards) { TransferHUD.shared.settingsChanged() }
             TransferCornerRow()
+            AppearanceRow()
             SettingToggleRow(icon: "arrow.down.circle", title: tr("Tell me about new versions"),
                              hint: tr("Looks when Nexo starts. Nothing about you or this Mac is sent"), isOn: $updateCheck)
                 .onChange(of: updateCheck) { updateCheck ? Updater.shared.look() : Updater.shared.later() }
