@@ -8,11 +8,11 @@ over the one you have.
 
 | | Download |
 |---|---|
-| **Android** (phones and TVs) | [Nexo-Android.apk](https://github.com/ShazanZaidii/Nexo/releases/latest/download/Nexo-Android.apk) |
-| **Windows** | [Nexo-Windows-x64.exe](https://github.com/ShazanZaidii/Nexo/releases/latest/download/Nexo-Windows-x64.exe) · Snapdragon: [ARM64](https://github.com/ShazanZaidii/Nexo/releases/latest/download/Nexo-Windows-ARM64.exe) |
-| **Mac** | [Nexo-macOS.dmg](https://github.com/ShazanZaidii/Nexo/releases/latest/download/Nexo-macOS.dmg) |
-| **Linux** | [x86_64](https://github.com/ShazanZaidii/Nexo/releases/latest/download/Nexo-Linux-x86_64.AppImage) · [ARM64](https://github.com/ShazanZaidii/Nexo/releases/latest/download/Nexo-Linux-aarch64.AppImage) |
-| **iPhone** (sideload) | [Nexo-iOS-unsigned.ipa](https://github.com/ShazanZaidii/Nexo/releases/latest/download/Nexo-iOS-unsigned.ipa) |
+| **Android** (phones and TVs) | [Nexo-Android.apk](https://github.com/MaksHant/Nexo/releases/latest/download/Nexo-Android.apk) |
+| **Windows** | [Nexo-Windows-x64.exe](https://github.com/MaksHant/Nexo/releases/latest/download/Nexo-Windows-x64.exe) · Snapdragon: [ARM64](https://github.com/MaksHant/Nexo/releases/latest/download/Nexo-Windows-ARM64.exe) |
+| **Mac** | [Nexo-macOS.dmg](https://github.com/MaksHant/Nexo/releases/latest/download/Nexo-macOS.dmg) |
+| **Linux** | [x86_64](https://github.com/MaksHant/Nexo/releases/latest/download/Nexo-Linux-x86_64.AppImage) · [ARM64](https://github.com/MaksHant/Nexo/releases/latest/download/Nexo-Linux-aarch64.AppImage) |
+| **iPhone** (sideload) | [Nexo-iOS-unsigned.ipa](https://github.com/MaksHant/Nexo/releases/latest/download/Nexo-iOS-unsigned.ipa) |
 
 ## Fixes
 
