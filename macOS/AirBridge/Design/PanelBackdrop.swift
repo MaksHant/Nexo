@@ -71,9 +71,12 @@ struct PanelTitleTile: View {
                 .fill(Color.primary.opacity(0.12))
                 .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous)
                     .strokeBorder(Color.primary.opacity(0.18), lineWidth: 1))
-            // The star of the Astra icon (three of them at icon size; one reads best in this little tile).
-            Image(systemName: "sparkle")
-                .font(.system(size: 17, weight: .semibold))
+            // The very sign the menu bar shows (two dots and the beam), not a symbol of its own.
+            Image("MenuBarIcon")
+                .renderingMode(.template)
+                .resizable()
+                .interpolation(.high)
+                .frame(width: 18, height: 18)
                 .foregroundStyle(.primary)
         }
         .frame(width: 34, height: 34)
