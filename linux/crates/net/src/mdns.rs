@@ -1,4 +1,4 @@
-//! §2.3: advertise this host as `_airbridge._tcp` with TXT `v`, `id`, `name`, `plat`.
+//! §2.3: advertise this host as `_nexo._tcp` with TXT `v`, `id`, `name`, `plat`.
 
 use protocol::consts::{PLATFORM, SERVICE_TYPE};
 use mdns_sd::{ServiceDaemon, ServiceInfo};
