@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Puts the generated Nexo icon where each app reads it.
+"""Puts the generated Nexo icon where each app reads it, and the one the README shows.
 
     python3 tools/icon/make_icons.py && python3 tools/icon/install_icons.py
 
+docs/nexo-icon.png              the picture at the top of README.md (the old banner is removed)
 macOS   Assets.xcassets/AppIcon.appiconset/{16,32,64,128,256,512,1024}.png
 Android mipmap-<density>/ic_launcher.png and ic_launcher_round.png (the old .webp files and the adaptive-icon
         XMLs go, so the launcher shows this icon as it is)
@@ -31,7 +32,17 @@ def copy_once(from_path, to_path):
     print("  ", os.path.relpath(to_path, ROOT))
 
 
+def remove(path):
+    if os.path.exists(path):
+        os.remove(path)
+        print("  ", os.path.relpath(path, ROOT), "(removed)")
+
+
 def main():
+    print("README:")
+    copy_once(src("icon_1024.png"), os.path.join(ROOT, "docs/nexo-icon.png"))
+    remove(os.path.join(ROOT, "docs/airbridge.jpg"))      # the old banner, with the old name on it
+
     print("macOS:")
     mac = os.path.join(ROOT, "macOS/AirBridge/Assets.xcassets/AppIcon.appiconset")
     for name, size in (("16.png", "icon_16x16.png"), ("32.png", "icon_32x32.png"),
@@ -46,9 +57,7 @@ def main():
         folder = os.path.join(res, f"mipmap-{density}")
         for old in ("ic_launcher.webp", "ic_launcher_round.webp", "ic_launcher_foreground.webp",
                     "ic_launcher.png", "ic_launcher_round.png"):
-            p = os.path.join(folder, old)
-            if os.path.exists(p):
-                os.remove(p)
+            remove(os.path.join(folder, old))
         copy_once(src("android", f"ic_launcher-{density}.png"), os.path.join(folder, "ic_launcher.png"))
         copy_once(src("android", f"ic_launcher_round-{density}.png"), os.path.join(folder, "ic_launcher_round.png"))
     # The adaptive icons point at a foreground we no longer ship: the plain PNG above takes their place.
@@ -56,8 +65,7 @@ def main():
     if os.path.isdir(anydpi):
         for f in os.listdir(anydpi):
             if f.startswith("ic_launcher"):
-                os.remove(os.path.join(anydpi, f))
-                print("  ", os.path.relpath(os.path.join(anydpi, f), ROOT), "(removed)")
+                remove(os.path.join(anydpi, f))
 
     print("Windows:")
     copy_once(src("icon.ico"), os.path.join(ROOT, "windows/AirBridge/icon.ico"))
