@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
-  <!-- Nexo icon, variant bridge: an arch with a dot at each end (the two devices it joins).
+  <!-- Nexo icon, variant bridge: an arch (red into blue) with a dot at each end - the two devices it joins.
        Same shapes as tools/icon/make_icons.py -->
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
@@ -7,13 +7,13 @@
       <stop offset="1" stop-color="#090A0E"/>
     </linearGradient>
     <linearGradient id="arch" x1="251" y1="671" x2="773" y2="671" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#3EE7C8"/>
+      <stop offset="0" stop-color="#FF4B5E"/>
       <stop offset="1" stop-color="#2E9BFF"/>
     </linearGradient>
   </defs>
 
   <rect x="0" y="0" width="1024" height="1024" rx="230" fill="url(#bg)"/>
-  <path d="M 251 671 A 261 261 0 0 1 773 671" fill="none" stroke="url(#arch)" stroke-width="98" stroke-linecap="round"/>
-  <circle cx="251" cy="671" r="84" fill="#3EE7C8"/>
-  <circle cx="773" cy="671" r="84" fill="#2E9BFF"/>
+  <path d="M 251 671 A 261 261 0 0 1 773 671" fill="none" stroke="url(#arch)" stroke-width="74" stroke-linecap="round"/>
+  <circle cx="251" cy="671" r="100" fill="#FF4B5E"/>
+  <circle cx="773" cy="671" r="100" fill="#2E9BFF"/>
 </svg>
