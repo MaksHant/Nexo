@@ -3,11 +3,11 @@
    make_list.py <version> <folder with the downloads> <what's new, a sentence or two>"""
 import hashlib, json, os, sys
 
-BASE = "https://github.com/ShazanZaidii/AirBridge/releases/download/v{}/"
+BASE = "https://github.com/MaksHant/Nexo/releases/download/v{}/"
 FILES = {
-    "android": "AirBridge-Android.apk", "macos": "AirBridge-macOS.dmg",
-    "windows-x64": "AirBridge-Windows-x64.exe", "windows-arm64": "AirBridge-Windows-ARM64.exe",
-    "linux-x86_64": "AirBridge-Linux-x86_64.AppImage", "linux-aarch64": "AirBridge-Linux-aarch64.AppImage",
+    "android": "Nexo-Android.apk", "macos": "Nexo-macOS.dmg",
+    "windows-x64": "Nexo-Windows-x64.exe", "windows-arm64": "Nexo-Windows-ARM64.exe",
+    "linux-x86_64": "Nexo-Linux-x86_64.AppImage", "linux-aarch64": "Nexo-Linux-aarch64.AppImage",
 }
 version, folder, notes = sys.argv[1:4]
 files = {}
