@@ -10,7 +10,8 @@ Writes into tools/icon/out/:
     android/ic_launcher-<density>.png and ic_launcher_round-<density>.png
     linux/nexo-<size>.png
 
-The design (variant "узел"): a dark rounded square, two dots — two devices — joined by one line.
+The design (variant N): a dark rounded square with the letter N — the two uprights are the two devices, the
+diagonal is the link between them.
 """
 import math
 import os
@@ -24,14 +25,15 @@ OUT = os.path.join(HERE, "out")
 # ---- the design ----
 BG_TOP = (0x1B, 0x1F, 0x2A)
 BG_BOTTOM = (0x09, 0x0A, 0x0E)
-ACCENT_A = (0x3E, 0xE7, 0xC8)      # teal, the bottom-left device
-ACCENT_B = (0x2E, 0x9B, 0xFF)      # blue, the top-right device
+ACCENT_A = (0x3E, 0xE7, 0xC8)      # teal: the left device
+ACCENT_B = (0x2E, 0x9B, 0xFF)      # blue: the right device
 
 CORNER = 0.225                     # squircle radius, in a 0..1 square
-DOT_R = 0.105
-LINE_HW = 0.030                    # half thickness of the line
-C1 = (0.335, 0.675)                # bottom-left dot
-C2 = (0.665, 0.325)                # top-right dot
+UP_HW = 0.047                      # half thickness of the two uprights
+DIAG_HW = 0.040                    # half thickness of the diagonal
+LEFT_A, LEFT_B = (0.335, 0.255), (0.335, 0.745)
+RIGHT_A, RIGHT_B = (0.665, 0.255), (0.665, 0.745)
+DIAG_A, DIAG_B = (0.335, 0.255), (0.665, 0.745)
 
 
 def mix(a, b, t):
@@ -57,13 +59,16 @@ def sample(u, v):
     """Colour and alpha (0 or 255) of one point, in 0..1 coordinates."""
     if sd_round_rect(u, v, 0.5, 0.5, CORNER) > 0:
         return (0, 0, 0, 0)
-    col = mix(BG_TOP, BG_BOTTOM, v)                    # background, a soft vertical gradient
-    d, h = sd_segment(u, v, C1, C2)
-    if d < LINE_HW:
-        col = mix(ACCENT_A, ACCENT_B, h)               # the line between the two devices
-    for cx, cy, t in ((C1[0], C1[1], 0.0), (C2[0], C2[1], 1.0)):
-        if math.hypot(u - cx, v - cy) < DOT_R:
-            col = mix(ACCENT_A, ACCENT_B, t)
+    col = mix(BG_TOP, BG_BOTTOM, v)                    # background: a soft vertical gradient
+    d, _ = sd_segment(u, v, LEFT_A, LEFT_B)            # left upright: the first device
+    if d < UP_HW:
+        col = ACCENT_A
+    d, _ = sd_segment(u, v, RIGHT_A, RIGHT_B)          # right upright: the second device
+    if d < UP_HW:
+        col = ACCENT_B
+    d, h = sd_segment(u, v, DIAG_A, DIAG_B)            # the link between them
+    if d < DIAG_HW:
+        col = mix(ACCENT_A, ACCENT_B, h)
     return (col[0], col[1], col[2], 255)
 
 
@@ -150,7 +155,6 @@ def circle_mask(rows, size):
         row = bytearray()
         for x in range(size):
             i = x * 4
-            # four samples inside the pixel, so the round edge is smooth
             inside = 0
             for sy in (0.25, 0.75):
                 for sx in (0.25, 0.75):
@@ -200,7 +204,6 @@ def main():
             cache[size] = shrink(master, 1024, size)
         return cache[size]
 
-    # macOS: a .iconset folder, then iconutil turns it into AppIcon.icns
     for name, size in (("icon_16x16.png", 16), ("icon_16x16@2x.png", 32),
                        ("icon_32x32.png", 32), ("icon_32x32@2x.png", 64),
                        ("icon_128x128.png", 128), ("icon_128x128@2x.png", 256),
@@ -214,7 +217,6 @@ def main():
     except Exception as e:                              # not a Mac, or no iconutil
         print("no iconutil, skipped AppIcon.icns:", e)
 
-    # Windows
     ico_parts = []
     for size in (16, 24, 32, 48, 64, 128, 256):
         p = os.path.join(OUT, f"win_{size}.png")
@@ -224,14 +226,12 @@ def main():
     write_ico(os.path.join(OUT, "icon.ico"), ico_parts)
     print("wrote icon.ico")
 
-    # Android launcher icons (square + round)
     for name, size in (("mdpi", 48), ("hdpi", 72), ("xhdpi", 96), ("xxhdpi", 144), ("xxxhdpi", 192)):
         write_png(os.path.join(OUT, "android", f"ic_launcher-{name}.png"), size, get(size))
         write_png(os.path.join(OUT, "android", f"ic_launcher_round-{name}.png"), size,
                   circle_mask(get(size), size))
     print("wrote android/…")
 
-    # Linux
     for size in (16, 24, 32, 48, 64, 128, 256, 512):
         write_png(os.path.join(OUT, "linux", f"nexo-{size}.png"), size, get(size))
     print("wrote linux/…")
