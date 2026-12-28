@@ -38,7 +38,7 @@ struct PanelBackdrop: View {
                 Canvas { context, size in
                     let t = timeline.date.timeIntervalSinceReferenceDate
                     // In the light theme the stars are soft sky-blue, not dark dots (dark ones read as dirt).
-                    let ink = scheme == .dark ? Color.white : Color(red: 0.46, green: 0.78, blue: 0.62)
+                    let ink = scheme == .dark ? Color.white : Color(red: 0.30, green: 0.70, blue: 0.52)
                     for i in 0..<64 {
                         // They stand still — only a hair of drift, so the sky does not look frozen.
                         let x = (rnd(i, 2) + sin(t * 0.15 + rnd(i, 8) * 6.283) * 0.004) * size.width
