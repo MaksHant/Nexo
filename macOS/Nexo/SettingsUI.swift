@@ -323,7 +323,7 @@ extension View {
             .font(.caption)
             .controlSize(.small)
             .padding(.horizontal, 8)
-            .padding(.vertical, 2)
+            .frame(height: 24)
             .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(Theme.card))
             .overlay(RoundedRectangle(cornerRadius: 7, style: .continuous)
                 .strokeBorder(Color.primary.opacity(0.12), lineWidth: 1))
