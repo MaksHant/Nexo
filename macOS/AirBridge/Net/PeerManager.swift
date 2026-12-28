@@ -83,9 +83,6 @@ nonisolated final class PeerManager: PeerTransport, @unchecked Sendable {
             startPathMonitor()
             publishUI()
         }
-        // The cable switch lives in Settings, but the pipe over the cable is the network half's business: pick it
-        // up again with the app, not with the settings window.
-        onMain { CableLink.shared.resumeIfOn() }
     }
 
     /// Best-effort `bye` to everyone before the app exits.
@@ -323,42 +320,6 @@ nonisolated final class PeerManager: PeerTransport, @unchecked Sendable {
     /// True when this device is connected to us through the relay right now (not over the local network).
     private func throughRelay(_ id: String) -> Bool { ready[id]?.ws.transport is RelayTransport }
 
-    // MARK: Cable (a phone on the other end of a USB cable, reached through adb forward)
-
-    /// The phone on the cable: adb carries a port of this Mac over the cable to the port AirBridge listens on in
-    /// the phone, so we dial 127.0.0.1 exactly like a device on this network. `pairing` is for the second
-    /// attempt: a phone that does not know this Mac yet gets the 6 digits on both screens.
-    func joinCable(port: UInt16, pairing: Bool = false) {
-        queue.async { [weak self] in
-            guard let self else { return }
-            let ws = WebSocket(transport: CableTransport(port: port), role: .client, queue: self.queue)
-            let s = Session(ws: ws, role: .client, queue: self.queue, manager: self,
-                            expectedPeerId: nil, pairing: pairing ? .confirm : nil)
-            self.pending[ObjectIdentifier(s)] = s
-            s.start()
-        }
-    }
-
-    /// True while a cable session is up or still being set up (a pairing code may be on screen): the cable driver
-    /// then leaves the pipe alone instead of dialling the phone again every few seconds.
-    func cableBusy() -> Bool {
-        queue.sync {
-            pending.values.contains { $0.ws.transport is CableTransport } || ready.values.contains { $0.ws.transport is CableTransport }
-        }
-    }
-
-    /// The cable was unplugged or the switch went off: everything that came through it is closed, and the phone
-    /// is back to the local network as soon as it shows up there.
-    func dropCable() {
-        queue.async { [self] in
-            for s in Array(pending.values) where s.ws.transport is CableTransport { s.close(bye: nil) }
-            for s in Array(ready.values) where s.ws.transport is CableTransport { s.close(bye: nil) }
-        }
-    }
-
-    /// True when this device is connected to us over the cable right now.
-    private func throughCable(_ id: String) -> Bool { ready[id]?.ws.transport is CableTransport }
-
     fileprivate func track(_ s: Session) { pending[ObjectIdentifier(s)] = s }
 
     func sessionReady(_ s: Session) {
@@ -368,9 +329,7 @@ nonisolated final class PeerManager: PeerTransport, @unchecked Sendable {
         if s.role == .client {
             var ids = outboundIds
             if !ids.contains(s.peerId) { ids.append(s.peerId); outboundIds = ids }
-            // A cable session's address is 127.0.0.1, which says nothing about where the phone is on Wi-Fi: the
-            // address remembered for it stays the one the local network gave it.
-            if let a = s.remoteAddress, !(s.ws.transport is CableTransport) { setLastAddress(s.peerId, "\(a.host)|\(a.port)") }
+            if let a = s.remoteAddress { setLastAddress(s.peerId, "\(a.host)|\(a.port)") }
         }
         connectors[s.peerId]?.sessionReady(s)
         tidyOlderEntries(for: s)
@@ -432,11 +391,6 @@ nonisolated final class PeerManager: PeerTransport, @unchecked Sendable {
     func sessionClosed(_ s: Session, wasReady: Bool) {
         pending[ObjectIdentifier(s)] = nil
         let id = s.expectedPeerId ?? s.peerId
-        // A phone on the cable that does not know this Mac yet: pair the way the cable can, with the 6 digits on
-        // both screens. (There is no QR code to scan: a code needs an address on a network, and the cable has none.)
-        if let cable = s.ws.transport as? CableTransport, !wasReady, s.clientOutcome == .needsPairing {
-            joinCable(port: cable.port, pairing: true)
-        }
         if !s.peerId.isEmpty, ready[s.peerId] === s {
             ready[s.peerId] = nil
             publishPeers()
@@ -587,8 +541,7 @@ nonisolated final class PeerManager: PeerTransport, @unchecked Sendable {
             // traffic takes: one that goes through the relay says so next to the name, in one short word
             // so a long device name still fits the row.
             let relay = ready[p.id] != nil && throughRelay(p.id)
-            let cable = ready[p.id] != nil && throughCable(p.id)
-            let name = relay ? "\(p.name) · сервер" : cable ? "\(p.name) · \(tr("over the cable"))" : p.name
+            let name = relay ? "\(p.name) · сервер" : p.name
             return DeviceRow(id: p.id, name: name, plat: p.plat, connected: ready[p.id] != nil,
                              outbound: out.contains(p.id), status: ready[p.id] == nil ? connectors[p.id]?.status : nil)
         }.sorted { a, b in // connected ones first everywhere, then by name
