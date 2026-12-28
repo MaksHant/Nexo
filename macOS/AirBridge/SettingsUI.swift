@@ -158,17 +158,18 @@ struct SettingsTabs: View {
                     withAnimation(reduceMotion ? nil : .spring(response: 0.32, dampingFraction: 0.78)) { selection = t.rawValue }
                 } label: {
                     Text(t.title)
-                        .font(.caption.weight(on ? .semibold : .regular))
-                        .foregroundStyle(on ? Color(nsColor: .windowBackgroundColor) : .primary)
+                        .font(.caption.weight(on ? .semibold : .medium))
+                        .foregroundStyle(on ? Color.black.opacity(0.9) : Color.primary.opacity(0.85))
                         .frame(maxWidth: .infinity)
-                        .padding(.vertical, 5)
+                        .padding(.vertical, 6)
                         .background {
                             if on {
-                                Rectangle().fill(Color.primary)
+                                RoundedRectangle(cornerRadius: 8, style: .continuous)
+                                    .fill(Theme.accent)
                                     .matchedGeometryEffect(id: "tab", in: pill)
                             }
                         }
-                        .contentShape(Capsule())
+                        .contentShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
                 }
                 .buttonStyle(.plain)
                 .accessibilityAddTraits(on ? .isSelected : [])
