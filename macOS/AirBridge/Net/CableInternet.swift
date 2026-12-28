@@ -107,13 +107,6 @@ nonisolated enum CableNet {
         return serviceList().first { $0.device == device }?.name
     }
 
-    /// Where the proxy goes: on the service this Mac goes out through, or - when there is no network at all - on
-    /// the one that can be brought up without a network behind it (see `carrierService`).
-    static func proxyServices() -> [String] {
-        if let active = activeService() { return [active] }
-        return services()
-    }
-
     /// macOS takes proxy settings only from a service that has an address, and with no Wi-Fi in reach there is
     /// none. This Mac's Thunderbolt Bridge is up even with nothing plugged into it, so it gets an address for the
     /// time the cable is in use; on a machine without one, a service for the cable is made.
@@ -263,7 +256,7 @@ final class CableInternet {
     /// What we turned on, so it can be turned off again: the adb pipe and the services whose proxy we set.
     private var pipe: (serial: String, port: UInt16)?
     private var services: [String] = []
-    /// The service that was given an address to make macOS apply the proxy (no network around), if we did that.
+    /// The service whose address was changed to make macOS apply the proxy (no network around), if we did that.
     private var carrier: String?
     /// The Mac had internet of its own, so the phone's was not taken (said once, not every four seconds).
     private var idleBecauseOwnInternet = false
@@ -304,7 +297,7 @@ final class CableInternet {
         defer { busy = false }
 
         // Already working: the proxy is set and the phone answers.
-        if !services.isEmpty, await CableNet.detached({ CableNet.verify() == .ok }) { return }
+        if !services.isEmpty, await CableNet.detached({ CableNet.socksAlive() }) { return }
 
         await off()
 
@@ -335,13 +328,13 @@ final class CableInternet {
             return
         }
 
-        // No network at all: macOS takes proxies only from a service that has an address, so the Thunderbolt Bridge
-        // gets one (it is up even with nothing plugged in), and the proxy goes on it.
+        // No network at all: macOS takes proxy settings only from a service that has an address, and there is none.
+        // The Thunderbolt Bridge is up even with nothing plugged in, so the proxy goes on it.
         var targets = await CableNet.detached { CableNet.proxyServices() }
+        var carrierUsed: String?
         if await CableNet.detached({ CableNet.activeService() }) == nil,
            let bridge = await CableNet.detached({ CableNet.carrierService() }) {
-            await CableNet.detached { CableNet.setCarrierAddress(bridge, on: true) }
-            carrier = bridge
+            carrierUsed = bridge
             targets = [bridge]
         }
         guard !targets.isEmpty else {
@@ -361,20 +354,25 @@ final class CableInternet {
         }
         services = targets
 
-        // macOS applies the settings a moment later, and the address has to be in place before it takes the proxy:
-        // give it a few tries, re-applying the address and the proxy if it did not stick.
-        var verdict = await CableNet.detached { CableNet.verify() }
-        for attempt in 0..<6 where verdict != .ok {
-            if attempt == 2, let bridge = carrier {
-                await CableNet.detached { CableNet.setCarrierAddress(bridge, on: true) }
-                for svc in targets { _ = await CableNet.detached { CableNet.setProxy(svc, on: true) } }
+        // The proxy settings go in BEFORE the address: macOS reads a service's proxies at the moment the service
+        // becomes a connection, so a proxy set afterwards is simply not noticed.
+        if let bridge = carrierUsed {
+            carrier = bridge
+            await CableNet.detached { CableNet.setCarrierAddress(bridge, on: true) }
+            if await CableNet.detached({ CableNet.verify() }) == .notApplied {
+                // Sometimes the manual address is not taken; DHCP makes macOS give the interface an address of its
+                // own (169.254.x.x), which counts just the same.
+                await CableNet.detached { CableNet.setCarrierAddress(bridge, on: false) }
+                try? await Task.sleep(nanoseconds: 6_000_000_000)
+                if await CableNet.detached({ CableNet.verify() }) == .notApplied {
+                    await CableNet.detached { CableNet.setCarrierAddress(bridge, on: true) }
+                }
             }
-            try? await Task.sleep(nanoseconds: 800_000_000)
-            verdict = await CableNet.detached { CableNet.verify() }
         }
 
-        // Say what actually happened instead of assuming.
-        switch verdict {
+        // Say what actually happened instead of assuming: the settings may not have been applied, or the phone may
+        // not answer through them.
+        switch await CableNet.detached({ CableNet.verify() }) {
         case .ok: CableLink.shared.setStatus(tr("The Mac is online through the phone"))
         case .notApplied: CableLink.shared.setStatus(tr("Could not turn the proxy on: {0}", "macOS did not apply it"))
         case .noAnswer: CableLink.shared.setStatus(tr("The phone did not answer: open AirBridge on it"))
