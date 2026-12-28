@@ -342,11 +342,9 @@ struct RelaySettingsSection: View {
                              hint: tr("When devices are not on the same Wi-Fi"), isOn: $on)
                 .onChange(of: on) { _, v in RelayAuto.shared.setOn(v) }
             TextField("https://relay.example.com", text: $address)
-                .textFieldStyle(.roundedBorder)
-                .font(.caption)
+                .skyField()
             SecureField(tr("Server key"), text: $key)
-                .textFieldStyle(.roundedBorder)
-                .font(.caption)
+                .skyField()
             Divider().padding(.vertical, Theme.xs)
             SettingToggleRow(icon: "doc.on.clipboard", title: tr("Send copies by themselves"),
                              hint: tr("Sends what you copied to your devices."), isOn: $clipAuto)
