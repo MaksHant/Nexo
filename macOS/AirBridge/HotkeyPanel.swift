@@ -355,6 +355,7 @@ struct SendHotkeyRow: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
+        .padding(.horizontal, 8)
         .onDisappear { stopRecording() }
     }
 
@@ -405,6 +406,7 @@ struct HotkeySettingsRow: View {
                     .font(.caption2).foregroundStyle(.secondary)
             }
         }
+        .padding(.horizontal, 8)
         .onDisappear { stopRecording() }
     }
 
