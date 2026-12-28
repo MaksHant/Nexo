@@ -87,9 +87,9 @@ def sample(u, v):
         s = math.sqrt(abs(dx)) + math.sqrt(abs(dy))
         if s < 1.0:
             # An opaque star: the light of the beams behind it must not show through.
-            k = 1.0 - 0.35 * s
+            k = 1.0 - 0.30 * s
             for i in range(3):
-                light[i] = STAR[i] * k * 0.97
+                light[i] = STAR[i] * k * 1.10
         else:
             # A tighter, weaker halo: a wide white glow on top of a blue beam turns it turquoise.
             g = math.exp(-(dx * dx + dy * dy) / 0.5) * 0.22
