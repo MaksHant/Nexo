@@ -247,7 +247,7 @@ object PaymentPause {
             val t0 = System.currentTimeMillis()
             if (t0 - beat > 30_000) {
                 beat = t0
-                Log.i(TAG, "watching=$watching front=${fg.pkg} ourServicesOn=$ours paused=$paused secure=${canSwitchSecurely(ctx)} serviceRunning=${NexoService.isRunning} connected=${connected()}")
+                Log.i(TAG, "watching=$watching front=${fg.pkg} ourServicesOn=$ours paused=$paused secure=${canSwitchSecurely(ctx)} serviceRunning=${AirBridgeService.isRunning} connected=${connected()}")
             }
             if (!watching) {
                 if (paused) resume(ctx)
