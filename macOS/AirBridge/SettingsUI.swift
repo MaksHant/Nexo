@@ -342,8 +342,6 @@ struct RelaySettingsSection: View {
             Divider().padding(.vertical, Theme.xs)
             SendHotkeyRow()
         }
-        .padding(.horizontal, 8)
-        .padding(.vertical, 6)
         .fixedSize(horizontal: false, vertical: true)
     }
 }
