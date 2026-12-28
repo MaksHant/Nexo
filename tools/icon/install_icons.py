@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Puts the generated Nexo icon where each app reads it, and the one the README shows.
+"""Puts the generated Nexo icons where each app reads them, and the one the README shows.
 
-    python3 tools/icon/make_icons.py && python3 tools/icon/install_icons.py
+    python3 tools/icon/make_icons.py && python3 tools/icon/make_menubar.py && python3 tools/icon/install_icons.py
 
 docs/nexo-icon.png              the picture at the top of README.md (the old banner is removed)
 macOS   Assets.xcassets/AppIcon.appiconset/{16,32,64,128,256,512,1024}.png
+macOS   Assets.xcassets/MenuBarIcon.imageset/MenuBarIcon{,@2x,@3x}.png   (one colour, for the menu bar)
 Android mipmap-<density>/ic_launcher.png and ic_launcher_round.png (the old .webp files and the adaptive-icon
         XMLs go, so the launcher shows this icon as it is)
 Windows windows/AirBridge/icon.ico
@@ -22,7 +23,7 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 def src(*parts):
     p = os.path.join(OUT, *parts)
     if not os.path.exists(p):
-        sys.exit(f"нет файла {p} — сначала запусти tools/icon/make_icons.py")
+        sys.exit(f"нет файла {p} — сначала запусти tools/icon/make_icons.py (и make_menubar.py)")
     return p
 
 
@@ -50,6 +51,11 @@ def main():
                        ("256.png", "icon_256x256.png"), ("512.png", "icon_256x256@2x.png"),
                        ("1024.png", "icon_512x512@2x.png")):
         copy_once(src("AppIcon.iconset", size), os.path.join(mac, name))
+
+    print("macOS, menu bar:")
+    bar = os.path.join(ROOT, "macOS/AirBridge/Assets.xcassets/MenuBarIcon.imageset")
+    for name in ("MenuBarIcon.png", "MenuBarIcon@2x.png", "MenuBarIcon@3x.png"):
+        copy_once(src("menubar", name), os.path.join(bar, name))
 
     print("Android:")
     res = os.path.join(ROOT, "android/app/src/main/res")
