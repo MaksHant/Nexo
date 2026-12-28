@@ -19,7 +19,7 @@ The quotes are needed because of the brackets in the name.
 Already started from `main`? Move your work over before opening the pull request:
 
 ```
-git remote add upstream https://github.com/ShazanZaidii/Nexo
+git remote add upstream https://github.com/MaksHant/Nexo
 git fetch upstream
 git rebase --onto upstream/dev upstream/main my-change
 ```
@@ -41,11 +41,11 @@ Every text lives in `i18n/<language>.json`. Change or add yours there, then run 
 every app and Nexo Web, and tells you what's still missing. Android's own texts are in
 `android/app/src/main/res/values-<language>/`.
 
-Adding a whole new language? Do it the way Korean came in: [#48](https://github.com/ShazanZaidii/Nexo/pull/48).
+Adding a whole new language? Do it the way Korean came in: [#48](https://github.com/MaksHant/Nexo/pull/48).
 
 ## Bugs and ideas
 
-Open an [issue](https://github.com/ShazanZaidii/Nexo/issues). For a security problem, don't: report it privately, as
+Open an [issue](https://github.com/MaksHant/Nexo/issues). For a security problem, don't: report it privately, as
 [SECURITY.md](SECURITY.md) explains.
 
 ## What happens next
