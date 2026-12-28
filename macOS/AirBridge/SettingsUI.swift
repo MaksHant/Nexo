@@ -176,8 +176,8 @@ struct SettingsTabs: View {
             }
         }
         .padding(2)
-        .background(Capsule().fill(Color.white.opacity(0.06)))
-        .overlay(Capsule().strokeBorder(Theme.gradient.opacity(0.35), lineWidth: 1))
+        .background(Rectangle().fill(Color.primary.opacity(0.04)))
+        .overlay(Rectangle().strokeBorder(Theme.hairline, lineWidth: 1))
     }
 }
 
