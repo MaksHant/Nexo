@@ -36,6 +36,16 @@ enum Appearance {
         case .system: nil
         }
     }
+
+    /// Applies the picked appearance to the whole app: the menu bar panel and every window it opens, not just the
+    /// settings window (`preferredColorScheme` only reached the view it was put on).
+    static func apply() {
+        switch mode {
+        case .light: NSApp?.appearance = NSAppearance(named: .aqua)
+        case .dark: NSApp?.appearance = NSAppearance(named: .darkAqua)
+        case .system: NSApp?.appearance = nil
+        }
+    }
 }
 
 /// Watches the setting, so switching it in Settings takes effect at once.
