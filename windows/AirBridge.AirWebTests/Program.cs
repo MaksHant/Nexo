@@ -23,7 +23,7 @@ if (args.Length > 0 && args[0] == "serve")
     }
     session.Start();
     session.Add(paths);
-    Console.WriteLine($"LINK {Nexo WebServer.Url("127.0.0.1", session.Port, session.Token)}");
+    Console.WriteLine($"LINK {AirWebServer.Url("127.0.0.1", session.Port, session.Token)}");
     Console.Out.Flush();
     await Task.Delay(Timeout.Infinite);
     return 0;

@@ -12,7 +12,7 @@ namespace AirBridge.AirWeb
 {
     /// <summary>
     /// The AirWeb screen: the QR code and link, an optional short link, who is connected, what this PC shares and what
-    /// browsers sent. Only a window onto <see cref="Nexo WebHost"/>'s session: closing it leaves AirWeb running.
+    /// browsers sent. Only a window onto <see cref="AirWebHost"/>'s session: closing it leaves AirWeb running.
     /// </summary>
     public partial class AirWebWindow : Window
     {

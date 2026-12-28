@@ -68,8 +68,8 @@ class AirWebMovedTest {
         server!!.rotate()
         assertEquals(403, get("/z?t=$first").code)
         assertEquals(403, get("/d/1?t=$first").code)
-        assertEquals(403, get("/api/state?t=${Nexo WebServer.newToken()}").code)
-        assertEquals(403, get("/?t=${Nexo WebServer.newToken()}").code)
+        assertEquals(403, get("/api/state?t=${AirWebServer.newToken()}").code)
+        assertEquals(403, get("/?t=${AirWebServer.newToken()}").code)
     }
 
     @Test fun `only the last few old links are remembered`() {
