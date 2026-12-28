@@ -8,7 +8,7 @@ pub const WS_PATH: &str = "/v2";
 /// §3.1: `hello.v`.
 pub const VERSION: u64 = 2;
 /// §2.3: mDNS service type.
-pub const SERVICE_TYPE: &str = "_airbridge._tcp.local.";
+pub const SERVICE_TYPE: &str = "_nexo._tcp.local.";
 /// §2.1: `plat` for this app.
 pub const PLATFORM: &str = "linux";
 
