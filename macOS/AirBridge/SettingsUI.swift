@@ -53,7 +53,8 @@ struct SoftSwitch: View {
     let isOn: Bool
     var body: some View {
         ZStack(alignment: isOn ? .trailing : .leading) {
-            Capsule().fill(isOn ? AnyShapeStyle(Theme.gradient) : AnyShapeStyle(Color.primary.opacity(0.14)))
+            RoundedRectangle(cornerRadius: 3, style: .continuous)
+                .fill(isOn ? AnyShapeStyle(Theme.accent) : AnyShapeStyle(Color.primary.opacity(0.14)))
             Circle()
                 .fill(isOn ? Color(nsColor: .windowBackgroundColor) : Color.white)
                 .shadow(color: .black.opacity(0.25), radius: 1.5, y: 0.5)
