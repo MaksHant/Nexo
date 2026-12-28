@@ -280,7 +280,7 @@ struct SetupGuideView: View {
         .padding(.top, 44)
         .padding(.bottom, 28)
         .frame(width: 760, height: 560)
-        .background(Ink.page)
+        .background(PanelBackdrop())
         .foregroundStyle(Ink.text)
         .animation(.easeOut(duration: 0.25), value: model.page)
     }
