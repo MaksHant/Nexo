@@ -58,25 +58,43 @@ struct PanelTitleTile: View {
                 .fill(Color.primary.opacity(0.12))
                 .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous)
                     .strokeBorder(Color.primary.opacity(0.18), lineWidth: 1))
-            // The very sign the menu bar shows (two dots and the beam), drawn right here so it sits in the middle
-            // of the tile; the 18 px picture from the asset was off-centre and its dot poked past the tile.
+            // The Nexo Astra sign: three stars at the corners of an A and the two beams between them — the same
+            // numbers the app icon is drawn from, so the tile, the icon and the menu bar all say the same thing.
             Canvas { ctx, size in
                 let s = min(size.width, size.height)
-                let a = CGPoint(x: 0.26 * s, y: 0.74 * s)
-                let b = CGPoint(x: 0.74 * s, y: 0.26 * s)
-                var line = Path()
-                line.move(to: a)
-                line.addLine(to: b)
-                ctx.stroke(line, with: .color(.primary),
-                           style: StrokeStyle(lineWidth: 0.104 * s, lineCap: .round))
-                let r = 0.165 * s
-                for p in [a, b] {
-                    ctx.fill(Path(ellipseIn: CGRect(x: p.x - r, y: p.y - r, width: r * 2, height: r * 2)),
-                             with: .color(.primary))
+                let ink = GraphicsContext.Shading.color(.primary)
+                let beams: [((Double, Double), (Double, Double))] = [
+                    ((0.262, 0.780), (0.50, 0.200)),
+                    ((0.50, 0.200), (0.738, 0.780)),
+                ]
+                for (a, b) in beams {
+                    var line = Path()
+                    line.move(to: CGPoint(x: a.0 * s, y: a.1 * s))
+                    line.addLine(to: CGPoint(x: b.0 * s, y: b.1 * s))
+                    ctx.stroke(line, with: ink, style: StrokeStyle(lineWidth: 0.055 * s, lineCap: .round))
+                }
+                let stars: [(Double, Double, Double)] = [
+                    (0.262, 0.780, 0.140), (0.738, 0.780, 0.140), (0.50, 0.200, 0.140),
+                ]
+                for (sx, sy, r) in stars {
+                    ctx.fill(astroid(at: CGPoint(x: sx * s, y: sy * s), radius: r * s), with: ink)
                 }
             }
-            .frame(width: 19, height: 19)
+            .frame(width: 22, height: 22)
         }
         .frame(width: 34, height: 34)
     }
+}
+
+/// A four-pointed star (the same shape as the app icon): a diamond with concave sides.
+private func astroid(at c: CGPoint, radius r: CGFloat) -> Path {
+    var p = Path()
+    let k = r * 0.18
+    p.move(to: CGPoint(x: c.x, y: c.y - r))
+    p.addQuadCurve(to: CGPoint(x: c.x + r, y: c.y), control: CGPoint(x: c.x + k, y: c.y - k))
+    p.addQuadCurve(to: CGPoint(x: c.x, y: c.y + r), control: CGPoint(x: c.x + k, y: c.y + k))
+    p.addQuadCurve(to: CGPoint(x: c.x - r, y: c.y), control: CGPoint(x: c.x - k, y: c.y + k))
+    p.addQuadCurve(to: CGPoint(x: c.x, y: c.y - r), control: CGPoint(x: c.x - k, y: c.y - k))
+    p.closeSubpath()
+    return p
 }
