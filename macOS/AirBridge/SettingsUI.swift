@@ -160,7 +160,7 @@ struct SettingsTabs: View {
                 } label: {
                     Text(t.title)
                         .font(.caption.weight(on ? .semibold : .regular))
-                        .foregroundStyle(on ? Color.black.opacity(0.85) : .primary)
+                        .foregroundStyle(on ? Color(nsColor: .windowBackgroundColor) : .primary)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 5)
                         .background {
