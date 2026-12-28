@@ -578,7 +578,7 @@ struct MenuRowButtonStyle: ButtonStyle {
             .padding(.vertical, 5)
             .contentShape(Rectangle())
             .background(RoundedRectangle(cornerRadius: 6)
-                .fill(Color.primary.opacity(configuration.isPressed ? 0.14 : (hovering ? 0.08 : 0))))
+                .fill(Theme.accent.opacity(configuration.isPressed ? 0.26 : (hovering ? 0.14 : 0))))
             .onHover { h in
                 if reduceMotion { hovering = h } else { withAnimation(Theme.motion) { hovering = h } }
             }
