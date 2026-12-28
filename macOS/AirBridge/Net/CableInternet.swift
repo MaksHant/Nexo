@@ -48,7 +48,18 @@ nonisolated enum CableNet {
         p.waitUntilExit()
     }
 
-    /// The network service this Mac goes out through right now ("Wi-Fi", "Ethernet"…): the proxy is set on that one.
+    /// The network services macOS knows, in its own order: "Wi-Fi", "Ethernet", "Thunderbolt Bridge"…
+    static func services() -> [String] {
+        let order = run("/usr/sbin/networksetup", ["-listnetworkserviceorder"]).text
+        var list: [String] = []
+        for line in order.split(whereSeparator: \.isNewline).map(String.init) {
+            guard line.hasPrefix("("), !line.contains("Hardware Port"), let r = line.range(of: ") ") else { continue }
+            list.append(String(line[r.upperBound...]))
+        }
+        return list
+    }
+
+    /// The network service this Mac goes out through right now ("Wi-Fi", "Ethernet"…), if any.
     static func activeService() -> String? {
         let route = run("/sbin/route", ["-n", "get", "default"]).text
         guard let line = route.split(whereSeparator: \.isNewline).first(where: { $0.contains("interface:") }),
@@ -65,6 +76,14 @@ nonisolated enum CableNet {
             }
         }
         return nil
+    }
+
+    /// Where the proxy goes: on the service this Mac goes out through, or - when there is no network at all, which
+    /// is exactly the case this is for - on every service there is, so whichever of them macOS keeps in mind
+    /// carries it.
+    static func proxyServices() -> [String] {
+        if let active = activeService() { return [active] }
+        return services()
     }
 
     /// Points this Mac's traffic at the forwarded port, or stops doing that.
@@ -142,9 +161,9 @@ final class CableInternet {
     private var timer: Timer?
     private var busy = false
     private var wanted = false
-    /// What we turned on, so it can be turned off again: the adb pipe and the service whose proxy we set.
+    /// What we turned on, so it can be turned off again: the adb pipe and the services whose proxy we set.
     private var pipe: (serial: String, port: UInt16)?
-    private var service: String?
+    private var services: [String] = []
     /// The Mac had internet of its own, so the phone's was not taken (said once, not every four seconds).
     private var idleBecauseOwnInternet = false
 
@@ -184,7 +203,7 @@ final class CableInternet {
         defer { busy = false }
 
         // Already working: the proxy is set and the phone answers.
-        if service != nil, await CableNet.detached({ CableNet.socksAlive() }) { return }
+        if !services.isEmpty, await CableNet.detached({ CableNet.socksAlive() }) { return }
 
         await off()
 
@@ -214,18 +233,23 @@ final class CableInternet {
             CableLink.shared.setStatus(tr("The phone did not answer: open AirBridge on it"))
             return
         }
-        guard let svc = await CableNet.detached({ CableNet.activeService() }) else {
+        let targets = await CableNet.detached { CableNet.proxyServices() }
+        guard !targets.isEmpty else {
             await off()
             CableLink.shared.setStatus(tr("Could not turn the proxy on: {0}", "no network service"))
             return
         }
-        let res = await CableNet.detached { CableNet.setProxy(svc, on: true) }
-        guard res.ok else {
+        var failure = ""
+        for svc in targets {
+            let res = await CableNet.detached { CableNet.setProxy(svc, on: true) }
+            if !res.ok { failure = res.text }
+        }
+        guard failure.isEmpty else {
             await off()
-            CableLink.shared.setStatus(tr("Could not turn the proxy on: {0}", res.text))
+            CableLink.shared.setStatus(tr("Could not turn the proxy on: {0}", failure))
             return
         }
-        service = svc
+        services = targets
         CableLink.shared.setStatus(tr("The Mac is online through the phone"))
     }
 
@@ -250,9 +274,10 @@ final class CableInternet {
     }
 
     private func turnProxyOff() {
-        guard let svc = service else { return }
-        service = nil
-        CableNet.setProxy(svc, on: false)
+        guard !services.isEmpty else { return }
+        let list = services
+        services = []
+        for svc in list { CableNet.setProxy(svc, on: false) }
     }
 }
 
