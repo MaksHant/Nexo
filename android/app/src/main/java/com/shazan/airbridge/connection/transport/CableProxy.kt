@@ -38,9 +38,6 @@ object CableProxy {
     @Volatile private var server: ServerSocket? = null
     private var refs = 0
 
-    /** True while the port is open (the service is up). */
-    val isListening: Boolean get() = server != null
-
     @Synchronized fun acquire() { refs++; if (refs == 1) start() }
     @Synchronized fun release() { if (refs > 0) refs--; if (refs == 0) stop() }
 
@@ -98,31 +95,27 @@ object CableProxy {
         val head = readHead(input) ?: return
         val lines = head.split("\r\n")
         val first = lines[0].split(" ")
-        if (first.size < 3) {
-            out.write("HTTP/1.1 400 Bad Request\r\nContent-Length: 0\r\nConnection: close\r\n\r\n".toByteArray())
-            out.flush()
-            return
-        }
+        if (first.size < 3) return refuse(out, 400, "Bad Request")
         val method = first[0]
         val target = first[1]
 
         if (method.equals("CONNECT", ignoreCase = true)) {
-            val hostPort = hostAndPort(target, 443) ?: return refuse(out, 400, "Bad Request")
-            val target_ = connect(hostPort.first, hostPort.second) ?: return refuse(out, 502, "Bad Gateway")
+            val hostPort = hostAndPort(target) ?: return refuse(out, 400, "Bad Request")
+            val upstream = connect(hostPort.first, hostPort.second) ?: return refuse(out, 502, "Bad Gateway")
             out.write("HTTP/1.1 200 Connection established\r\n\r\n".toByteArray())
             out.flush()
             client.soTimeout = 0
-            relay(client, input, target_, out)
+            relay(client, input, upstream, out)
             return
         }
 
-        // A plain http request: http://host[:port]/path — rewritten to /path and sent to the host itself.
+        // A plain http request: http://host[:port]/path becomes /path and goes to the host itself.
         val url = try { URI(target) } catch (_: Exception) { null }
         val host = url?.host
         if (url == null || host.isNullOrEmpty()) return refuse(out, 400, "Bad Request")
         val port = if (url.port > 0) url.port else 80
-        val path = (url.rawPath ?: "/").let { if (it.isEmpty()) "/" else it } + (url.rawQuery?.let { "?$it" } ?: "")
-        val target_ = connect(host, port) ?: return refuse(out, 502, "Bad Gateway")
+        val path = (url.rawPath ?: "/").ifEmpty { "/" } + (url.rawQuery?.let { "?$it" } ?: "")
+        val upstream = connect(host, port) ?: return refuse(out, 502, "Bad Gateway")
 
         val rebuilt = StringBuilder()
         rebuilt.append(method).append(' ').append(path).append(' ').append(first[2]).append("\r\n")
@@ -134,11 +127,11 @@ object CableProxy {
             rebuilt.append(line).append("\r\n")
         }
         rebuilt.append("Connection: close\r\n\r\n")
-        val toTarget = target_.getOutputStream()
-        toTarget.write(rebuilt.toString().toByteArray())
-        toTarget.flush()
+        val toUpstream = upstream.getOutputStream()
+        toUpstream.write(rebuilt.toString().toByteArray())
+        toUpstream.flush()
         client.soTimeout = 0
-        relay(client, input, target_, out)
+        relay(client, input, upstream, out)
     }
 
     private fun refuse(out: OutputStream, code: Int, why: String) {
@@ -149,22 +142,23 @@ object CableProxy {
     /** The request head, up to the empty line; null when it is not one. */
     private fun readHead(input: InputStream): String? {
         val buf = ByteArrayOutputStream()
-        var state = 0
+        var ending = 0   // how much of the "\r\n\r\n" that ends a head we have seen
         while (buf.size() < 32 * 1024) {
             val b = input.read()
             if (b < 0) return null
             buf.write(b)
-            state = when {
-                state == 0 || state == 2 ? (if (b == '\r'.code) state + 1 else 0) : state
-                state == 1 ? (if (b == '\n'.code) 2 else if (b == '\r'.code) 1 else 0) : state
-                state == 3 ? (if (b == '\n'.code) 4 else 0) : 0
+            ending = when {
+                (ending == 0 || ending == 2) && b == '\r'.code -> ending + 1
+                ending == 1 && b == '\n'.code -> 2
+                ending == 3 && b == '\n'.code -> 4
+                else -> if (b == '\r'.code) 1 else 0
             }
-            if (state == 4) return String(buf.toByteArray(), Charsets.ISO_8859_1).trimEnd('\r', '\n')
+            if (ending == 4) return String(buf.toByteArray(), Charsets.ISO_8859_1).trimEnd('\r', '\n')
         }
         return null
     }
 
-    private fun hostAndPort(value: String, defaultPort: Int): Pair<String, Int>? {
+    private fun hostAndPort(value: String): Pair<String, Int>? {
         val i = value.lastIndexOf(':')
         if (i <= 0) return null
         val port = value.substring(i + 1).toIntOrNull() ?: return null
@@ -206,8 +200,8 @@ object CableProxy {
             out.flush()
             return
         }
-        val target = connect(host, port)
-        if (target == null) {
+        val upstream = connect(host, port)
+        if (upstream == null) {
             out.write(byteArrayOf(5, 5, 0, 1, 0, 0, 0, 0, 0, 0)) // connection refused
             out.flush()
             return
@@ -215,7 +209,7 @@ object CableProxy {
         out.write(byteArrayOf(5, 0, 0, 1, 0, 0, 0, 0, 0, 0)) // succeeded
         out.flush()
         client.soTimeout = 0
-        relay(client, input, target, out)
+        relay(client, input, upstream, out)
     }
 
     // ---------------------------------------------------------------- both ways
@@ -233,13 +227,13 @@ object CableProxy {
         }
     }
 
-    /** Copies bytes both ways until either side closes, then closes the target. */
-    private fun relay(client: Socket, input: InputStream, target: Socket, out: OutputStream) {
-        val up = Thread { pump(input, target.getOutputStream()) }
+    /** Copies bytes both ways until either side closes, then closes both. */
+    private fun relay(client: Socket, input: InputStream, upstream: Socket, out: OutputStream) {
+        val up = Thread { pump(input, upstream.getOutputStream()) }
         up.isDaemon = true
         up.start()
-        pump(target.getInputStream(), out)
-        try { target.close() } catch (_: IOException) {}
+        pump(upstream.getInputStream(), out)
+        try { upstream.close() } catch (_: IOException) {}
         try { client.close() } catch (_: IOException) {}
     }
 
