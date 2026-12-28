@@ -340,7 +340,7 @@ struct RelaySettingsSection: View {
 
 // MARK: - Settings as a window of its own
 
-/// All of AirBridge's settings in one window, in four tabs: the panel in the menu bar keeps only the things
+/// All of Nexo's settings in one window, in four tabs: the panel in the menu bar keeps only the things
 /// one reaches for every day (devices, transfers, mirroring, the QR code).
 struct SettingsView: View {
     @ObservedObject var model: AppModel
@@ -471,6 +471,7 @@ struct SettingsView: View {
 
     func show() {
         AppWindows.closeMenuPanel()
+        installEditMenu()
         if window == nil {
             let host = NSHostingView(rootView: LanguageRoot { SettingsView(model: .shared) })
             host.sizingOptions = []
@@ -486,6 +487,25 @@ struct SettingsView: View {
         }
         NSApp.activate(ignoringOtherApps: true)
         window?.makeKeyAndOrderFront(nil)
+    }
+
+    /// Nexo lives in the menu bar and has no main menu of its own, and in macOS ⌘C/⌘V are the key equivalents of
+    /// the Edit menu's items, not something a text field does by itself: without that menu ⌘V does nothing in the
+    /// settings fields while right-click › Paste still works. This puts a small Edit menu in place for its shortcuts.
+    private func installEditMenu() {
+        let main = NSApp.mainMenu ?? NSMenu()
+        if main.item(withTitle: "Edit") != nil { NSApp.mainMenu = main; return }
+        let edit = NSMenuItem(title: "Edit", action: nil, keyEquivalent: "")
+        let sub = NSMenu(title: "Edit")
+        sub.addItem(withTitle: tr("Undo"), action: Selector(("undo:")), keyEquivalent: "z")
+        sub.addItem(.separator())
+        sub.addItem(withTitle: tr("Cut"), action: #selector(NSText.cut(_:)), keyEquivalent: "x")
+        sub.addItem(withTitle: tr("Copy"), action: #selector(NSText.copy(_:)), keyEquivalent: "c")
+        sub.addItem(withTitle: tr("Paste"), action: #selector(NSText.paste(_:)), keyEquivalent: "v")
+        sub.addItem(withTitle: tr("Select All"), action: #selector(NSText.selectAll(_:)), keyEquivalent: "a")
+        edit.submenu = sub
+        main.addItem(edit)
+        NSApp.mainMenu = main
     }
 
     func windowWillClose(_ notification: Notification) { window = nil }
