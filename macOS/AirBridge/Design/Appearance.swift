@@ -39,15 +39,25 @@ enum Appearance {
 }
 
 /// Watches the setting, so switching it in Settings takes effect at once.
+///
+/// "Like this Mac" is passed as the Mac's own scheme rather than as nil: SwiftUI remembers the last non-nil
+/// preferredColorScheme, so nil did not switch back from light to the system's dark.
 private struct NexoAppearance: ViewModifier {
     @AppStorage(Appearance.key) private var mode = AppearanceMode.system.rawValue
 
+    /// What the Mac itself is set to (the system's own switch, not this window's appearance).
+    private var systemIsDark: Bool {
+        UserDefaults.standard.string(forKey: "AppleInterfaceStyle")?.lowercased() == "dark"
+    }
+
     func body(content: Content) -> some View {
+        let scheme: ColorScheme
         switch AppearanceMode(rawValue: mode) ?? .system {
-        case .light: content.preferredColorScheme(.light)
-        case .dark: content.preferredColorScheme(.dark)
-        case .system: content.preferredColorScheme(nil)
+        case .light: scheme = .light
+        case .dark: scheme = .dark
+        case .system: scheme = systemIsDark ? .dark : .light
         }
+        return content.preferredColorScheme(scheme)
     }
 }
 
