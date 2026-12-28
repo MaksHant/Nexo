@@ -3,15 +3,17 @@ import AppKit
 import Darwin
 
 /// The internet this Mac takes from the phone over the cable. AirBridge on the phone runs a small SOCKS5 proxy on
-/// its own loopback (CableProxy.kt there), adb carries that port over the cable (`adb forward tcp:10808 tcp:10808`),
+/// its own loopback (CableProxy.kt there), adb carries that port over the cable (`adb forward tcp:47652 tcp:47652`),
 /// and macOS is told to send its traffic through it. Nothing of the phone's connection is touched: it is an
 /// ordinary SOCKS5 proxy, the same thing "Every Proxy" does, only built in.
 ///
 /// It runs under the cable switch ("Connect over the USB cable") and only when the Mac has no internet of its own:
 /// sending a Wi-Fi connection through the phone's mobile data would only burn it.
 nonisolated enum CableNet {
-    /// The port both ends agree on: the phone's CableProxy.PORT, forwarded to the same number here.
-    static let port: UInt16 = 10808
+    /// The port both ends agree on: the phone's CableProxy.PORT, forwarded to the same number here. Next to the
+    /// ports AirBridge already uses (47632…47641) and away from the usual proxy ports (1080, 8080, 10808…), so
+    /// another proxy on either side cannot already be sitting on it.
+    static let port: UInt16 = 47652
 
     /// The status of a short command: did it work, and what did it say.
     struct Answer: Sendable {
