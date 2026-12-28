@@ -28,7 +28,7 @@ import java.util.concurrent.atomic.AtomicLong
 
 /**
  * This phone as a host on the local network (§2), like the desktop apps: a WebSocket endpoint at
- * `ws://<ip>:<port>/v2` and a `_airbridge._tcp` service, so another phone on the same Wi-Fi finds it
+ * `ws://<ip>:<port>/v2` and a `_nexo._tcp` service, so another phone on the same Wi-Fi finds it
  * under "On this Wi-Fi" and pairs with the 6-digit code. No Bluetooth involved; Nearby stays the
  * route when there is no shared network.
  *
