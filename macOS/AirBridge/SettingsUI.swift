@@ -165,9 +165,8 @@ struct SettingsTabs: View {
                         .padding(.vertical, 5)
                         .background {
                             if on {
-                                Capsule().fill(Theme.gradient)
+                                Rectangle().fill(Theme.accent)
                                     .matchedGeometryEffect(id: "tab", in: pill)
-                                    .shadow(color: Theme.glow, radius: 8)
                             }
                         }
                         .contentShape(Capsule())
