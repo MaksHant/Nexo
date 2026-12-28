@@ -655,7 +655,9 @@ struct ActionTile: View {
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 9)
-        .background(RoundedRectangle(cornerRadius: 9).fill(Color.primary.opacity(hovering ? 0.10 : 0.06)))
+        .background(RoundedRectangle(cornerRadius: 9).fill(Theme.gradient.opacity(hovering ? 0.30 : 0.16)))
+        .overlay(RoundedRectangle(cornerRadius: 9).strokeBorder(Theme.gradient.opacity(hovering ? 0.85 : 0.45), lineWidth: 1))
+        .shadow(color: hovering ? Theme.glow : .clear, radius: 10)
         .contentShape(RoundedRectangle(cornerRadius: 9))
         .onHover { hovering = $0 }
     }
