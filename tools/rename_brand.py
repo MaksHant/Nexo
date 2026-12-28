@@ -9,7 +9,8 @@ Where it looks:
   * android/…/res/values*/strings*.xml   the app name and the Android texts
   * source files (*.swift, *.kt, *.cs, *.rs, *.slint, airweb.html) - ONLY inside double-quoted string literals,
     so class and file names (AirBridgeApp, AirBridgeService, AirBridgeTests…) are left alone
-  * README*.md                       the whole text
+  * README*.md and the docs (*.md, *.txt)  the whole text, except LICENSE.md - the licence and its copyright
+    notices must stay exactly as they are
 
 After it, run tools/i18n/relay.py to rebuild Words.json and the .strings files.
 """
@@ -28,6 +29,8 @@ RULES = [("AirWeb", "Nexo Web"), ("AirBridge", "Nexo")]
 LITERAL = re.compile(r'"(?:\\.|[^"\\])*"')
 SOURCE_EXT = (".swift", ".kt", ".cs", ".rs", ".slint")
 SKIP_DIRS = {".git", "build", "node_modules", ".idea", "__pycache__", "out"}
+# Files the licence requires to stay as they are.
+KEEP = {"LICENSE.md", "LICENSE", "airbridge.html"}
 
 
 def rename(text):
@@ -49,12 +52,17 @@ def files():
 
 def kind(path):
     low = path.replace("\\", "/")
+    base = os.path.basename(low)
+    if base in KEEP:
+        return None
     if "/i18n/" in low and low.endswith(".json"):
         return "i18n"
-    if "/res/values" in low and low.endswith(".xml") and "strings" in os.path.basename(low):
+    if "/res/values" in low and low.endswith(".xml") and "strings" in base:
         return "xml"
-    if os.path.basename(low).startswith("README") and low.endswith(".md"):
+    if base.startswith("README") and low.endswith(".md"):
         return "readme"
+    if low.endswith(".md") or low.endswith(".txt"):
+        return "doc"
     if low.endswith(SOURCE_EXT) or low.endswith("airweb.html"):
         return "source"
     return None
@@ -73,7 +81,6 @@ def main():
         after = rename_in_literals(before) if k == "source" else rename(before)
         if after == before:
             continue
-        hits = sum(before.count(old) - after.count(old) for old, _ in RULES) // max(1, 1)
         changed = sum(1 for a, b in zip(before.split("\n"), after.split("\n")) if a != b)
         print(f"{os.path.relpath(path, ROOT)}: {changed} lines")
         total += changed
