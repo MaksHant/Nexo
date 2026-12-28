@@ -200,7 +200,8 @@ struct UpdateCard: View {
             }
             .padding(12)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(RoundedRectangle(cornerRadius: 10).fill(Color.primary.opacity(0.06)))
+            .background(RoundedRectangle(cornerRadius: 10).fill(Theme.gradient.opacity(0.16)))
+            .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(Theme.gradient.opacity(0.55), lineWidth: 1))
         }
     }
 
