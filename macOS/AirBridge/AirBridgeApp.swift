@@ -902,9 +902,8 @@ struct MenuView: View {
 
     private var header: some View {
         HStack(alignment: .firstTextBaseline) {
-            Text("NEXO")
-                .font(.system(size: 17, weight: .heavy, design: .monospaced))
-                .tracking(2.5)
+            Text("Nexo")
+                .font(.system(size: 17, weight: .bold))
                 .foregroundStyle(.primary)
             Spacer()
             if let ip = model.localIP, let port = model.port {
