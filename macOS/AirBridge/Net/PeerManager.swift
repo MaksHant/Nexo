@@ -49,8 +49,8 @@ nonisolated final class PeerManager: PeerTransport, @unchecked Sendable {
     private let snapLock = NSLock()
     private var snapshot: [PeerInfo] = []
 
-    private static let outboundKey = "NexoOutboundPeers"
-    private static let lastAddressKey = "NexoLastAddresses"
+    private static let outboundKey = "AirBridgeOutboundPeers"
+    private static let lastAddressKey = "AirBridgeLastAddresses"
     private static let maxPending = 32
     /// At most this many incoming confirm-mode prompts at once; more get `pair_fail locked`.
     static let maxIncomingPrompts = 3
@@ -331,6 +331,8 @@ nonisolated final class PeerManager: PeerTransport, @unchecked Sendable {
             if !ids.contains(s.peerId) { ids.append(s.peerId); outboundIds = ids }
             if let a = s.remoteAddress { setLastAddress(s.peerId, "\(a.host)|\(a.port)") }
         }
+        // Our own server, so a device paired straight over the network (no QR code) learns it as well.
+        if let info = Relay.announcement { s.send(info) }
         connectors[s.peerId]?.sessionReady(s)
         tidyOlderEntries(for: s)
         publishPeers()
@@ -339,7 +341,7 @@ nonisolated final class PeerManager: PeerTransport, @unchecked Sendable {
 
     // MARK: Entries left by reinstalls
 
-    private static let dismissedKey = "Nexo.staleDismissed"
+    private static let dismissedKey = "AirBridge.staleDismissed"
 
     private func entries() -> [StaleDevices.Entry] {
         PeerStore.shared.all().map { StaleDevices.Entry(id: $0.id, name: $0.name, plat: $0.plat, hw: $0.hw) }
