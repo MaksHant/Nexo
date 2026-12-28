@@ -190,7 +190,7 @@ struct UpdateCard: View {
                 switch u.state {
                 case .ready:
                     if !r.notes.isEmpty { Text(r.notes).font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true) }
-                    Button(tr("Update ({0})", ByteCountFormatter.string(fromByteCount: r.size, countStyle: .file))) { u.update() }.controlSize(.regular).buttonStyle(.borderedProminent).tint(.primary.opacity(0.85))
+                    Button(tr("Update ({0})", ByteCountFormatter.string(fromByteCount: r.size, countStyle: .file))) { u.update() }.controlSize(.regular).buttonStyle(.borderedProminent).tint(Theme.accent)
                 case .loading(let p): ProgressView(value: p).tint(.primary)
                 case .failed(let why):
                     Text(why).font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
