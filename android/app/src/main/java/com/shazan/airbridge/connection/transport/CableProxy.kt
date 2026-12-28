@@ -28,15 +28,19 @@ object CableProxy {
     @Volatile private var server: ServerSocket? = null
     private var refs = 0
 
+    /** True while the port is open (the service is up). */
+    val isListening: Boolean get() = server != null
+
     @Synchronized fun acquire() { refs++; if (refs == 1) start() }
     @Synchronized fun release() { if (refs > 0) refs--; if (refs == 0) stop() }
 
     private fun start() {
         if (server != null) return
         val ss = try {
+            // 127.0.0.1 itself, not "the loopback address": that one can be ::1, and adb forwards to IPv4.
             ServerSocket().apply {
                 reuseAddress = true
-                bind(InetSocketAddress(InetAddress.getLoopbackAddress(), PORT))
+                bind(InetSocketAddress(InetAddress.getByName("127.0.0.1"), PORT))
             }
         } catch (e: IOException) {
             Log.w(TAG, "cannot listen on 127.0.0.1:$PORT: ${e.message}")
