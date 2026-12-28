@@ -373,15 +373,15 @@ nonisolated final class CableTransport: ByteTransport, @unchecked Sendable {
     func cancel() { inner.cancel() }
 }
 
-/// adb, for the cable channel only. The adb Pro mirroring uses is started with USB switched off, so this one
-/// keeps an adb server of its own: a server that never looks at the cable cannot carry a port over it.
+/// adb, for the cable channel only. It is the user's own adb server (the one Android Studio uses), where the phone
+/// is already allowed: a second server of our own would fight it for the cable and see nothing, and would ask the
+/// user to allow this Mac all over again.
 nonisolated enum Cable {
     /// The phone's own listener starts at 47632 (§2.2), so this Mac forwards from 10000 higher: clear of the
     /// ports AirBridge itself listens on.
     static let localBase: UInt16 = 57632
     static let phoneBase: UInt16 = 47632
     static let candidates = 10
-    static let serverPort = 27152
 
     /// The switch in Settings, and where its one line of status travels (the panel keeps out of the UI's way).
     static let onKey = "AirBridge.cableOn"
@@ -402,13 +402,25 @@ nonisolated enum Cable {
         return base.appendingPathComponent("AirBridge/Cable", isDirectory: true)
     }
 
-    /// `adb devices`: the phones ready to use, and whether one is waiting for the user to allow this Mac.
+    /// The environment for adb here: the ordinary adb server (the user's own HOME, so the key is the one the phone
+    /// already trusts) with USB switched on - unlike Pro mirroring's own server, which runs with USB off.
+    static func adbEnvironment() -> [String: String] {
+        var env = ADB.environment(home: NSHomeDirectory(), logPath: supportDir.appendingPathComponent("adb.log").path)
+        env.removeValue(forKey: "ANDROID_ADB_SERVER_PORT")
+        env.removeValue(forKey: "ADB_USB")
+        env.removeValue(forKey: "ADB_EMU")
+        return env
+    }
+
+    /// `adb devices`: the phones on the cable and whether one is waiting for the user to allow this Mac. A phone
+    /// reached over Wi-Fi is no use here (the point of this road is the cable), so those are left out.
     static func parseDevices(_ out: String) -> (ready: [String], waiting: Bool) {
         var ready: [String] = []
         var waiting = false
         for line in out.split(whereSeparator: \.isNewline) {
             let f = line.split(whereSeparator: \.isWhitespace).map(String.init)
             guard f.count >= 2 else { continue }
+            if f[0].contains(":") || f[0].contains("_adb") { continue }   // 192.168.1.5:5555, adb-XXXX._adb-tls-connect…
             if f[1] == "device" { ready.append(f[0]) }
             if f[1] == "unauthorized" { waiting = true }
         }
@@ -449,15 +461,11 @@ nonisolated enum Cable {
         return r == 0                       // quiet: something is listening and waits for our request
     }
 
-    /// Runs `adb <args>` with the cable switched on (see `serverPort`), off the caller's thread, up to `timeout` s.
+    /// Runs `adb <args>` off the caller's thread, up to `timeout` seconds.
     static func run(_ args: [String], timeout: TimeInterval = 10) async -> (status: Int32, text: String) {
         guard let bin = binary else { return (-1, "adb missing") }
-        ADB.prepareHome()
         try? FileManager.default.createDirectory(at: supportDir, withIntermediateDirectories: true)
-        var env = ADB.environment(home: ADB.homeDir.path, logPath: supportDir.appendingPathComponent("adb.log").path)
-        env["ANDROID_ADB_SERVER_PORT"] = String(serverPort)
-        env.removeValue(forKey: "ADB_USB")   // the cable is the whole point here
-        env.removeValue(forKey: "ADB_EMU")
+        let env = adbEnvironment()
         return await withCheckedContinuation { (cont: CheckedContinuation<(status: Int32, text: String), Never>) in
             let p = Process()
             p.executableURL = bin
@@ -549,7 +557,7 @@ final class CableLink {
         await takeDownPipe()
         guard Cable.binary != nil else { return }   // adb travels with the app, so this cannot really happen
         // adb is asked every time: the cable may have been pulled or the phone's permission withdrawn.
-        let list = await Cable.run(["devices"], timeout: 20)   // the first call starts our own adb server
+        let list = await Cable.run(["devices"], timeout: 20)   // the first call starts the adb server
         let found = Cable.parseDevices(list.text)
         guard let serial = found.ready.first else {
             PeerManager.shared.dropCable()
