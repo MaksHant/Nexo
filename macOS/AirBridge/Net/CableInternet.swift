@@ -111,9 +111,9 @@ nonisolated enum CableNet {
         let list = serviceList()
         if let bridge = list.first(where: { $0.port.contains("Thunderbolt Bridge") }) {
             // An older build used to make its own service instead of finding the bridge: two services on one port
-            // only fight each other, so the stray one goes.
+            // only fight each other, so the stray one goes (`-removenetworkservice`, not `-delete…`).
             if bridge.name != carrierName, list.contains(where: { $0.name == carrierName }) {
-                run("/usr/sbin/networksetup", ["-deletenetworkservice", carrierName])
+                run("/usr/sbin/networksetup", ["-removenetworkservice", carrierName])
             }
             return bridge.name
         }
