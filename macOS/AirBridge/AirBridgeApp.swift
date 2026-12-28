@@ -1027,6 +1027,7 @@ struct MenuView: View {
                     .fill(d.connected ? Theme.accent : Color.secondary.opacity(0.5))
                     .frame(width: 8, height: 8)
                     .overlay(Circle().strokeBorder(.background, lineWidth: 1.5))
+                    .shadow(color: d.connected ? Theme.glow : .clear, radius: 5)
             }
             VStack(alignment: .leading, spacing: 1) {
                 Text(d.name).lineLimit(1)
