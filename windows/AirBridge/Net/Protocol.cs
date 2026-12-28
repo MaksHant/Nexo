@@ -14,7 +14,7 @@ namespace AirBridge.Net
         public const int Version = 2;
         public static readonly string AppVersion = typeof(Protocol).Assembly.GetName().Version?.ToString(3) ?? "0"; // <Version> in AirBridge.csproj
         public const string Platform = "windows";
-        public const string ServiceType = "_airbridge._tcp";
+        public const string ServiceType = "_nexo._tcp";
         public const string Path = "/v2";
         public const int BasePort = 47632;
         public const int PortCount = 10; // 47632 … 47641
