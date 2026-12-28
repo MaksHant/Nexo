@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Adds the new texts of "My server" to every language and rebuilds what the apps read: tools/i18n/relay.py
+"""Adds the new texts of "My server" and of the cable channel to every language and rebuilds what the apps read: tools/i18n/relay.py
 
 The apps ask for these texts with tr("…") / W.t("…") / {w:T '…'}, so collect.py finds their English and lists them in
-i18n/keys.json. The words themselves are in i18n/relay.json: English text → its line in each language. A language that
-already has a line keeps it. Run with no arguments: collects, adds the missing lines, says which English texts still
-have no translation anywhere, then rebuilds (build.py)."""
+i18n/keys.json. The words themselves are in i18n/relay.json and i18n/cable.json: English text → its line in each language.
+A language that already has a line keeps it. Run with no arguments: collects, adds the missing lines, says which English
+texts still have no translation anywhere, then rebuilds (build.py)."""
 
 import io, json, os, re, runpy, sys
 
@@ -16,8 +16,12 @@ sys.path.insert(0, HERE)
 import collect
 collect.main()
 
-# 2. The new lines, for every language that has none yet.
-new = json.load(io.open('i18n/relay.json', encoding='utf-8'))
+# 2. The new lines, for every language that has none yet. One file per feature so two of them never fight over a text.
+new = {}
+for extra in ('i18n/relay.json', 'i18n/cable.json'):
+    if not os.path.exists(extra): continue
+    for k, v in json.load(io.open(extra, encoding='utf-8')).items():
+        new.setdefault(k, {}).update(v)
 files = sorted(f for f in os.listdir('i18n') if re.fullmatch(r'[a-z]{2,3}(-[A-Z][a-z]{3})?\.json', f))
 loaded = {}
 for f in files:
@@ -33,7 +37,7 @@ for f in files:
     print(lang, len(added), 'added')
 
 # 3. What no language has yet (older texts of the author's, or ones not put in i18n/relay.json): the English keys, so
-# they can be translated. Until then the apps show them in English.
+they can be translated. Until then the apps show them in English.
 keys = json.load(io.open('i18n/keys.json', encoding='utf-8'))
 missing = [k for k in keys if all(k not in own for own in loaded.values())]
 print('no translation yet:', len(missing))
