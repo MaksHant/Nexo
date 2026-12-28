@@ -324,6 +324,7 @@ extension View {
             .controlSize(.small)
             .padding(.horizontal, 8)
             .frame(height: 24)
+            .frame(maxWidth: 280, alignment: .leading)
             .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(Theme.card))
             .overlay(RoundedRectangle(cornerRadius: 7, style: .continuous)
                 .strokeBorder(Color.primary.opacity(0.12), lineWidth: 1))
