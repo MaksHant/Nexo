@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
   <!-- Nexo icon, variant knot: two dots (red, blue) joined by one line that fades between them.
-       Same shapes as tools/icon/make_icons.py -->
+       Numbers match tools/icon/design.py -->
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#1B1F2A"/>
@@ -13,7 +13,7 @@
   </defs>
 
   <rect x="0" y="0" width="1024" height="1024" rx="230" fill="url(#bg)"/>
-  <line x1="343" y1="691" x2="681" y2="333" stroke="url(#link)" stroke-width="49" stroke-linecap="butt"/>
+  <line x1="343" y1="691" x2="681" y2="333" stroke="url(#link)" stroke-width="70" stroke-linecap="butt"/>
   <circle cx="343" cy="691" r="118" fill="#FF4B5E"/>
   <circle cx="681" cy="333" r="118" fill="#2E9BFF"/>
 </svg>
