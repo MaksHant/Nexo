@@ -15,7 +15,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.shazan.airbridge"
+        applicationId = "com.maks.nexo"
         minSdk = 26
         targetSdk = 36
         versionCode = 30603
