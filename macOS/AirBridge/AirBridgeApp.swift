@@ -808,6 +808,8 @@ struct MenuView: View {
         }
         .padding(Theme.md)
         .frame(width: 320)
+        .background(Theme.page)
+        .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(Theme.gradient.opacity(0.30), lineWidth: 1))
         .animation(reduceMotion ? nil : Theme.motion, value: model.controlStatus)
         .animation(reduceMotion ? nil : Theme.motion, value: model.pairPrompts)
         .onAppear {
