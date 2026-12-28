@@ -325,7 +325,7 @@ extension View {
             .padding(.horizontal, 8)
             .padding(.vertical, 2)
             .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(Theme.card))
-            .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous)
+            .overlay(RoundedRectangle(cornerRadius: 7, style: .continuous)
                 .strokeBorder(Color.primary.opacity(0.12), lineWidth: 1))
     }
 }
