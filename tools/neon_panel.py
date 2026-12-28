@@ -5,7 +5,7 @@
     python3 tools/neon_panel.py --apply
 
 Panel (AirBridgeApp.swift): the page is dark, action tiles glow in the accent gradient, the "Nexo" title is a
-gradient, section headers are the green of the icon.
+gradient, section headers are the green of the icon, the status dot of a connected device glows.
 Settings (SettingsUI.swift): tiles and the picked tab are the gradient, switches glow when on.
 """
 import io
@@ -66,7 +66,20 @@ EDITS = [
      """        .padding(Theme.md)
         .frame(width: 320)
         .background(Theme.page)
+        .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(Theme.gradient.opacity(0.30), lineWidth: 1))
         .animation(reduceMotion ? nil : Theme.motion, value: model.controlStatus)"""),
+
+    # the dot beside a connected device lights up
+    (PANEL,
+     """                Circle()
+                    .fill(d.connected ? Theme.accent : Color.secondary.opacity(0.5))
+                    .frame(width: 8, height: 8)
+                    .overlay(Circle().strokeBorder(.background, lineWidth: 1.5))""",
+     """                Circle()
+                    .fill(d.connected ? Theme.accent : Color.secondary.opacity(0.5))
+                    .frame(width: 8, height: 8)
+                    .overlay(Circle().strokeBorder(.background, lineWidth: 1.5))
+                    .shadow(color: d.connected ? Theme.glow : .clear, radius: 5)"""),
 
     # --- settings ---
     (SETTINGS,
