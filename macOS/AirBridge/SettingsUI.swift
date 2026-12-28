@@ -383,6 +383,10 @@ nonisolated enum Cable {
     static let candidates = 10
     static let serverPort = 27152
 
+    /// The switch in Settings, and where its one line of status travels (the panel keeps out of the UI's way).
+    static let onKey = "AirBridge.cableOn"
+    static let statusNote = Notification.Name("AirBridgeCableStatus")
+
     /// Where adb is: in this app (it travels with Pro mirroring), then the Android SDK, then Homebrew.
     static var binary: URL? {
         var paths: [String] = []
@@ -495,9 +499,6 @@ nonisolated enum Cable {
 @MainActor
 final class CableLink {
     static let shared = CableLink()
-    static let onKey = "AirBridge.cableOn"
-    /// The status line in Settings travels over NotificationCenter, so the network half stays out of the UI's way.
-    static let statusNote = Notification.Name("AirBridgeCableStatus")
 
     private var timer: Timer?
     private var busy = false
@@ -507,7 +508,7 @@ final class CableLink {
     private var index = 0
     private(set) var statusText = ""
 
-    var isOn: Bool { UserDefaults.standard.bool(forKey: Self.onKey) }
+    var isOn: Bool { UserDefaults.standard.bool(forKey: Cable.onKey) }
 
     /// Called when the app starts: the switch is remembered, the pipe is not.
     func resumeIfOn() {
@@ -516,7 +517,7 @@ final class CableLink {
     }
 
     func setOn(_ on: Bool) {
-        UserDefaults.standard.set(on, forKey: Self.onKey)
+        UserDefaults.standard.set(on, forKey: Cable.onKey)
         if on { start() } else { stop() }
     }
 
@@ -585,13 +586,13 @@ final class CableLink {
 
     private func setStatus(_ text: String?) {
         statusText = text ?? ""
-        NotificationCenter.default.post(name: CableLink.statusNote, object: nil, userInfo: ["text": text ?? ""])
+        NotificationCenter.default.post(name: Cable.statusNote, object: nil, userInfo: ["text": text ?? ""])
     }
 }
 
 /// Settings › the cable switch and its one line of status.
 struct CableSettingsSection: View {
-    @AppStorage(CableLink.onKey) private var on = false
+    @AppStorage(Cable.onKey) private var on = false
     @State private var status = ""
 
     var body: some View {
@@ -609,7 +610,7 @@ struct CableSettingsSection: View {
         }
         .fixedSize(horizontal: false, vertical: true)
         .onAppear { status = CableLink.shared.statusText }
-        .onReceive(NotificationCenter.default.publisher(for: CableLink.statusNote)) { note in
+        .onReceive(NotificationCenter.default.publisher(for: Cable.statusNote)) { note in
             status = (note.userInfo?["text"] as? String) ?? ""
         }
     }
