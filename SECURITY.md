@@ -2,7 +2,7 @@
 
 ## Reporting a vulnerability
 Please don't open a public issue. Report it privately on GitHub:
-**Security → Report a vulnerability** (https://github.com/ShazanZaidii/Nexo/security/advisories/new).
+**Security → Report a vulnerability** (https://github.com/MaksHant/Nexo/security/advisories/new).
 
 Start the description with this, filled in:
 
