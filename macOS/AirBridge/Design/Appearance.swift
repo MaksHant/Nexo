@@ -59,12 +59,30 @@ struct AppearanceRow: View {
                 Text(tr("Light, dark, or the way this Mac is set")).font(.caption2).foregroundStyle(.secondary).lineLimit(2)
             }
             Spacer(minLength: 8)
-            Picker(tr("Appearance"), selection: $mode) {
-                ForEach(AppearanceMode.allCases) { Text($0.title).tag($0.rawValue) }
+            // Three little buttons instead of a menu: a menu picker with a long item ("Like this Mac") is as wide
+            // as that text and pushes the whole column out of the window.
+            HStack(spacing: 2) {
+                ForEach(AppearanceMode.allCases) { m in
+                    let on = mode == m.rawValue
+                    Button {
+                        mode = m.rawValue
+                    } label: {
+                        Image(systemName: m.icon)
+                            .font(.system(size: 12.5, weight: .medium))
+                            .foregroundStyle(on ? Color(nsColor: .windowBackgroundColor) : .secondary)
+                            .frame(width: 26, height: 22)
+                            .background(RoundedRectangle(cornerRadius: 5, style: .continuous)
+                                .fill(on ? AnyShapeStyle(Color.primary) : AnyShapeStyle(Color.clear)))
+                            .contentShape(RoundedRectangle(cornerRadius: 5, style: .continuous))
+                    }
+                    .buttonStyle(.plain)
+                    .help(m.title)
+                    .accessibilityLabel(m.title)
+                    .accessibilityAddTraits(on ? .isSelected : [])
+                }
             }
-            .labelsHidden()
-            .pickerStyle(.menu)
-            .fixedSize()
+            .padding(2)
+            .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(Color.primary.opacity(0.06)))
         }
         .padding(.horizontal, 8)
         .padding(.vertical, 6)
