@@ -67,6 +67,7 @@ struct SoftSwitch: View {
                 .padding(2)
         }
         .frame(width: 34, height: 20)
+        .shadow(color: isOn ? Theme.glow : .clear, radius: 6)
     }
 }
 
