@@ -65,9 +65,11 @@ def sample(u, v):
     # Light is collected in floats and added to the sky at the end.
     light = [0.0, 0.0, 0.0]
 
-    # Each beam has its own sweep: green at the bottom, blue at the top (the same on both, so the A reads as one).
+    # Each beam has its own sweep: green at the bottom, blue at the top. The switch happens in a narrow band in
+    # the middle — a linear blend would leave almost the whole beam turquoise.
     t = (0.72 - v) / (0.72 - 0.27)
-    c = mix(BEAM_A, BEAM_B, 0.0 if t < 0 else 1.0 if t > 1 else t)
+    t = 0.0 if t < 0 else 1.0 if t > 1 else t
+    c = mix(BEAM_A, BEAM_B, 0.5 + 0.5 * math.tanh((t - 0.5) * 5.0))
     for a, b in BEAMS:
         d, h = sd_segment(u, v, a, b)
         if d < BEAM_CORE:                       # the hot core of the beam
