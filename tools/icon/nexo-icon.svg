@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Nexo icon, variant "узел": two devices (dots) joined by one line. Same shapes as tools/icon/make_icons.py -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1B1F2A"/>
+      <stop offset="1" stop-color="#090A0E"/>
+    </linearGradient>
+    <linearGradient id="link" x1="343" y1="691" x2="681" y2="333" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3EE7C8"/>
+      <stop offset="1" stop-color="#2E9BFF"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="1024" height="1024" rx="230" fill="url(#bg)"/>
+  <line x1="343" y1="691" x2="681" y2="333" stroke="url(#link)" stroke-width="61" stroke-linecap="butt"/>
+  <circle cx="343" cy="691" r="107.5" fill="#3EE7C8"/>
+  <circle cx="681" cy="333" r="107.5" fill="#2E9BFF"/>
+</svg>
