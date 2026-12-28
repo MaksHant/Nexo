@@ -485,7 +485,7 @@ struct SettingsView: View {
         AppWindows.closeMenuPanel()
         installEditMenu()
         if window == nil {
-            let host = NSHostingView(rootView: LanguageRoot { SettingsView(model: .shared) })
+            let host = NSHostingView(rootView: LanguageRoot { SettingsView(model: .shared) }.nexoAppearance())
             host.sizingOptions = []
             let w = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 460, height: 560),
                              styleMask: [.titled, .closable, .miniaturizable, .resizable],
