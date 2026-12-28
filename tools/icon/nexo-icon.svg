@@ -25,7 +25,6 @@
   </g>
   <line x1="276" y1="737" x2="512" y2="276" stroke="url(#beam)" stroke-width="23" stroke-linecap="round"/>
   <line x1="512" y1="276" x2="748" y2="737" stroke="url(#beam)" stroke-width="23" stroke-linecap="round"/>
-  <line x1="360" y1="573" x2="663" y2="573" stroke="url(#beam)" stroke-width="23" stroke-linecap="round"/>
 
   <!-- three four-pointed stars -->
   <g fill="#FFFFFF" filter="url(#glow)" opacity="0.8">
