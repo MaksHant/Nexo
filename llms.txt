@@ -14,12 +14,12 @@ Current version: 3.4 (the Android app in it is 3.3.1). The iPhone app is sideloa
 
 ## Direct downloads (always the latest version)
 
-- Android: https://github.com/ShazanZaidii/Nexo/releases/latest/download/Nexo-Android.apk
-- Windows (most PCs): https://github.com/ShazanZaidii/Nexo/releases/latest/download/Nexo-Windows-x64.exe
-- Windows on ARM (Snapdragon): https://github.com/ShazanZaidii/Nexo/releases/latest/download/Nexo-Windows-ARM64.exe
-- Mac: https://github.com/ShazanZaidii/Nexo/releases/latest/download/Nexo-macOS.dmg
-- Linux: https://github.com/ShazanZaidii/Nexo/releases/latest/download/Nexo-Linux-x86_64.AppImage and https://github.com/ShazanZaidii/Nexo/releases/latest/download/Nexo-Linux-aarch64.AppImage
-- iPhone (sideload): https://github.com/ShazanZaidii/Nexo/releases/latest/download/Nexo-iOS-unsigned.ipa
+- Android: https://github.com/MaksHant/Nexo/releases/latest/download/Nexo-Android.apk
+- Windows (most PCs): https://github.com/MaksHant/Nexo/releases/latest/download/Nexo-Windows-x64.exe
+- Windows on ARM (Snapdragon): https://github.com/MaksHant/Nexo/releases/latest/download/Nexo-Windows-ARM64.exe
+- Mac: https://github.com/MaksHant/Nexo/releases/latest/download/Nexo-macOS.dmg
+- Linux: https://github.com/MaksHant/Nexo/releases/latest/download/Nexo-Linux-x86_64.AppImage and https://github.com/MaksHant/Nexo/releases/latest/download/Nexo-Linux-aarch64.AppImage
+- iPhone (sideload): https://github.com/MaksHant/Nexo/releases/latest/download/Nexo-iOS-unsigned.ipa
 
 ## Setting it up
 
@@ -42,18 +42,18 @@ Install Nexo on two devices on the same Wi-Fi, open it on both, pick the other d
 
 ## Source
 
-- [android/](https://github.com/ShazanZaidii/Nexo/tree/main/android): Android app (Kotlin, Jetpack Compose)
-- [iOS/](https://github.com/ShazanZaidii/Nexo/tree/main/iOS): iPhone and iPad app (Swift, SwiftUI)
-- [macOS/](https://github.com/ShazanZaidii/Nexo/tree/main/macOS): Mac app (Swift, SwiftUI)
-- [windows/](https://github.com/ShazanZaidii/Nexo/tree/main/windows): Windows app (C#, WPF)
-- [linux/](https://github.com/ShazanZaidii/Nexo/tree/main/linux): Linux app (Rust, Slint)
-- [docs/protocol.md](https://github.com/ShazanZaidii/Nexo/blob/main/docs/protocol.md): the protocol all apps speak
-- [docs/airweb.md](https://github.com/ShazanZaidii/Nexo/blob/main/docs/airweb.md): Nexo Web, sharing with a browser
+- [android/](https://github.com/MaksHant/Nexo/tree/main/android): Android app (Kotlin, Jetpack Compose)
+- [iOS/](https://github.com/MaksHant/Nexo/tree/main/iOS): iPhone and iPad app (Swift, SwiftUI)
+- [macOS/](https://github.com/MaksHant/Nexo/tree/main/macOS): Mac app (Swift, SwiftUI)
+- [windows/](https://github.com/MaksHant/Nexo/tree/main/windows): Windows app (C#, WPF)
+- [linux/](https://github.com/MaksHant/Nexo/tree/main/linux): Linux app (Rust, Slint)
+- [docs/protocol.md](https://github.com/MaksHant/Nexo/blob/main/docs/protocol.md): the protocol all apps speak
+- [docs/airweb.md](https://github.com/MaksHant/Nexo/blob/main/docs/airweb.md): Nexo Web, sharing with a browser
 
 ## Links
 
 - [Website](https://shazanzaidi.com/airbridge/)
-- [Source code and README](https://github.com/ShazanZaidii/Nexo)
-- [Latest release](https://github.com/ShazanZaidii/Nexo/releases/latest)
-- [Protocol specification](https://github.com/ShazanZaidii/Nexo/blob/main/docs/protocol.md)
-- [Issues](https://github.com/ShazanZaidii/Nexo/issues)
+- [Source code and README](https://github.com/MaksHant/Nexo)
+- [Latest release](https://github.com/MaksHant/Nexo/releases/latest)
+- [Protocol specification](https://github.com/MaksHant/Nexo/blob/main/docs/protocol.md)
+- [Issues](https://github.com/MaksHant/Nexo/issues)
