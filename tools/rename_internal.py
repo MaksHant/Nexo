@@ -104,11 +104,13 @@ def plan_texts():
 
 
 def plan_names():
-    paths = []
-    for dirpath, dirnames, filenames in os.walk(ROOT):
-        dirnames[:] = [d for d in dirnames if d != ".git"]
-        for name in dirnames + filenames:
-            paths.append(Path(dirpath) / name)
+    paths = set()
+    for f in tracked():
+        paths.add(f)
+        p = f.parent
+        while p != ROOT and ROOT in p.parents:
+            paths.add(p)
+            p = p.parent
     todo = []
     for p in paths:
         rel = p.relative_to(ROOT).as_posix()
