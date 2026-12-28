@@ -18,7 +18,7 @@ struct SettingToggleRow: View {
             HStack(spacing: 10) {
                 ZStack {
                     RoundedRectangle(cornerRadius: 7, style: .continuous)
-                        .fill(isOn ? AnyShapeStyle(Theme.gradient.opacity(0.55)) : AnyShapeStyle(Color.primary.opacity(0.07)))
+                        .fill(isOn ? AnyShapeStyle(Theme.accent.opacity(0.22)) : AnyShapeStyle(Color.primary.opacity(0.07)))
                     Image(systemName: icon)
                         .font(.system(size: 12.5, weight: .medium))
                         .foregroundStyle(isOn ? .primary : .secondary)
