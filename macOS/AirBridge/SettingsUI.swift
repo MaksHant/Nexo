@@ -86,8 +86,9 @@ struct ToolPill: View {
             .padding(.horizontal, 6)
             .padding(.vertical, 6)
             .frame(maxWidth: .infinity)
-            .background(Capsule().fill(Color.primary.opacity(hovering ? 0.10 : 0.05)))
-            .overlay(Capsule().strokeBorder(Color.primary.opacity(0.08)))
+            .background(Capsule().fill(Theme.gradient.opacity(hovering ? 0.30 : 0.16)))
+            .overlay(Capsule().strokeBorder(Theme.gradient.opacity(hovering ? 0.85 : 0.45), lineWidth: 1))
+            .shadow(color: hovering ? Theme.glow : .clear, radius: 8)
             .contentShape(Capsule())
             .onHover { h in withAnimation(.easeOut(duration: 0.12)) { hovering = h } }
     }
