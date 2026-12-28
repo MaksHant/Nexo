@@ -39,7 +39,7 @@ nonisolated enum CableNet {
 
     /// What this Mac really has after everything was set up: the proxy macOS applied, and an answer that came back
     /// through the phone. The status line says this instead of assuming it worked.
-    enum Verdict: Sendable {
+    enum Verdict: Sendable, Equatable {
         case ok
         case notApplied      // macOS did not take the proxy settings
         case noAnswer        // the proxy is set, but nothing came back through the phone
@@ -349,32 +349,45 @@ final class CableInternet {
         for svc in targets { _ = await CableNet.detached { CableNet.setProxy(svc, on: true) } }
         services = targets
 
-        if await CableNet.detached({ CableNet.verify() }) == .notApplied,
-           let bridge = await CableNet.detached({ CableNet.carrierService() }) {
+        // macOS applies a change asynchronously: ask again for a few seconds before calling it a failure.
+        var verdict = await waitForVerdict(seconds: 4)
+        if verdict == .notApplied, let bridge = await CableNet.detached({ CableNet.carrierService() }) {
             carrier = bridge
             if !services.contains(bridge) {
                 _ = await CableNet.detached { CableNet.setProxy(bridge, on: true) }
                 services.append(bridge)
             }
             await CableNet.detached { CableNet.setCarrierAddress(bridge, on: true) }
-            if await CableNet.detached({ CableNet.verify() }) == .notApplied {
+            verdict = await waitForVerdict(seconds: 5)
+            if verdict == .notApplied {
                 // Sometimes the manual address is not taken; DHCP makes macOS give the interface an address of its
                 // own (169.254.x.x), which counts just the same.
                 await CableNet.detached { CableNet.setCarrierAddress(bridge, on: false) }
-                try? await Task.sleep(nanoseconds: 6_000_000_000)
-                if await CableNet.detached({ CableNet.verify() }) == .notApplied {
+                verdict = await waitForVerdict(seconds: 8)
+                if verdict == .notApplied {
                     await CableNet.detached { CableNet.setCarrierAddress(bridge, on: true) }
+                    verdict = await waitForVerdict(seconds: 5)
                 }
             }
         }
 
-        // Say what actually happened instead of assuming: the settings may not have been applied, or the phone may
-        // not answer through them.
-        switch await CableNet.detached({ CableNet.verify() }) {
+        // Say what actually happened instead of assuming.
+        switch verdict {
         case .ok: CableLink.shared.setStatus(tr("The Mac is online through the phone"))
         case .notApplied: CableLink.shared.setStatus(tr("Could not turn the proxy on: {0}", "macOS did not apply it"))
         case .noAnswer: CableLink.shared.setStatus(tr("The phone did not answer: open AirBridge on it"))
         }
+    }
+
+    /// Asks the Mac again and again for a few seconds: the settings are applied in the background.
+    private func waitForVerdict(seconds: Int) async -> CableNet.Verdict {
+        var verdict = CableNet.Verdict.notApplied
+        for _ in 0...seconds {
+            verdict = await CableNet.detached { CableNet.verify() }
+            if verdict == .ok { return .ok }
+            try? await Task.sleep(nanoseconds: 1_000_000_000)
+        }
+        return verdict
     }
 
     /// Turns the proxy off and takes the pipe down: the Mac goes back to its own internet.
