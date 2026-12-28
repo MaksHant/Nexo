@@ -59,6 +59,28 @@ object Relay {
             .putString("relay_key", value.trim()).apply()
     }
 
+    /**
+     * A paired device told us its server. A phone paired straight over the network - no QR code in between - has
+     * no other way to learn the address and the key; the pair passes them along inside the encrypted session.
+     * What the user typed in wins: only taken when this phone has none.
+     */
+    fun adopt(context: Context, msg: JSONObject) {
+        if (address(context).isNotBlank()) return
+        val a = msg.optString("addr").trim()
+        if (a.isEmpty()) return
+        setAddress(context, a)
+        val k = msg.optString("key").trim()
+        if (k.isNotEmpty()) setKey(context, k)
+        RelayAuto.setOn(context, true)
+    }
+
+    /** What this phone tells a device it is paired with: its own server, if the user set one up. */
+    fun announcement(context: Context): JSONObject? {
+        val a = address(context)
+        if (a.isBlank()) return null
+        return JSONObject().put("t", "relay_info").put("addr", a).put("key", key(context))
+    }
+
     /** "I am online at this id": the peer that dials us finds us by it, no room name or PIN involved. */
     fun here(context: Context, id: String, onDone: (Room?, String?) -> Unit) =
         request(context, "/v1/here", JSONObject().put("id", id).toString(), onDone)
