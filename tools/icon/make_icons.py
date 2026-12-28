@@ -73,10 +73,10 @@ def sample(u, v):
         if d < BEAM_CORE:                       # the hot core of the beam
             k = 1.0 - d / BEAM_CORE * 0.35
             for i in range(3):
-                light[i] += c[i] * k * 1.15
+                light[i] += c[i] * k * 0.85     # not more than 1: a brighter core burns the colour out
         g = math.exp(-(d / BEAM_GLOW) ** 2)      # and the neon halo around it
         for i in range(3):
-            light[i] += c[i] * g * 0.55
+            light[i] += c[i] * g * 0.42
 
     for sx, sy, r in STARS:
         dx = (u - sx) / r
