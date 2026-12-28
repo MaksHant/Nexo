@@ -1041,7 +1041,7 @@ struct MenuView: View {
                 Text(d.name).lineLimit(1)
                 HStack(spacing: Theme.xs) {
                     Text(d.connected ? tr("Connected") : (d.status ?? tr("Not connected")))
-                        .foregroundStyle(d.connected ? Theme.accent : .secondary)
+                        .foregroundStyle(d.connected ? Color.primary : Color.secondary)
                     if let lease {
                         Text("·").foregroundStyle(.secondary)
                         Text(lease).foregroundStyle(.primary)
