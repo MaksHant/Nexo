@@ -123,5 +123,6 @@ struct AppearanceRow: View {
         }
         .padding(.horizontal, 8)
         .padding(.vertical, 6)
+        .onChange(of: mode) { _, _ in Appearance.apply() }
     }
 }
