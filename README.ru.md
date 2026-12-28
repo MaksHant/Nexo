@@ -2,7 +2,7 @@
   <img src="docs/nexo-icon.png" width="180" alt="Nexo">
 </p>
 
-<h1 align="center">Nexo</h1>
+<h1 align="center">Nexo Astra</h1>
 
 <p align="center">
   <a href="README.md">English</a> · <b>Русский</b> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a>
