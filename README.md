@@ -4,6 +4,10 @@
 
 <h1 align="center">Nexo</h1>
 
+<p align="center">
+  <b>English</b> · <a href="README.ru.md">Русский</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a>
+</p>
+
 Cross-platform clipboard, file transfer, screen mirroring and remote control between Android, iPhone, Mac, Windows and
 Linux: copy on one device and paste on another, drag files between screens, answer calls from the computer, control a
 phone from the desk.
