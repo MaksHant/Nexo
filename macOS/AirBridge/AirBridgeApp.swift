@@ -565,6 +565,11 @@ enum Theme {
     static let page = dyn(0x000000, 0xFFFFFF)
     static let surface = dyn(0x0C0C0C, 0xF6F6F6)
     static let hairline = dyn(0x2A2A2A, 0xE2E2E2)
+    /// A card over the sky: a light film in the dark theme, white glass in the light one.
+    static let card = Color(nsColor: NSColor(name: nil) { a in
+        let isDark = a.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
+        return isDark ? NSColor.white.withAlphaComponent(0.09) : NSColor.white.withAlphaComponent(0.72)
+    })
     static let radius: CGFloat = 12
     static let xs: CGFloat = 4, sm: CGFloat = 8, md: CGFloat = 16
     static let motion = Animation.easeOut(duration: 0.18)
