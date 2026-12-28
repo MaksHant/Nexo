@@ -1,6 +1,6 @@
-# AirBridge Protocol v2
+# Nexo Protocol v2
 
-Status: **normative** for all AirBridge implementations (Android, macOS, Windows, and future Linux/iOS).
+Status: **normative** for all Nexo implementations (Android, macOS, Windows, and future Linux/iOS).
 Every implementation must follow this document exactly. Where a platform cannot do something, it must
 degrade gracefully (ignore the message, or omit the capability from `caps`), never invent a new message.
 
@@ -63,7 +63,7 @@ over mDNS and encoded in the pairing QR. Clients must never assume the port.
 
 WebSocket path: **`/v2`**. A host must reject any other path (HTTP 404) so v1 clients fail fast.
 
-**Phones host too.** Android also listens and advertises (§2.3) while AirBridge runs, so two phones on
+**Phones host too.** Android also listens and advertises (§2.3) while Nexo runs, so two phones on
 the same network pair over Wi-Fi without Bluetooth (Nearby, §10, remains the route when there is no
 shared network). The phone that dials is the client; the hosting phone accepts pairing only after its
 user confirmed the same 6 digits (§3.3 `confirm`), stores the peer as incoming-only and never dials it,
@@ -165,7 +165,7 @@ Client                                   Host
   - `ctl_target` – can be controlled (shows a virtual cursor, injects input)
   - `type_target` – can type text into the focused field (`key` messages with `text`, editing keys and
     copy/cut/paste/select-all shortcuts reach a text field). Only ever sent together with `ctl_target`. Android
-    advertises it only while its optional "AirBridge Typing & Clipboard" accessibility service runs; without it a
+    advertises it only while its optional "Nexo Typing & Clipboard" accessibility service runs; without it a
     `ctl_target` phone still takes pointer input, actions, Esc/arrows/Page Up/Down, but drops text and editing
     keys. Controllers may use it for UI hints only; they must keep sending `key` as usual and ignore caps they
     don't know.
@@ -334,7 +334,7 @@ An active attacker cannot pair (confirm digits mismatch) nor hijack an existing 
 
 - `kind` is `text` for now (`image` reserved, will use binary kind `0x02`).
 - Max 512 KiB of `text`. Larger content is not sent; the sender shows a local notice.
-- Sender: on local clipboard change, if the content differs from the last content set *by* AirBridge, send
+- Sender: on local clipboard change, if the content differs from the last content set *by* Nexo, send
   `clip` to **all** ready sessions. Local filter rules (ignore starts-with/contains) apply before sending.
 - Receiver: set the local clipboard, remember a hash of the text, and **do not** re-broadcast when the local
   clipboard monitor sees that same content (echo suppression).
@@ -346,11 +346,11 @@ An active attacker cannot pair (confirm digits mismatch) nor hijack an existing 
   a controller (§8.5) and when the app comes to the foreground with changed content.
 - Android automatic sync (setting "Send copies to my computers automatically", default on): while the service
   runs, a local copy (clipboard listener where the ROM delivers it in the background; on stock Android 10+ only
-  via the optional "AirBridge Typing & Clipboard" accessibility service, from the system clipboard overlay or a
+  via the optional "Nexo Typing & Clipboard" accessibility service, from the system clipboard overlay or a
   "Copy"/"Cut" tap; without that service only the bubble / tile / share / foreground paths remain) is debounced (400 ms),
   then read by briefly taking focus (a 1×1 overlay window, else the invisible activity) and sent as `clip`.
   Never sent automatically: clips flagged `android.content.extra.IS_SENSITIVE`, clips from another device
-  (`IS_REMOTE_DEVICE`), file lists, and AirBridge's own clips (label `AirBridge`, 2 s echo window, hash). If the
+  (`IS_REMOTE_DEVICE`), file lists, and Nexo's own clips (label `Nexo`, 2 s echo window, hash). If the
   focused read cannot happen, the bubble shows a dot ("not sent yet"); tapping it sends. Nothing runs while the
   service is not running.
 - Android floating bubble: it exists only for manual pushes. It is **hidden** while the phone is under a control
@@ -358,8 +358,8 @@ An active attacker cannot pair (confirm digits mismatch) nor hijack an existing 
   that ends.
 
 - `{"t":"clip_request"}` asks a computer for the text on its clipboard now. It answers with one `clip` to that peer,
-  under the same filters as a copy, or with nothing when there is no text to send. The iPhone's AirBridge keyboard sends it when it
-  opens, because iOS kept AirBridge from hearing the copy itself. Phones don't answer it.
+  under the same filters as a copy, or with nothing when there is no text to send. The iPhone's Nexo keyboard sends it when it
+  opens, because iOS kept Nexo from hearing the copy itself. Phones don't answer it.
 
 ### 5.1 Clipboard images and files (`clip_media`)
 
@@ -443,7 +443,7 @@ bytes 17..    : payload (1 .. 1 MiB bytes; recommended 256–512 KiB)
 
 ### 6.3 Saving
 
-- Destination: `~/Downloads/AirBridge Transfers/` (macOS, Windows, Linux) or MediaStore `Download/AirBridge
+- Destination: `~/Downloads/Nexo Transfers/` (macOS, Windows, Linux) or MediaStore `Download/Nexo
   Transfers/` (Android).
 - File name sanitisation (receiver, mandatory): take the last path component only; remove `\0`, `/`, `\`,
   control characters and `<>:"|?*`; strip leading dots and spaces and trailing dots and spaces; prefix
@@ -829,7 +829,7 @@ source→sink   {"t":"mirror_stop","reason":"user"}                // reason opt
   that advertises `mirror_source` alone and holds the iPhone's session with that computer until the broadcast ends. The stream is view only
   (`mirror_state.control` is always false: iOS takes no injected input), so the window shows no phone buttons.
 - **`mirror_state`** is sent after `mirror_info` and whenever a value changes: `control` = the phone can take input
-  (AirBridge Universal Control is on; otherwise the stream is view-only and the sink shows how to turn it on and
+  (Nexo Universal Control is on; otherwise the stream is view-only and the sink shows how to turn it on and
   sends no input), `typing` = text reaches the focused field (Typing & Clipboard service on), `locked` = keyguard
   up or screen off. A sink may also start from the `ctl_target`/`type_target` caps until the first `mirror_state`.
 - **Input** from the sink is ordinary §8.2/§8.3/§8.5 traffic under the implicit lease (§8.6): click → `ptr_abs` +
@@ -889,7 +889,7 @@ controller→target {"t":"drag_cancel","id":3}
 "Pro mirroring" on a computer shows and controls an Android phone **without** §8.7: the computer talks to the
 phone's own Wireless debugging (adb over TLS, Android 11+) and runs the open-source scrcpy server on it. That needs
 no screen-capture consent, shows no recording chip and injects input as the shell user (no accessibility service).
-None of that traffic is AirBridge protocol. AirBridge only helps with setup, because many phones turn Wireless
+None of that traffic is Nexo protocol. Nexo only helps with setup, because many phones turn Wireless
 debugging off after a restart or a Wi-Fi change:
 
 ```json
@@ -910,7 +910,7 @@ phone→computer {"t":"adb_wifi_state","dev":true,"wifi":false,"sdk":35,"opened"
 - **Pairing and connection** use Android's own mechanisms: mDNS `_adb-tls-pairing._tcp` (only while "Pair device
   with pairing code" is open) and `_adb-tls-connect._tcp` (while Wireless debugging is on), instance name
   `adb-<serial>-<random>`; `adb pair host:port code`, then `adb connect host:port`. A computer matches the service to
-  its AirBridge peer by the saved serial, then by the peer's IP address. The scrcpy wire protocol is scrcpy's
+  its Nexo peer by the saved serial, then by the peer's IP address. The scrcpy wire protocol is scrcpy's
   (version-locked: client and server versions must match exactly).
 
 ---
@@ -931,7 +931,7 @@ a Mac over its Pro mirroring link (§8.9), a Windows PC with platform-tools inst
   keeps watching for two minutes; either grants by itself once it can reach the phone),
   `unreachable` = adb couldn't reach the phone (Wireless debugging off, other network), `failed` = the command ran
   but the app-op isn't allowed. `msg` is a sentence the phone may show.
-- The computer runs `appops set <pkg> PROJECT_MEDIA allow` (`default` for revoke) and only for AirBridge's own
+- The computer runs `appops set <pkg> PROJECT_MEDIA allow` (`default` for revoke) and only for Nexo's own
   package (`com.shazan.airbridge` or a name under it); it reports success only when `appops get` reads `allow`.
 - The app-op persists until the app is uninstalled. With it granted, the phone starts a share without any prompt while
   its "Mirror without asking" switch is on, and asks with its own Allow / Not now dialog while it is off. The ongoing
@@ -1057,8 +1057,8 @@ half** (controller + target behaviour, layouts, trackpad/keyboard UI). They meet
 so the halves can be developed in parallel. The exact shapes are in each repo's `PeerBus` file:
 
 - Android: `app/src/main/java/com/shazan/airbridge/net/PeerBus.kt`
-- macOS: `AirBridge/PeerBus.swift`
-- Windows: `AirBridge/PeerBus.cs`
+- macOS: `Nexo/PeerBus.swift`
+- Windows: `Nexo/PeerBus.cs`
 
 The network half **implements** `send/broadcast/sendBinary/peers` and **calls** the registered handlers; the
 input half **registers** the handlers and **calls** `send/broadcast/sendBinary`. Control-type messages routed
@@ -1112,7 +1112,7 @@ the text and presses Send, and closes the list again. It marks `reply:true` on a
 
 - `notif_state`: `notifs` = this phone forwards notifications now; `calls` = it reports calls. `why` (only with
   `notifs:false`): `off` = turned off on the phone, `no_access` = turned on but notification access is not allowed
-  (the sink may say "Allow notification access for AirBridge on your phone"). A sink that receives `notifs:false`
+  (the sink may say "Allow notification access for Nexo on your phone"). A sink that receives `notifs:false`
   removes everything it shows from that phone.
 - After every `ready`, the source sends `notif_state`, then `notif_reset` followed by the notifications currently on
   the phone as `notif_post` with `alert:false` (a quiet resync: listed, no banner, no sound).
@@ -1142,7 +1142,7 @@ the text and presses Send, and closes the list again. It marks `reply:true` on a
 - What a source forwards (Android): the whole shade, so the sink's list mirrors it. Ongoing, foreground-service,
   media and system notifications go as `kind:"ongoing"`; low/min importance ones (except conversations), status
   categories and the system UI's as `kind:"silent"`. Left out: group summaries (their children carry the content),
-  empty ones, AirBridge's own, and apps the user muted. While the phone is locked and the user chose to hide sensitive
+  empty ones, Nexo's own, and apps the user muted. While the phone is locked and the user chose to hide sensitive
   content on the lock screen, they go with the contents hidden; the full version follows (quietly) at unlock. Floods
   are rate limited per app (newest version per `key` wins), status entries more tightly (they can change every
   second: a download's progress, a timer).
@@ -1188,7 +1188,7 @@ S→K {"t":"call_result","id":"c3-mxk2a1","op":"answer","ok":false,"reason":"no_
   call audio over the network, so sinks show the controls only and say so. Android may turn the phone's speaker on
   when a call is answered from a computer (user setting). Mute and speaker are best effort; `call_state` reflects
   what the phone reports.
-  A computer with `call_audio` can still carry the audio over Bluetooth (§13.4); that never goes over AirBridge.
+  A computer with `call_audio` can still carry the audio over Bluetooth (§13.4); that never goes over Nexo.
 
 ### 13.4 Call audio through the computer (Bluetooth hands-free)
 
@@ -1203,7 +1203,7 @@ only when the user answers on the computer or picks the computer in the call's A
 
 A computer can be the phone's Bluetooth **Hands-Free unit** (HFP "HF"; the phone is the Audio Gateway), the way
 Phone Link and headsets do it: the user talks and listens on the computer's microphone and speakers. The audio
-travels over Bluetooth (SCO), never over AirBridge. The phone and the computer must be paired over Bluetooth
+travels over Bluetooth (SCO), never over Nexo. The phone and the computer must be paired over Bluetooth
 classic first (the computer's "Talk from your Mac" setup guides this). Two small messages help the computer
 route the audio well:
 
@@ -1368,7 +1368,7 @@ K→S {"t":"call_action","id":"c4-mxk2b0","op":"route","dev":"phone:bt:AA:BB:CC:
   held; a missing or unknown `dev` is malformed / `failed`). Android: the speaker goes through the phone app's own
   Speaker notification button when it has one; otherwise, and for headsets, `setCommunicationDevice` - which then takes
   priority over the phone app's own audio button until the call ends or another pick here. Choosing the earpiece first
-  releases anything AirBridge forced (back to the phone's own choice) and forces the earpiece only if a headset would
+  releases anything Nexo forced (back to the phone's own choice) and forces the earpiece only if a headset would
   otherwise keep the call. Older sources (no `routes`, no `route` in `can`) only take `speaker_on` / `speaker_off`.
 - Moving the call onto the computer itself is not a phone route: the computer connects as the phone's hands-free unit
   (§13.4). The phone's own call screen also lists the computer as a Bluetooth device, so the user can move the audio
@@ -1390,7 +1390,7 @@ battery list, so it shows in the Batteries widget (a phone with the phone pictur
 
 ## 15. Screen time
 
-A device that wants its screen time shown on a computer (the AirBridge widget and Screen Time page on a Mac, the Screen
+A device that wants its screen time shown on a computer (the Nexo widget and Screen Time page on a Mac, the Screen
 Time window on Windows) sends it to every ready peer that advertised the `screentime_sink` cap. Any platform can send it: a phone, a Windows or Linux PC, another Mac.
 
 ```json
@@ -1430,7 +1430,7 @@ Time window on Windows) sends it to every ready peer that advertised the `screen
 ## 16. Unlock with a computer's fingerprint
 
 A computer that has just checked its owner's fingerprint asks a phone to open; the phone enters the lock the user
-enrolled in AirBridge (a pattern, PIN or password) as genuine touch, through the accessibility services, onto whatever
+enrolled in Nexo (a pattern, PIN or password) as genuine touch, through the accessibility services, onto whatever
 is in front — the phone's own lock screen, or an app lock. The credential is sealed on the phone with an Android
 Keystore key and is never sent off the phone, shown or typed anywhere but onto its own lock. The computer only vouches
 that a registered fingerprint just matched; it never learns the credential. Off by default; the user turns it on and
@@ -1469,7 +1469,7 @@ S→K {"t":"unlock_result","id":"3f1c…","ok":true}
 
 iOS suspends an app seconds after it leaves the screen, and its sockets with it. A Bluetooth subscription survives that: iOS
 starts the app for about ten seconds when a subscribed characteristic changes. A computer that has an iPhone among its paired
-devices runs this GATT service and advertises its UUID; the iPhone (switch "Reach this iPhone when AirBridge is closed", off
+devices runs this GATT service and advertises its UUID; the iPhone (switch "Reach this iPhone when Nexo is closed", off
 by default) scans for it, connects and stays subscribed.
 
 | UUID | Properties | Value |
@@ -1502,6 +1502,6 @@ never leave that computer.
   ANCS has none.
 - An incoming call becomes `call_state` `ringing` with the caller as iOS shows it; `answer` and `decline` press its two
   buttons. The sound stays on the iPhone, unless the computer is also its hands-free unit (§13.4).
-- Anything from AirBridge's own iPhone app is dropped: it came from another device in the first place.
+- Anything from Nexo's own iPhone app is dropped: it came from another device in the first place.
 - macOS hides ANCS from apps, so a Mac can't do this.
 

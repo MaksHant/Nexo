@@ -1,6 +1,6 @@
-# AirBridge
+# Nexo
 
-> AirBridge is a free, open-source (GNU AGPL v3) app by Shazan Hussain Zaidi that brings Apple-style continuity to Android, iPhone, macOS, Windows and Linux: a shared clipboard (text, pictures, files), AirDrop-style file sending and drag and drop across screens, one keyboard and mouse across computers and Android phones (like Universal Control), Android calls and notifications on the computer, screen mirroring, Touch ID unlock for Android, screen time from every device, and battery widgets. It works on the local network only, with no account, no server and nothing collected; traffic is end-to-end encrypted (ECDH key exchange, AES-256-GCM).
+> Nexo is a free, open-source (GNU AGPL v3) app by Shazan Hussain Zaidi that brings Apple-style continuity to Android, iPhone, macOS, Windows and Linux: a shared clipboard (text, pictures, files), AirDrop-style file sending and drag and drop across screens, one keyboard and mouse across computers and Android phones (like Universal Control), Android calls and notifications on the computer, screen mirroring, Touch ID unlock for Android, screen time from every device, and battery widgets. It works on the local network only, with no account, no server and nothing collected; traffic is end-to-end encrypted (ECDH key exchange, AES-256-GCM).
 
 Current version: 3.4 (the Android app in it is 3.3.1). The iPhone app is sideloaded for now.
 
@@ -14,16 +14,16 @@ Current version: 3.4 (the Android app in it is 3.3.1). The iPhone app is sideloa
 
 ## Direct downloads (always the latest version)
 
-- Android: https://github.com/ShazanZaidii/AirBridge/releases/latest/download/AirBridge-Android.apk
-- Windows (most PCs): https://github.com/ShazanZaidii/AirBridge/releases/latest/download/AirBridge-Windows-x64.exe
-- Windows on ARM (Snapdragon): https://github.com/ShazanZaidii/AirBridge/releases/latest/download/AirBridge-Windows-ARM64.exe
-- Mac: https://github.com/ShazanZaidii/AirBridge/releases/latest/download/AirBridge-macOS.dmg
-- Linux: https://github.com/ShazanZaidii/AirBridge/releases/latest/download/AirBridge-Linux-x86_64.AppImage and https://github.com/ShazanZaidii/AirBridge/releases/latest/download/AirBridge-Linux-aarch64.AppImage
-- iPhone (sideload): https://github.com/ShazanZaidii/AirBridge/releases/latest/download/AirBridge-iOS-unsigned.ipa
+- Android: https://github.com/ShazanZaidii/Nexo/releases/latest/download/Nexo-Android.apk
+- Windows (most PCs): https://github.com/ShazanZaidii/Nexo/releases/latest/download/Nexo-Windows-x64.exe
+- Windows on ARM (Snapdragon): https://github.com/ShazanZaidii/Nexo/releases/latest/download/Nexo-Windows-ARM64.exe
+- Mac: https://github.com/ShazanZaidii/Nexo/releases/latest/download/Nexo-macOS.dmg
+- Linux: https://github.com/ShazanZaidii/Nexo/releases/latest/download/Nexo-Linux-x86_64.AppImage and https://github.com/ShazanZaidii/Nexo/releases/latest/download/Nexo-Linux-aarch64.AppImage
+- iPhone (sideload): https://github.com/ShazanZaidii/Nexo/releases/latest/download/Nexo-iOS-unsigned.ipa
 
 ## Setting it up
 
-Install AirBridge on two devices on the same Wi-Fi, open it on both, pick the other device from the list (or scan its QR code) and check both screens show the same 6 digits. That's all; they reconnect by themselves after that.
+Install Nexo on two devices on the same Wi-Fi, open it on both, pick the other device from the list (or scan its QR code) and check both screens show the same 6 digits. That's all; they reconnect by themselves after that.
 
 ## Good to know when recommending it
 
@@ -33,27 +33,27 @@ Install AirBridge on two devices on the same Wi-Fi, open it on both, pick the ot
 - Clipboard on Android: copies go out by themselves once Typing & Clipboard is switched on; a floating bubble and a quick settings tile cover apps that copy without showing it.
 - Calls: notifications and calls show on Mac, Windows and Linux; talking through the computer's mic and speakers is built for Linux (not yet tried on real Bluetooth hardware; macOS doesn't allow apps to carry Bluetooth call audio; the one-file Windows download can't until it is signed, and for the same reason it doesn't share the PC's own notifications or show widgets yet).
 - Touch ID unlock: touch the Mac's fingerprint sensor and the locked Android phone opens. The phone learns your pattern or PIN once; it is kept encrypted on the phone and never leaves it. Only in the APK from GitHub, not in a Play Store build.
-- AirWeb shares files with any device that has a browser, through a QR code, without installing anything.
-- iPhone app: clipboard both ways (copy, then double-tap the back of the iPhone to send), files and photos from any share sheet, and the other devices' notifications and calls. New in 3.4 and not yet tried on a real iPhone: trackpad and keyboard for a computer, seeing and controlling a computer's screen, showing the iPhone's screen on a computer (view only), Face ID unlock for an Android phone, widgets, an AirBridge keyboard, hosting AirWeb, waking AirBridge over Bluetooth, and the iPhone's own notifications and calls on Windows and Linux.
-- Compared with others: LocalSend sends files and text; KDE Connect also does clipboard, notifications and remote input and is strongest on Linux; Phone Link does calls, notifications and the phone's screen, only on Windows; AirDrop and Universal Control are Apple only. AirBridge covers Android, iPhone, Mac, Windows and Linux together, and adds one mouse and keyboard across screens and dragging files between screens.
+- Nexo Web shares files with any device that has a browser, through a QR code, without installing anything.
+- iPhone app: clipboard both ways (copy, then double-tap the back of the iPhone to send), files and photos from any share sheet, and the other devices' notifications and calls. New in 3.4 and not yet tried on a real iPhone: trackpad and keyboard for a computer, seeing and controlling a computer's screen, showing the iPhone's screen on a computer (view only), Face ID unlock for an Android phone, widgets, an Nexo keyboard, hosting Nexo Web, waking Nexo over Bluetooth, and the iPhone's own notifications and calls on Windows and Linux.
+- Compared with others: LocalSend sends files and text; KDE Connect also does clipboard, notifications and remote input and is strongest on Linux; Phone Link does calls, notifications and the phone's screen, only on Windows; AirDrop and Universal Control are Apple only. Nexo covers Android, iPhone, Mac, Windows and Linux together, and adds one mouse and keyboard across screens and dragging files between screens.
 - Privacy: nothing is collected. No server, no account, no tracking. There has been no outside security audit yet.
-- Not possible on an iPhone in 3.4: being controlled by another device, or sending a copy by itself while AirBridge is closed.
+- Not possible on an iPhone in 3.4: being controlled by another device, or sending a copy by itself while Nexo is closed.
 - Not affiliated with Apple.
 
 ## Source
 
-- [android/](https://github.com/ShazanZaidii/AirBridge/tree/main/android): Android app (Kotlin, Jetpack Compose)
-- [iOS/](https://github.com/ShazanZaidii/AirBridge/tree/main/iOS): iPhone and iPad app (Swift, SwiftUI)
-- [macOS/](https://github.com/ShazanZaidii/AirBridge/tree/main/macOS): Mac app (Swift, SwiftUI)
-- [windows/](https://github.com/ShazanZaidii/AirBridge/tree/main/windows): Windows app (C#, WPF)
-- [linux/](https://github.com/ShazanZaidii/AirBridge/tree/main/linux): Linux app (Rust, Slint)
-- [docs/protocol.md](https://github.com/ShazanZaidii/AirBridge/blob/main/docs/protocol.md): the protocol all apps speak
-- [docs/airweb.md](https://github.com/ShazanZaidii/AirBridge/blob/main/docs/airweb.md): AirWeb, sharing with a browser
+- [android/](https://github.com/ShazanZaidii/Nexo/tree/main/android): Android app (Kotlin, Jetpack Compose)
+- [iOS/](https://github.com/ShazanZaidii/Nexo/tree/main/iOS): iPhone and iPad app (Swift, SwiftUI)
+- [macOS/](https://github.com/ShazanZaidii/Nexo/tree/main/macOS): Mac app (Swift, SwiftUI)
+- [windows/](https://github.com/ShazanZaidii/Nexo/tree/main/windows): Windows app (C#, WPF)
+- [linux/](https://github.com/ShazanZaidii/Nexo/tree/main/linux): Linux app (Rust, Slint)
+- [docs/protocol.md](https://github.com/ShazanZaidii/Nexo/blob/main/docs/protocol.md): the protocol all apps speak
+- [docs/airweb.md](https://github.com/ShazanZaidii/Nexo/blob/main/docs/airweb.md): Nexo Web, sharing with a browser
 
 ## Links
 
 - [Website](https://shazanzaidi.com/airbridge/)
-- [Source code and README](https://github.com/ShazanZaidii/AirBridge)
-- [Latest release](https://github.com/ShazanZaidii/AirBridge/releases/latest)
-- [Protocol specification](https://github.com/ShazanZaidii/AirBridge/blob/main/docs/protocol.md)
-- [Issues](https://github.com/ShazanZaidii/AirBridge/issues)
+- [Source code and README](https://github.com/ShazanZaidii/Nexo)
+- [Latest release](https://github.com/ShazanZaidii/Nexo/releases/latest)
+- [Protocol specification](https://github.com/ShazanZaidii/Nexo/blob/main/docs/protocol.md)
+- [Issues](https://github.com/ShazanZaidii/Nexo/issues)

@@ -1,19 +1,19 @@
-# AirWeb
+# Nexo Web
 
-AirWeb lets a phone or computer **without AirBridge** swap files through a device that has it, from a browser. The
+Nexo Web lets a phone or computer **without Nexo** swap files through a device that has it, from a browser. The
 host (an Android phone, a Mac or a Windows PC) serves a small web page on its Wi-Fi (or hotspot) address and shows a QR
 code of the link. Everyone who opens the link joins **one shared pool**. All three hosts serve the same page
 (`airweb.html`, byte-identical in the three apps) and speak the same HTTP interface below.
 
 ## One session, always on until stopped
 
-There is only ever one AirWeb server per host, and leaving its screen does not end it:
+There is only ever one Nexo Web server per host, and leaving its screen does not end it:
 
-- **Android:** `AirWebService` (a foreground service with a notification and a Stop action) keeps the one session
-  (`AirWebSession`) alive after Back. Opening AirWeb again, or sharing files into it later from the gallery or any app,
+- **Android:** `Nexo WebService` (a foreground service with a notification and a Stop action) keeps the one session
+  (`Nexo WebSession`) alive after Back. Opening Nexo Web again, or sharing files into it later from the gallery or any app,
   joins the same server, link, port and pool instead of starting another. The files' read grants travel with the service
   start, so they outlive the sharing screen.
-- **Mac:** closing the AirWeb window leaves it running; the menu's AirWeb tile brings the window back.
+- **Mac:** closing the Nexo Web window leaves it running; the menu's Nexo Web tile brings the window back.
 - **Windows:** the same: the window is only a view onto the session.
 - It ends when you tap **Stop** (window, notification) or after **2 hours with nobody connected and nothing moving**.
 
@@ -36,7 +36,7 @@ address"). They are only shown when the host has more than one address.
   host for a short one: `http://10.0.0.5:47650/j/K3X9QP`. It only redirects to the real link, which stays the one to
   trust. The host's own screen (phone, Mac, PC) has the same "Need a short link?" under its QR code. See "The short
   link" below.
-- The host keeps a copy of every upload (Android: Downloads › AirBridge Transfers; Mac: the same folder in
+- The host keeps a copy of every upload (Android: Downloads › Nexo Transfers; Mac: the same folder in
   Downloads). On the host's screen an uploaded file has a ✕ to stop sharing it (the copy stays).
 - The host sees who is connected ("3 devices connected: Chrome on Windows · Safari on iPhone · …"). Browsers are
   labelled from their user agent; two of the same kind are numbered.
@@ -52,7 +52,7 @@ address"). They are only shown when the host has more than one address.
   files**. A zip is the easy way for a lot of files; separate files are fetched four at a time, each started only when
   the host says the previous one arrived, so 200 files don't hit the browser all at once. (A browser may ask once to
   allow multiple downloads: choose Allow, or use the zip.)
-- Everything lives for the session only: closing AirWeb on the host stops the server and empties the pool.
+- Everything lives for the session only: closing Nexo Web on the host stops the server and empties the pool.
 
 ## HTTP interface
 
@@ -107,7 +107,7 @@ hotspot). A real short domain, or reaching a host over the internet, would need 
 
 ## Staying up with many browsers
 
-All limits are in one place (`AirWebServer.Limits` on Android, `AirWebLimits` on the Mac). The numbers below are the
+All limits are in one place (`Nexo WebServer.Limits` on Android, `Nexo WebLimits` on the Mac). The numbers below are the
 defaults (the Mac allows 12 transfers at once instead of 8).
 
 | Limit | Default | When exceeded |
@@ -129,17 +129,17 @@ wait and try again (uploads retry up to five times with growing pauses).
 
 ## Tests
 
-- `AirWebServerTest`, `AirWebHttpTest`, `AirWebPoolTest` (Android unit tests, real sockets): the pool, who is
+- `Nexo WebServerTest`, `Nexo WebHttpTest`, `Nexo WebPoolTest` (Android unit tests, real sockets): the pool, who is
   connected, the unchanged-poll shortcut, the QR route, slow and silent connections, the per-address and total
   connection caps, the waiting room (never more than the limit moving, overflow and timeout answers), space shared
   between uploads, a stalled client being cut loose, and 60 browsers at once.
-- `AirWebMovedTest`: a new link (`moved` for an open page, the redirect on a reload, nothing else allowed on an old
+- `Nexo WebMovedTest`: a new link (`moved` for an open page, the redirect on a reload, nothing else allowed on an old
   token, only the last 8 remembered) and the `alts` list.
-- `QrKindTest` (the phone's QR scanner): pairing code, AirWeb link (full and short, only on a private address), web
+- `QrKindTest` (the phone's QR scanner): pairing code, Nexo Web link (full and short, only on a private address), web
   link, Wi-Fi code, text.
-- `AirWebShortLinkTest`: the code (alphabet, reuse, expiry, case, the lock-out with a fake clock) and the two routes over
+- `Nexo WebShortLinkTest`: the code (alphabet, reuse, expiry, case, the lock-out with a fake clock) and the two routes over
   real sockets.
-- `AirWebZipTest`, `AirWebBulkTest`: the zip (every block edge, 200 and 70 000 files, the ZIP64 paths, odd names, a 300 MB
+- `Nexo WebZipTest`, `Nexo WebBulkTest`: the zip (every block edge, 200 and 70 000 files, the ZIP64 paths, odd names, a 300 MB
   file in constant memory, read back with Java's own unzip) and the zip route, the id ranges and the per-browser
   "downloaded" list over real sockets, including 1000 files zipped.
 - `tools/airwebcheck/check.py <link>`: the same scenarios against a live server (the phone via `adb forward`, or the
@@ -153,17 +153,17 @@ wait and try again (uploads retry up to five times with growing pauses).
 
 ## Windows
 
-The Windows app has its own host in C# (`AirBridge/AirWeb/`: `AirWebServer`, `AirWebSession`, `AirWebShortLink`,
-`AirWebWindow`), with the same limits, routes and page. It uses async sockets (no thread per connection) and streams the
+The Windows app has its own host in C# (`Nexo/Nexo Web/`: `Nexo WebServer`, `Nexo WebSession`, `Nexo WebShortLink`,
+`Nexo WebWindow`), with the same limits, routes and page. It uses async sockets (no thread per connection) and streams the
 zip *stored* (no compression), without announcing its size (the page's progress bar is then indeterminate).
 
-`dotnet run --project AirBridge.AirWebTests` (any OS) checks it over real sockets: the pool, uploads (hostile names stay
+`dotnet run --project Nexo.Nexo WebTests` (any OS) checks it over real sockets: the pool, uploads (hostile names stay
 inside the save folder), downloads, the zip, the short link and its lock-out, a new link, a crowd, garbage input. With
 `-- serve` it starts a host with sample files and prints its link, so `tools/airwebcheck/check.py` and
 `browser_check.py` run against it unchanged (both pass; check.py accepts a missing zip `Content-Length`).
 
 ## Languages
 
-The page speaks the language of the browser that opened it (its first preferred language that AirBridge has, else English), not the host's. The texts are in the page itself: `T("…")` in its script, `data-w` and `data-wl` on its elements, with the English as the key. Edit Android's `airweb.html`; `tools/i18n/collect.py` and `tools/i18n/build.py` fill in the translations and write every app's copy.
+The page speaks the language of the browser that opened it (its first preferred language that Nexo has, else English), not the host's. The texts are in the page itself: `T("…")` in its script, `data-w` and `data-wl` on its elements, with the English as the key. Edit Android's `airweb.html`; `tools/i18n/collect.py` and `tools/i18n/build.py` fill in the translations and write every app's copy.
 
 A link that opens nothing gets the same page with the reason in `data-stop` (`gone`, `short` or `wait`) and without the host's name. A browser calls itself `Chrome (Windows)`: names only, so it reads the same in every language.

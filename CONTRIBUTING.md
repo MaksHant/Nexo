@@ -8,8 +8,8 @@ Thanks for wanting to help. A translation, a fix, a feature, testing on a device
 against it. When you open the pull request on GitHub, set **base** to `dev`.
 
 ```
-git clone https://github.com/<you>/AirBridge
-cd AirBridge
+git clone https://github.com/<you>/Nexo
+cd Nexo
 git checkout dev
 git checkout -b my-change
 ```
@@ -19,7 +19,7 @@ The quotes are needed because of the brackets in the name.
 Already started from `main`? Move your work over before opening the pull request:
 
 ```
-git remote add upstream https://github.com/ShazanZaidii/AirBridge
+git remote add upstream https://github.com/ShazanZaidii/Nexo
 git fetch upstream
 git rebase --onto upstream/dev upstream/main my-change
 ```
@@ -31,21 +31,21 @@ If the only conflicts are in the generated word lists (`Words.json`, `words.json
 
 - One thing per pull request. Two small ones are easier to read than one big one.
 - Say how you tested it, and on what: which phone, which OS and version. "It builds" isn't tested.
-- Write commit messages as a plain sentence of what changed for the person using AirBridge. If you can, start with the folder
+- Write commit messages as a plain sentence of what changed for the person using Nexo. If you can, start with the folder
   it touches: `android:`, `macOS:`, `iOS:`, `windows:`, `linux:`, or `repo:` for anything across apps.
 - [project-structure.md](project-structure.md) explains the folders, the branches and how releases work.
 
 ## Translations
 
 Every text lives in `i18n/<language>.json`. Change or add yours there, then run `python3 tools/i18n/build.py`. It fills in
-every app and AirWeb, and tells you what's still missing. Android's own texts are in
+every app and Nexo Web, and tells you what's still missing. Android's own texts are in
 `android/app/src/main/res/values-<language>/`.
 
-Adding a whole new language? Do it the way Korean came in: [#48](https://github.com/ShazanZaidii/AirBridge/pull/48).
+Adding a whole new language? Do it the way Korean came in: [#48](https://github.com/ShazanZaidii/Nexo/pull/48).
 
 ## Bugs and ideas
 
-Open an [issue](https://github.com/ShazanZaidii/AirBridge/issues). For a security problem, don't: report it privately, as
+Open an [issue](https://github.com/ShazanZaidii/Nexo/issues). For a security problem, don't: report it privately, as
 [SECURITY.md](SECURITY.md) explains.
 
 ## What happens next

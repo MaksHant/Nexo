@@ -1,9 +1,9 @@
-# Releasing AirBridge
+# Releasing Nexo
 
 One version for every system, built, tested and published by GitHub ([release.yml](../.github/workflows/release.yml)).
 
 1. `tools/release/set_version.sh 3.6.0` puts the version into every app.
-2. Write `.github/release-notes.md`. Its first line is the title of the release. Write the version as `AirBridge v3.6`: that is what people search for.
+2. Write `.github/release-notes.md`. Its first line is the title of the release. Write the version as `Nexo v3.6`: that is what people search for.
    The Android setup video ([.github/android-setup.md](../.github/android-setup.md)) is added under the download table by itself.
 3. Commit, push to `main`.
 4. On GitHub: Actions, **Release**, Run workflow. Give the version and a sentence for the update card. It is a dry run unless
@@ -20,7 +20,7 @@ Pushing to the branch `release-test` is a dry run of whatever is on it.
 The branch `updates` holds two files and nothing else: `updates.json` (version, what's new, and for every system the link, size and
 SHA-256) and `updates.json.sig`. The workflow writes them once the release is out. (3.5 still looked beside the downloads, so 3.6
 carries the two files there as well, and later releases don't.) An app reads both once when it starts and, on a computer, once a day. The request says nothing but
-"AirBridge", and "Tell me about new versions" in Settings turns it off.
+"Nexo", and "Tell me about new versions" in Settings turns it off.
 
 - The list must be signed (ECDSA P-256, SHA-256) with the release key. The apps know only its public half, so a list or a download
   that was changed on the way, or put there by somebody else, is ignored.
@@ -39,6 +39,6 @@ version and leaves the APK in a draft release, where the workflow takes it from.
 
 | Secret | |
 |---|---|
-| `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD` | the key every AirBridge APK is signed with |
+| `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD` | the key every Nexo APK is signed with |
 | `UPDATE_KEY` | signs `updates.json` |
-| `MAC_CERT_P12_BASE64`, `MAC_CERT_PASSWORD` | a self-made certificate, always the same one, so that macOS keeps AirBridge's permissions over an update. Without it the app is signed ad hoc |
+| `MAC_CERT_P12_BASE64`, `MAC_CERT_PASSWORD` | a self-made certificate, always the same one, so that macOS keeps Nexo's permissions over an update. Without it the app is signed ad hoc |

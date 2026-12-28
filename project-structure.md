@@ -1,6 +1,6 @@
 # How this repo works
 
-AirBridge is one app on five systems, and all of them live here, in one repo. This is how it's laid out, what each branch is
+Nexo is one app on five systems, and all of them live here, in one repo. This is how it's laid out, what each branch is
 for, how commits go in and how a release gets out. Partly so I don't forget, and partly so you know where to look if you
 want to help.
 
@@ -60,7 +60,7 @@ exactly as you made them, so GitHub shows it as merged and you're in Contributor
 `[by @you] your message`, on `main` and on `dev`. Russian (@DaniilMorozov) and Korean (@heyroocoke) came in like
 that.
 
-For a translation, edit `i18n/<language>.json` and run `python3 tools/i18n/build.py`. It fills in every app, AirWeb and
+For a translation, edit `i18n/<language>.json` and run `python3 tools/i18n/build.py`. It fills in every app, Nexo Web and
 Android's own texts, and tells you what's still missing.
 
 ## A round, start to finish
