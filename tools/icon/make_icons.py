@@ -11,7 +11,7 @@ Writes into tools/icon/out/:
     linux/nexo-<size>.png
 
 The design (variant bridge): a dark rounded square with an arch — the bridge — and a dot at each end: the two
-devices it joins.
+devices it joins. Red on the left, blue on the right.
 """
 import math
 import os
@@ -25,14 +25,14 @@ OUT = os.path.join(HERE, "out")
 # ---- the design ----
 BG_TOP = (0x1B, 0x1F, 0x2A)
 BG_BOTTOM = (0x09, 0x0A, 0x0E)
-ACCENT_A = (0x3E, 0xE7, 0xC8)      # teal: the left device
+ACCENT_A = (0xFF, 0x4B, 0x5E)      # red: the left device
 ACCENT_B = (0x2E, 0x9B, 0xFF)      # blue: the right device
 
 CORNER = 0.225                     # squircle radius, in a 0..1 square
 ARC_C = (0.5, 0.655)               # centre of the bridge arch
 ARC_R = 0.255                      # its radius
-ARC_HW = 0.048                     # half thickness of the arch
-DOT_R = 0.082                      # the two devices at its ends
+ARC_HW = 0.036                     # half thickness of the arch
+DOT_R = 0.098                      # the two devices at its ends
 LEFT_DOT = (ARC_C[0] - ARC_R, ARC_C[1])
 RIGHT_DOT = (ARC_C[0] + ARC_R, ARC_C[1])
 
@@ -65,7 +65,7 @@ def sample(u, v):
     if sd_round_rect(u, v, 0.5, 0.5, CORNER) > 0:
         return (0, 0, 0, 0)
     col = mix(BG_TOP, BG_BOTTOM, v)                # background: a soft vertical gradient
-    if sd_arch(u, v) < ARC_HW:                     # the bridge itself, teal on the left into blue on the right
+    if sd_arch(u, v) < ARC_HW:                     # the bridge itself, red on the left into blue on the right
         t = (u - LEFT_DOT[0]) / (RIGHT_DOT[0] - LEFT_DOT[0])
         col = mix(ACCENT_A, ACCENT_B, 0.0 if t < 0 else 1.0 if t > 1 else t)
     if math.hypot(u - LEFT_DOT[0], v - LEFT_DOT[1]) < DOT_R:
