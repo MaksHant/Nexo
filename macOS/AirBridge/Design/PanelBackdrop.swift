@@ -71,13 +71,24 @@ struct PanelTitleTile: View {
                 .fill(Color.primary.opacity(0.12))
                 .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous)
                     .strokeBorder(Color.primary.opacity(0.18), lineWidth: 1))
-            // The very sign the menu bar shows (two dots and the beam), not a symbol of its own.
-            Image("MenuBarIcon")
-                .renderingMode(.template)
-                .resizable()
-                .interpolation(.high)
-                .frame(width: 18, height: 18)
-                .foregroundStyle(.primary)
+            // The very sign the menu bar shows (two dots and the beam), drawn right here so it sits in the middle
+            // of the tile; the 18 px picture from the asset was off-centre and its dot poked past the tile.
+            Canvas { ctx, size in
+                let s = min(size.width, size.height)
+                let a = CGPoint(x: 0.26 * s, y: 0.74 * s)
+                let b = CGPoint(x: 0.74 * s, y: 0.26 * s)
+                var line = Path()
+                line.move(to: a)
+                line.addLine(to: b)
+                ctx.stroke(line, with: .color(.primary),
+                           style: StrokeStyle(lineWidth: 0.104 * s, lineCap: .round))
+                let r = 0.165 * s
+                for p in [a, b] {
+                    ctx.fill(Path(ellipseIn: CGRect(x: p.x - r, y: p.y - r, width: r * 2, height: r * 2)),
+                             with: .color(.primary))
+                }
+            }
+            .frame(width: 19, height: 19)
         }
         .frame(width: 34, height: 34)
     }
