@@ -391,6 +391,7 @@ struct SettingsView: View {
             .padding(Theme.md)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
+        .background(PanelBackdrop())
         .frame(width: 460, height: 560)
     }
 
