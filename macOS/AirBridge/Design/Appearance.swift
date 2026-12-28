@@ -1,0 +1,72 @@
+import AppKit
+import SwiftUI
+
+/// Which look the app uses: the Mac's own (what it is set to), light, or dark. Chosen in Settings › Appearance.
+enum AppearanceMode: String, CaseIterable, Identifiable {
+    case system, light, dark
+    var id: String { rawValue }
+    var title: String {
+        switch self {
+        case .system: tr("Like this Mac")
+        case .light: tr("Light")
+        case .dark: tr("Dark")
+        }
+    }
+}
+
+enum Appearance {
+    static let key = "Nexo.appearance"
+
+    static var mode: AppearanceMode {
+        AppearanceMode(rawValue: UserDefaults.standard.string(forKey: key) ?? "") ?? .system
+    }
+
+    static var colorScheme: ColorScheme? {
+        switch mode {
+        case .light: .light
+        case .dark: .dark
+        case .system: nil
+        }
+    }
+}
+
+extension View {
+    /// Applies the appearance picked in Settings (or leaves the Mac's own).
+    @ViewBuilder func nexoAppearance() -> some View {
+        switch Appearance.mode {
+        case .light: preferredColorScheme(.light)
+        case .dark: preferredColorScheme(.dark)
+        case .system: self
+        }
+    }
+}
+
+/// The settings row: an icon, a name and a three-way picker.
+struct AppearanceRow: View {
+    @AppStorage(Appearance.key) private var mode = AppearanceMode.system.rawValue
+
+    var body: some View {
+        HStack(spacing: 10) {
+            ZStack {
+                RoundedRectangle(cornerRadius: 7, style: .continuous).fill(Color.primary.opacity(0.07))
+                Image(systemName: mode == AppearanceMode.dark.rawValue ? "moon" : (mode == AppearanceMode.light.rawValue ? "sun.max" : "circle.lefthalf.filled"))
+                    .font(.system(size: 12.5, weight: .medium))
+                    .foregroundStyle(.secondary)
+            }
+            .frame(width: 26, height: 26)
+            VStack(alignment: .leading, spacing: 1) {
+                Text(tr("Appearance")).font(.callout)
+                Text(tr("Light, dark, or the way this Mac is set")).font(.caption2).foregroundStyle(.secondary).lineLimit(2)
+            }
+            Spacer(minLength: 8)
+            Picker(tr("Appearance"), selection: $mode) {
+                ForEach(AppearanceMode.allCases) { Text($0.title).tag($0.rawValue) }
+            }
+            .labelsHidden()
+            .pickerStyle(.menu)
+            .fixedSize()
+        }
+        .padding(.horizontal, 8)
+        .padding(.vertical, 6)
+    }
+}
