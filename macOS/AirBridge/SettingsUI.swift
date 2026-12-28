@@ -344,7 +344,7 @@ struct RelaySettingsSection: View {
             SendHotkeyRow()
         }
         .padding(.vertical, 6)
-        .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Color.primary.opacity(0.09)))
+        .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Theme.card))
         .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(Color.primary.opacity(0.10), lineWidth: 1))
         .fixedSize(horizontal: false, vertical: true)
     }
@@ -422,7 +422,7 @@ struct SettingsView: View {
                              action: tr("Open")) { SetupGuideWindow.shared.show() }
         }
         .padding(.vertical, 6)
-        .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Color.primary.opacity(0.09)))
+        .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Theme.card))
         .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(Color.primary.opacity(0.10), lineWidth: 1))
         .fixedSize(horizontal: false, vertical: true)
         .padding(.top, Theme.xs)
@@ -437,7 +437,7 @@ struct SettingsView: View {
                              isOn: Binding(get: { castKeyStyle == "home" }, set: { castKeyStyle = $0 ? "home" : "printed" }))
         }
         .padding(.vertical, 6)
-        .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Color.primary.opacity(0.09)))
+        .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Theme.card))
         .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(Color.primary.opacity(0.10), lineWidth: 1))
         .fixedSize(horizontal: false, vertical: true)
         .padding(.top, Theme.xs)
@@ -459,7 +459,7 @@ struct SettingsView: View {
                 .onChange(of: showPhoneBattery) { _, _ in DevicePowerSources.shared.refresh() }
         }
         .padding(.vertical, 6)
-        .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Color.primary.opacity(0.09)))
+        .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Theme.card))
         .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(Color.primary.opacity(0.10), lineWidth: 1))
         .fixedSize(horizontal: false, vertical: true)
         .padding(.top, Theme.xs)
@@ -484,7 +484,7 @@ struct SettingsView: View {
             }
         }
         .padding(.vertical, 6)
-        .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Color.primary.opacity(0.09)))
+        .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Theme.card))
         .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(Color.primary.opacity(0.10), lineWidth: 1))
         .fixedSize(horizontal: false, vertical: true)
         .padding(.top, Theme.xs)
