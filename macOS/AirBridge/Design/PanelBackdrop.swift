@@ -1,16 +1,29 @@
 import SwiftUI
 
-/// The panel's sky: a deep blue that turns to teal, with slow drifting snow (stars) drawn on a Canvas.
-/// Nothing to download: the particles are a few dozen circles whose place depends only on the time.
+/// The panel's sky: a deep blue that turns to teal, with stars that stand still and twinkle.
+/// Nothing to download: the stars are a few dozen shapes whose place and brightness depend only on the time.
 struct PanelBackdrop: View {
     @Environment(\.colorScheme) private var scheme
 
-    /// A small deterministic "random" for particle i (so the sky looks the same every time the panel opens).
+    /// A small deterministic "random" for star i (so the sky is the same every time the panel opens).
     private func rnd(_ i: Int, _ k: Int) -> Double {
         var x = UInt64(bitPattern: Int64(i &* 374_761_393 &+ k &* 668_265_263))
         x = (x ^ (x >> 13)) &* 1_274_126_177
         x = x ^ (x >> 16)
         return Double(x % 10_000) / 10_000.0
+    }
+
+    /// A four-pointed star (the same shape as the app icon): a diamond with concave sides.
+    private func star(at c: CGPoint, radius r: CGFloat) -> Path {
+        var p = Path()
+        let k = r * 0.18
+        p.move(to: CGPoint(x: c.x, y: c.y - r))
+        p.addQuadCurve(to: CGPoint(x: c.x + r, y: c.y), control: CGPoint(x: c.x + k, y: c.y - k))
+        p.addQuadCurve(to: CGPoint(x: c.x, y: c.y + r), control: CGPoint(x: c.x + k, y: c.y + k))
+        p.addQuadCurve(to: CGPoint(x: c.x - r, y: c.y), control: CGPoint(x: c.x - k, y: c.y + k))
+        p.addQuadCurve(to: CGPoint(x: c.x, y: c.y - r), control: CGPoint(x: c.x - k, y: c.y - k))
+        p.closeSubpath()
+        return p
     }
 
     var body: some View {
@@ -21,21 +34,25 @@ struct PanelBackdrop: View {
                     : [Color(red: 0.88, green: 0.95, blue: 1.00), Color(red: 0.80, green: 0.95, blue: 0.96)],
                 startPoint: .top, endPoint: .bottom)
 
-            TimelineView(.animation(minimumInterval: 1.0 / 24.0)) { timeline in
+            TimelineView(.animation(minimumInterval: 1.0 / 20.0)) { timeline in
                 Canvas { context, size in
                     let t = timeline.date.timeIntervalSinceReferenceDate
-                    for i in 0..<44 {
-                        let speed = 0.012 + 0.045 * rnd(i, 1)
-                        let sway = 0.02 + 0.03 * rnd(i, 3)
-                        let x = (rnd(i, 2) + sin(t * (0.25 + 0.4 * rnd(i, 7)) + rnd(i, 8) * 6.283) * sway) * size.width
-                        let y = ((rnd(i, 4) + t * speed).truncatingRemainder(dividingBy: 1.0)) * size.height
-                        let r = 0.8 + 1.8 * rnd(i, 5)
-                        let twinkle = 0.55 + 0.45 * sin(t * 1.7 + rnd(i, 9) * 6.283)
-                        let alpha = (0.18 + 0.45 * rnd(i, 6)) * twinkle
-                        let dot = Path(ellipseIn: CGRect(x: x - r, y: y - r, width: r * 2, height: r * 2))
-                        context.fill(dot, with: .color(scheme == .dark
-                            ? Color.white.opacity(alpha)
-                            : Color(red: 0.15, green: 0.45, blue: 0.55).opacity(alpha * 0.7)))
+                    let ink = scheme == .dark ? Color.white : Color(red: 0.10, green: 0.35, blue: 0.45)
+                    for i in 0..<64 {
+                        // They stand still — only a hair of drift, so the sky does not look frozen.
+                        let x = (rnd(i, 2) + sin(t * 0.15 + rnd(i, 8) * 6.283) * 0.004) * size.width
+                        let y = (rnd(i, 4) + cos(t * 0.12 + rnd(i, 7) * 6.283) * 0.004) * size.height
+                        let twinkle = 0.45 + 0.55 * sin(t * (0.6 + 0.9 * rnd(i, 9)) + rnd(i, 6) * 6.283)
+                        let alpha = (0.25 + 0.55 * rnd(i, 1)) * twinkle
+                        let big = i % 9 == 0                      // every ninth one is a proper little star
+                        if big {
+                            let r = 3.0 + 2.5 * rnd(i, 5)
+                            context.fill(star(at: CGPoint(x: x, y: y), radius: r), with: .color(ink.opacity(alpha)))
+                        } else {
+                            let r = 0.5 + 0.9 * rnd(i, 5)
+                            context.fill(Path(ellipseIn: CGRect(x: x - r, y: y - r, width: r * 2, height: r * 2)),
+                                         with: .color(ink.opacity(alpha)))
+                        }
                     }
                 }
             }
@@ -45,7 +62,7 @@ struct PanelBackdrop: View {
     }
 }
 
-/// The tile that sits next to the panel's name: the icon's knot, in the panel's colours.
+/// The tile that sits next to the panel's name: the star of the Nexo Astra icon.
 struct PanelTitleTile: View {
     var body: some View {
         ZStack {
