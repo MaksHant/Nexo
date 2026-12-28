@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draws the menu bar icon for macOS: the same two dots and the line, but one colour and made to be read at 18 px.
+"""Draws the menu bar icon for macOS: the Nexo Astra sign — three stars and the two beams, one colour, 18 px.
 
     python3 tools/icon/make_menubar.py
 
@@ -14,12 +14,11 @@ import zlib
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "out", "menubar")
 
-# In a 0..1 square, the same idea as the app icon but with bigger dots and a thinner line: at 18 px only the
-# silhouette survives.
-DOT_R = 0.165
-LINE_HW = 0.052
-C1 = (0.26, 0.74)
-C2 = (0.74, 0.26)
+# The same numbers as the app icon (tools/icon/make_icons.py): three stars at the corners of an A and the two
+# beams between them. One colour, and only the silhouette has to survive at 18 px.
+STARS = [(0.262, 0.780, 0.150), (0.738, 0.780, 0.150), (0.50, 0.200, 0.150)]
+BEAMS = [((0.262, 0.780), (0.50, 0.200)), ((0.50, 0.200), (0.738, 0.780))]
+BEAM_HW = 0.032                    # half thickness of a beam
 INSET = 0.04                       # a little air around the shapes
 
 
@@ -35,11 +34,16 @@ def inside(u, v):
     """Is this point part of the glyph?"""
     if u < INSET or v < INSET or u > 1 - INSET or v > 1 - INSET:
         return False
-    if math.hypot(u - C1[0], v - C1[1]) < DOT_R:
-        return True
-    if math.hypot(u - C2[0], v - C2[1]) < DOT_R:
-        return True
-    return sd_segment(u, v, C1, C2) < LINE_HW
+    for a, b in BEAMS:
+        if sd_segment(u, v, a, b) < BEAM_HW:
+            return True
+    for sx, sy, r in STARS:
+        dx = (u - sx) / r
+        dy = (v - sy) / r
+        # A four-pointed star: the astroid |x|^½ + |y|^½ = 1, a diamond with concave sides.
+        if math.sqrt(abs(dx)) + math.sqrt(abs(dy)) < 1.0:
+            return True
+    return False
 
 
 def render(size, ss=4):
