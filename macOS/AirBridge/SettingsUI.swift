@@ -207,11 +207,16 @@ struct TransferCornerRow: View {
 // MARK: - Relay: the setting, and the "over the internet" flow
 
 extension Relay {
+    /// "Do this address and key really work?" The relay wants the shared key on every call, health included: without
+    /// it the server answers 401, which used to look like "the server did not answer" in the setup guide.
     static func reachable() async -> Bool {
-        let raw = address.trimmingCharacters(in: CharacterSet(charactersIn: "/"))
+        let raw = address.trimmingCharacters(in: .whitespacesAndNewlines)
+            .trimmingCharacters(in: CharacterSet(charactersIn: "/"))
         guard !raw.isEmpty, let url = URL(string: raw + "/v1/health") else { return false }
         var req = URLRequest(url: url)
         req.timeoutInterval = 8
+        let shared = key
+        if !shared.isEmpty { req.setValue(shared, forHTTPHeaderField: "X-Relay-Key") }
         guard let (_, response) = try? await URLSession.shared.data(for: req),
               let code = (response as? HTTPURLResponse)?.statusCode else { return false }
         return code == 200
