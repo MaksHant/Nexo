@@ -3,15 +3,14 @@
 
     python3 tools/icon/make_icons.py
 
+The shapes and colours live in tools/icon/design.py - change them there and run this again.
+
 Writes into tools/icon/out/:
     icon_1024.png            master (1024×1024)
     AppIcon.iconset/…        every macOS size, plus AppIcon.icns (if `iconutil` is there)
     icon.ico                 Windows (16…256)
     android/ic_launcher-<density>.png and ic_launcher_round-<density>.png
     linux/nexo-<size>.png
-
-The design (variant knot): a dark rounded square, two dots — two devices, red on the left, blue on the right —
-joined by one line that fades from one colour into the other.
 """
 import math
 import os
@@ -19,20 +18,10 @@ import struct
 import subprocess
 import zlib
 
+from design import (ACCENT_A, ACCENT_B, BG_BOTTOM, BG_TOP, C1, C2, CORNER, DOT_R, LINE_HW)
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "out")
-
-# ---- the design ----
-BG_TOP = (0x1B, 0x1F, 0x2A)
-BG_BOTTOM = (0x09, 0x0A, 0x0E)
-ACCENT_A = (0xFF, 0x4B, 0x5E)      # red: the bottom-left device
-ACCENT_B = (0x2E, 0x9B, 0xFF)      # blue: the top-right device
-
-CORNER = 0.225                     # squircle radius, in a 0..1 square
-DOT_R = 0.115                      # the two devices
-LINE_HW = 0.024                    # half thickness of the line between them
-C1 = (0.335, 0.675)                # bottom-left dot
-C2 = (0.665, 0.325)                # top-right dot
 
 
 def mix(a, b, t):
@@ -226,7 +215,7 @@ def main():
         write_png(os.path.join(OUT, "android", f"ic_launcher-{name}.png"), size, get(size))
         write_png(os.path.join(OUT, "android", f"ic_launcher_round-{name}.png"), size,
                   circle_mask(get(size), size))
-    print("wrote android/…")
+    print("wrote android/…") 
 
     for size in (16, 24, 32, 48, 64, 128, 256, 512):
         write_png(os.path.join(OUT, "linux", f"nexo-{size}.png"), size, get(size))
