@@ -569,7 +569,7 @@ enum Theme {
     /// A card over the sky: a light film in the dark theme, white glass in the light one.
     static let card = Color(nsColor: NSColor(name: nil) { a in
         let isDark = a.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
-        return isDark ? NSColor.white.withAlphaComponent(0.09) : NSColor.white.withAlphaComponent(0.72)
+        return isDark ? NSColor.white.withAlphaComponent(0.09) : NSColor.white.withAlphaComponent(0.5)
     })
     static let radius: CGFloat = 12
     static let xs: CGFloat = 4, sm: CGFloat = 8, md: CGFloat = 16
