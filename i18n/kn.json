@@ -1679,5 +1679,10 @@
 "⌘Q: quit the app": "⌘Q: ಆ್ಯಪ್‌ನಿಂದ ನಿರ್ಗಮಿಸಿ",
 "⌘Tab, ⌘Space and every other shortcut go to {0}.": "⌘Tab, ⌘Space ಮತ್ತು ಉಳಿದ ಎಲ್ಲಾ ಶಾರ್ಟ್‌ಕಟ್‌ಗಳು {0} ಗೆ ಹೋಗುತ್ತವೆ.",
 "⌘Tab, ⌘Space and every shortcut go to the computer you're controlling": "⌘Tab, ⌘Space ಮತ್ತು ಪ್ರತಿ ಶಾರ್ಟ್‌ಕಟ್ ನೀವು ನಡೆಸುವ ಕಂಪ್ಯೂಟರ್‌ಗೆ ಹೋಗುತ್ತವೆ",
-"⌘Tab: switch apps": "⌘Tab: ಆ್ಯಪ್ ಬದಲಿಸಿ"
+"⌘Tab: switch apps": "⌘Tab: ಆ್ಯಪ್ ಬದಲಿಸಿ",
+"Appearance": "ನೋಟ",
+"Light, dark, or the way this Mac is set": "ತಿಳಿ, ಗಾಢ ಅಥವಾ ಈ Mac ಇರುವಂತೆ",
+"Like this Mac": "ಈ Mac ನಂತೆ",
+"Light": "ತಿಳಿ",
+"Dark": "ಗಾಢ"
 }
