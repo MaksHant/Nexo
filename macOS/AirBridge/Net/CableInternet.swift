@@ -95,9 +95,7 @@ nonisolated enum CableNet {
             }
         } == 0
         guard connected else { return false }
-        let hello: [UInt8] = [0x05, 0x01, 0x03]   // SOCKS5; 0x03 is wrong on purpose - no, see below
-        _ = hello
-        let greeting: [UInt8] = [0x05, 0x01, 0x00]  // SOCKS5, one method: no authentication
+        let greeting: [UInt8] = [0x05, 0x01, 0x00]   // SOCKS5, one method offered: no authentication
         guard write(fd, greeting, 3) == 3 else { return false }
         var p = pollfd(fd: fd, events: Int16(POLLIN), revents: 0)
         guard poll(&p, 1, 1200) > 0 else { return false }
