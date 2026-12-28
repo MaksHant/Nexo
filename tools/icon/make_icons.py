@@ -23,9 +23,20 @@ from design import (ACCENT_A, ACCENT_B, BG_BOTTOM, BG_TOP, C1, C2, CORNER, DOT_R
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "out")
 
+# How much of the line the eye can see between the two dots: the gradient is stretched over exactly that, so the
+# colour really travels from one end to the other instead of hiding under the dots.
+SPAN = math.hypot(C2[0] - C1[0], C2[1] - C1[1])
+VISIBLE_FROM = DOT_R / SPAN
+VISIBLE_TO = 1.0 - VISIBLE_FROM
+
 
 def mix(a, b, t):
     return (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t)
+
+
+def smooth(t):
+    """Smoothstep: 0 at one end, 1 at the other, no jolt in the middle."""
+    return t * t * (3.0 - 2.0 * t)
 
 
 def sd_round_rect(x, y, hw, hh, r):
@@ -50,7 +61,10 @@ def sample(u, v):
     col = mix(BG_TOP, BG_BOTTOM, v)                    # background: a soft vertical gradient
     d, h = sd_segment(u, v, C1, C2)
     if d < LINE_HW:
-        col = mix(ACCENT_A, ACCENT_B, h)               # the line between the two devices
+        # The visible part of the line, start to end: smooth from one colour into the other.
+        t = (h - VISIBLE_FROM) / (VISIBLE_TO - VISIBLE_FROM)
+        t = 0.0 if t < 0 else 1.0 if t > 1 else t
+        col = mix(ACCENT_A, ACCENT_B, smooth(t))
     for cx, cy, t in ((C1[0], C1[1], 0.0), (C2[0], C2[1], 1.0)):
         if math.hypot(u - cx, v - cy) < DOT_R:
             col = mix(ACCENT_A, ACCENT_B, t)
@@ -215,7 +229,7 @@ def main():
         write_png(os.path.join(OUT, "android", f"ic_launcher-{name}.png"), size, get(size))
         write_png(os.path.join(OUT, "android", f"ic_launcher_round-{name}.png"), size,
                   circle_mask(get(size), size))
-    print("wrote android/…") 
+    print("wrote android/…")
 
     for size in (16, 24, 32, 48, 64, 128, 256, 512):
         write_png(os.path.join(OUT, "linux", f"nexo-{size}.png"), size, get(size))
