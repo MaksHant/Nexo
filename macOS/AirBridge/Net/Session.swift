@@ -317,6 +317,8 @@ nonisolated final class Session: @unchecked Sendable {
 
     private func route(_ t: String, _ msg: [String: Any]) {
         switch t {
+        case "relay_info":
+            Relay.adopt(msg) // the paired device's own server, for a pairing made without a QR code
         case "ping":
             send(["t": "pong", "ts": msg["ts"] ?? Proto.nowMs()])
         case "error":
@@ -348,7 +350,7 @@ nonisolated final class Session: @unchecked Sendable {
             // §5: an iPhone's keyboard opened and asks what is on this clipboard now.
             ClipboardSync.answer(peerId)
         case "screen_time", "screen_time_icon":
-            // §15: another device's screen time, shown in the AirBridge widget (ScreenTime/ScreenTimeHub.swift).
+            // §15: another device's screen time, shown in the Nexo widget (ScreenTime/ScreenTimeHub.swift).
             ScreenTimeHub.shared.receive(from: peerInfo, type: t, msg)
         case "screen_time_request":
             // §15: a computer showing this Mac's screen time wants it fresh (answered at most every 10 s).
