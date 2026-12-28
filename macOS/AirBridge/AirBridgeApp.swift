@@ -673,11 +673,15 @@ struct ActionTile: View {
 struct SectionHeader: View {
     let title: String
     var body: some View {
-        Text(title.uppercased())
-            .font(.caption2.weight(.semibold))
-            .foregroundStyle(Theme.accent)
-            .tracking(0.8)
-            .accessibilityAddTraits(.isHeader)
+        HStack(spacing: 6) {
+            Rectangle().fill(Theme.accent).frame(width: 6, height: 6)
+            Text(title.uppercased())
+                .font(.system(size: 11, weight: .bold, design: .monospaced))
+                .foregroundStyle(.primary)
+                .tracking(1.8)
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isHeader)
     }
 }
 
