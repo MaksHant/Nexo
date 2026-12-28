@@ -29,7 +29,7 @@ data class DiscoveredHost(
 )
 
 /**
- * Continuous `_airbridge._tcp` browse, reference-counted (service + discovery screen).
+ * Continuous `_nexo._tcp` browse, reference-counted (service + discovery screen).
  * Resolves with registerServiceInfoCallback on API 34+ (live updates), else a serialised
  * resolveService queue because concurrent resolves fail with FAILURE_ALREADY_ACTIVE.
  */
