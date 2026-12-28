@@ -264,7 +264,7 @@ nonisolated final class AirWebBridge: AirWebHost, @unchecked Sendable {
     /// Read once from the app bundle.
     private static let pageText: String = {
         guard let url = Bundle.main.url(forResource: "airweb", withExtension: "html"),
-              let s = try? String(contentsOf: url, encoding: .utf8) else { return "<!doctype html><title>AirWeb</title>" }
+              let s = try? String(contentsOf: url, encoding: .utf8) else { return "<!doctype html><title>Nexo Web</title>" }
         return s
     }()
 

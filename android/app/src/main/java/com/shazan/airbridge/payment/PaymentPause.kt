@@ -68,7 +68,7 @@ import kotlinx.coroutines.withTimeoutOrNull
  * That would be defeating the check while leaving the thing it guards against switched on during a payment.
  */
 object PaymentPause {
-    private const val TAG = "AirBridgePayPause"
+    private const val TAG = "NexoPayPause"
     const val PREF_ENABLED = "PAYMENT_PAUSE"
     private const val PREF_REMOVED = "PAYMENT_PAUSE_REMOVED"
     private const val PREF_REASON = "PAYMENT_PAUSE_REASON"
@@ -76,7 +76,7 @@ object PaymentPause {
     private const val PREF_LAST_CONNECTED = "PAYMENT_PAUSE_LAST_CONNECTED"
     private const val REASON_PAYMENT = "payment"
     private const val REASON_IDLE = "idle"
-    private const val PREFS = "AirBridgePrefs"
+    private const val PREFS = "NexoPrefs"
     private const val NOTIF_ID = 4732
 
     /** Back on this long after the payment app left, so moving between its screens doesn't flap the services. */
@@ -247,7 +247,7 @@ object PaymentPause {
             val t0 = System.currentTimeMillis()
             if (t0 - beat > 30_000) {
                 beat = t0
-                Log.i(TAG, "watching=$watching front=${fg.pkg} ourServicesOn=$ours paused=$paused secure=${canSwitchSecurely(ctx)} serviceRunning=${AirBridgeService.isRunning} connected=${connected()}")
+                Log.i(TAG, "watching=$watching front=${fg.pkg} ourServicesOn=$ours paused=$paused secure=${canSwitchSecurely(ctx)} serviceRunning=${NexoService.isRunning} connected=${connected()}")
             }
             if (!watching) {
                 if (paused) resume(ctx)

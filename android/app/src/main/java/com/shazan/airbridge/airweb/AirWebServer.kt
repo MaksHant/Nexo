@@ -477,7 +477,7 @@ class AirWebServer(initialToken: String, private val host: Host, private val lim
     private fun moved(out: OutputStream, req: AirWebHttp.Request) {
         val to = "/?t=$token"
         when {
-            req.path == "/api/state" && req.method == "GET" -> json(out, 200, "OK", "{\"moved\":${AirWebHttp.jsonString(to)}}")
+            req.path == "/api/state" && req.method == "GET" -> json(out, 200, "OK", "{\"moved\":${Nexo WebHttp.jsonString(to)}}")
             req.path == "/" && (req.method == "GET" || req.method == "HEAD") -> {
                 val body = "This link was replaced. Opening the new one…\n".toByteArray()
                 out.write(AirWebHttp.head(302, "Found", "text/plain; charset=utf-8", body.size.toLong(), "Location: $to\r\n").toByteArray())
@@ -493,7 +493,7 @@ class AirWebServer(initialToken: String, private val host: Host, private val lim
         val given = req.path.removePrefix("/j/").trimEnd('/')
         when (shortLink.check(given)) {
             AirWebShortLink.Outcome.MATCH -> {
-                val body = "Opening AirWeb…\n".toByteArray()
+                val body = "Opening Nexo Web…\n".toByteArray()
                 out.write(AirWebHttp.head(302, "Found", "text/plain; charset=utf-8", body.size.toLong(), "Location: /?t=$token\r\n").toByteArray())
                 if (req.method != "HEAD") out.write(body)
             }
@@ -516,7 +516,7 @@ class AirWebServer(initialToken: String, private val host: Host, private val lim
     }
 
     /** The page for a link that opens nothing. It says why ("gone", "short", "wait") in the visitor's language, and not whose phone this is. */
-    private fun stopPage(why: String) = host.page().replace("{{NAME}}", "AirWeb").replace("data-stop=\"\"", "data-stop=\"$why\"")
+    private fun stopPage(why: String) = host.page().replace("{{NAME}}", "Nexo Web").replace("data-stop=\"\"", "data-stop=\"$why\"")
 
     private fun html(out: OutputStream, code: Int, reason: String, page: String, headOnly: Boolean = false) {
         val body = page.toByteArray(StandardCharsets.UTF_8)
@@ -621,7 +621,7 @@ class AirWebServer(initialToken: String, private val host: Host, private val lim
         val headOnly = req.method == "HEAD"
         if (headOnly) {
             out.write(AirWebHttp.head(200, "OK", f.mime?.takeIf { it.contains('/') } ?: "application/octet-stream",
-                f.size.takeIf { it >= 0 }, "Content-Disposition: ${AirWebHttp.contentDisposition(f.name)}\r\n").toByteArray())
+                f.size.takeIf { it >= 0 }, "Content-Disposition: ${Nexo WebHttp.contentDisposition(f.name)}\r\n").toByteArray())
             return
         }
         if (!acquireSlot(conn)) { busy(out); return }
@@ -632,7 +632,7 @@ class AirWebServer(initialToken: String, private val host: Host, private val lim
             val stream: InputStream? = try { host.open(f) } catch (_: Exception) { null }
             if (stream == null) { simple(out, 410, "Gone"); return } // the sharing app took its grant back
             stream.use { input ->
-                val extra = "Content-Disposition: ${AirWebHttp.contentDisposition(f.name)}\r\n"
+                val extra = "Content-Disposition: ${Nexo WebHttp.contentDisposition(f.name)}\r\n"
                 out.write(AirWebHttp.head(200, "OK", f.mime?.takeIf { it.contains('/') } ?: "application/octet-stream",
                     f.size.takeIf { it >= 0 }, extra).toByteArray())
                 val buf = ByteArray(BUF)
@@ -675,7 +675,7 @@ class AirWebServer(initialToken: String, private val host: Host, private val lim
         val archive = AirWebZip(files.map { f ->
             AirWebZip.Entry(f.name, f.size, if (f.added > 0) f.added else now) { try { host.open(f) } catch (_: Exception) { null } }
         })
-        val extra = "Content-Disposition: ${AirWebHttp.contentDisposition("AirWeb-${files.size}-files.zip")}\r\n"
+        val extra = "Content-Disposition: ${Nexo WebHttp.contentDisposition("AirWeb-${files.size}-files.zip")}\r\n"
         if (req.method == "HEAD") {
             out.write(AirWebHttp.head(200, "OK", "application/zip", archive.length.takeIf { it >= 0 }, extra).toByteArray())
             return
@@ -741,7 +741,7 @@ class AirWebServer(initialToken: String, private val host: Host, private val lim
             } finally {
                 try { host.onUploadFinished(id, if (saved != null) target else null, saved) } catch (_: Throwable) {}
             }
-            json(out, 200, "OK", "{\"ok\":true,\"name\":${AirWebHttp.jsonString(saved ?: "")}}")
+            json(out, 200, "OK", "{\"ok\":true,\"name\":${Nexo WebHttp.jsonString(saved ?: "")}}")
         } finally {
             if (reserved) unreserve(len)
             slots.release()

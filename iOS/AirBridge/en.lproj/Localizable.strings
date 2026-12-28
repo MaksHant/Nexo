@@ -1,8 +1,8 @@
-"AirBridge Trackpad" = "AirBridge Trackpad";
 "Content" = "Content";
-"Opens AirBridge and sends what you copied to your devices." = "Opens AirBridge and sends what you copied to your devices.";
-"Opens AirBridge as a trackpad for your computer." = "Opens AirBridge as a trackpad for your computer.";
-"Send ${content} with AirBridge" = "Send ${content} with AirBridge";
+"Nexo Trackpad" = "Nexo Trackpad";
+"Opens Nexo and sends what you copied to your devices." = "Opens Nexo and sends what you copied to your devices.";
+"Opens Nexo as a trackpad for your computer." = "Opens Nexo as a trackpad for your computer.";
+"Send ${content} with Nexo" = "Send ${content} with Nexo";
 "Send Clipboard" = "Send Clipboard";
-"Send Clipboard with AirBridge" = "Send Clipboard with AirBridge";
-"Sends what you copied to the computers and phones AirBridge is connected to." = "Sends what you copied to the computers and phones AirBridge is connected to.";
+"Send Clipboard with Nexo" = "Send Clipboard with Nexo";
+"Sends what you copied to the computers and phones Nexo is connected to." = "Sends what you copied to the computers and phones Nexo is connected to.";

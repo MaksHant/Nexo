@@ -15,7 +15,7 @@ nonisolated final class InputLog: @unchecked Sendable {
     }()
 
     private init() {
-        let dir = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Logs/AirBridge")
+        let dir = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Logs/Nexo")
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         let url = dir.appendingPathComponent("input.log")
         // Keep it small: start over when it passes 2 MB.
@@ -33,7 +33,7 @@ nonisolated final class InputLog: @unchecked Sendable {
             let text = "\(self.stamp.string(from: now)) \(line)\n"
             if let d = text.data(using: .utf8) { self.handle?.write(d) }
         }
-        NSLog("[AirBridge] input: %@", line)
+        NSLog("[Nexo] input: %@", line)
     }
 
     /// Runs `body`, logging `what` with how long it took.

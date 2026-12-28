@@ -129,7 +129,7 @@ namespace AirBridge.Net.Link
     ///   → link_done sent, LAN redial allowed (make-before-break back), ≤3 s later the WFD session is closed and the publisher stopped → Off
     /// any failure before Ready (30 s whole-link, 20 s without link_ready after the offer, publisher/IP errors, link_fail) → Failed
     /// </code>
-    /// One link per peer at a time. Every transition logs one "AirBridge.Link …" line (research §6.4).
+    /// One link per peer at a time. Every transition logs one "Nexo.Link …" line (research §6.4).
     /// </summary>
     public sealed class LinkManager : IDisposable
     {

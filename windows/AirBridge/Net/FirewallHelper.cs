@@ -12,8 +12,8 @@ namespace AirBridge.Net
     /// </summary>
     public static class FirewallHelper
     {
-        public const string RuleTcp = "AirBridge";
-        public const string RuleMdns = "AirBridge mDNS";
+        public const string RuleTcp = "Nexo";
+        public const string RuleMdns = "Nexo mDNS";
 
         private static DateTime _checkedAt = DateTime.MinValue;
         private static bool? _present;

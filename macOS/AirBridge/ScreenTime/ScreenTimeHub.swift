@@ -237,7 +237,7 @@ nonisolated final class ScreenTimeHub: @unchecked Sendable {
         for pid in pids.prefix(Int(max(0, n))) where pid > 0 {
             var path = [CChar](repeating: 0, count: 4096)
             guard proc_pidpath(pid, &path, UInt32(path.count)) > 0,
-                  String(cString: path).hasSuffix("AirBridgeWidgets.appex/Contents/MacOS/AirBridgeWidgets") else { continue }
+                  String(cString: path).hasSuffix("NexoWidgets.appex/Contents/MacOS/NexoWidgets") else { continue }
             var info = proc_bsdinfo()
             guard proc_pidinfo(pid, PROC_PIDTBSDINFO, 0, &info, Int32(MemoryLayout<proc_bsdinfo>.size)) > 0 else { continue }
             let started = Date(timeIntervalSince1970: TimeInterval(info.pbi_start_tvsec))

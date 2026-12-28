@@ -155,7 +155,7 @@ pub fn watch_drag_edge(on: impl Fn(bool) + Send + 'static) -> bool {
         return false;
     }
     let _ = conn.change_property32(PropMode::REPLACE, win, aware, AtomEnum::ATOM, &[5]);
-    let _ = conn.change_property8(PropMode::REPLACE, win, AtomEnum::WM_NAME, AtomEnum::STRING, b"AirBridge drop edge");
+    let _ = conn.change_property8(PropMode::REPLACE, win, AtomEnum::WM_NAME, AtomEnum::STRING, b"Nexo drop edge");
     let _ = conn.map_window(win);
     if conn.flush().is_err() {
         return false;

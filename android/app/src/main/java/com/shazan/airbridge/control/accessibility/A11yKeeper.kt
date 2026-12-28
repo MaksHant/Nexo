@@ -27,8 +27,8 @@ import com.shazan.airbridge.payment.PaymentPause
  * Services AirBridge took out on purpose (payment apps, no device) are left to PaymentPause.
  */
 object A11yKeeper {
-    private const val TAG = "AirBridge.A11yKeeper"
-    private const val PREFS = "AirBridgePrefs"
+    private const val TAG = "Nexo.A11yKeeper"
+    private const val PREFS = "NexoPrefs"
     private const val PREF_WANTED = "A11Y_WANTED"
     private const val NOTIF_ID = 4417
 
@@ -72,10 +72,10 @@ object A11yKeeper {
                 Settings.Secure.putString(cr, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES, EnabledServices.restore(cur, gone)) &&
                     Settings.Secure.putInt(cr, Settings.Secure.ACCESSIBILITY_ENABLED, 1)
             } catch (t: Throwable) { Log.w(TAG, "put back refused", t); false }
-            Log.i(TAG, "${gone.size} service(s) went off while AirBridge wasn't running: ${if (ok) "put back" else "could not put back"}")
+            Log.i(TAG, "${gone.size} service(s) went off while Nexo wasn't running: ${if (ok) "put back" else "could not put back"}")
             if (ok) return
         }
-        Log.i(TAG, "${gone.size} service(s) went off while AirBridge wasn't running: asking the user")
+        Log.i(TAG, "${gone.size} service(s) went off while Nexo wasn't running: asking the user")
         notifyTurnBackOn(ctx)
     }
 

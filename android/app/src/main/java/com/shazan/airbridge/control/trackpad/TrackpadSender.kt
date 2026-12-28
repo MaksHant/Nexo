@@ -303,7 +303,7 @@ suspend fun PointerInputScope.trackpadGestures(
                         trace.ended(m.maxTravel, m.maxPinch, m.swipeThreshold, m.pinchThreshold, machine.lastWasFirm)
                         FirmPress.touchEnded(machine.lastTouchFingers, machine.peakPressure, machine.lastWasFirm)
                         if (com.shazan.airbridge.BuildConfig.DEBUG) android.util.Log.d(
-                            "AirBridgeTouch",
+                            "NexoTouch",
                             "touch end fingers=${machine.lastTouchFingers} peak=${machine.peakPressure} firm=${machine.lastWasFirm} " +
                                 "threshold=${FirmPress.threshold()} samples=${FirmPress.calibrator.sampleCount}",
                         )

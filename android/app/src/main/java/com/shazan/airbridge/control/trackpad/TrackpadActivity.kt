@@ -191,7 +191,7 @@ class TrackpadActivity : ComponentActivity() {
         }
         hideSystemBars()
 
-        val prefs = getSharedPreferences("AirBridgePrefs", Context.MODE_PRIVATE)
+        val prefs = getSharedPreferences("NexoPrefs", Context.MODE_PRIVATE)
         OsGestureGuard.restore(this) // leftovers from a crash, before anything is switched again
         OsGestureGuard.startSession()
         chosenId = prefs.getString(PREF_PEER, null)
@@ -208,7 +208,7 @@ class TrackpadActivity : ComponentActivity() {
 
     override fun onNewIntent(intent: android.content.Intent) {
         super.onNewIntent(intent)
-        takePeerExtra(intent, getSharedPreferences("AirBridgePrefs", Context.MODE_PRIVATE))
+        takePeerExtra(intent, getSharedPreferences("NexoPrefs", Context.MODE_PRIVATE))
         intent.getStringExtra(EXTRA_MODE)?.let { m -> Mode.entries.firstOrNull { it.name == m } }?.let { modeRequest = it }
     }
 
@@ -222,7 +222,7 @@ class TrackpadActivity : ComponentActivity() {
         super.onResume()
         hideSystemBars()
         // OEM multi-finger gestures off while we are in front (only verified keys; see OsGestureGuard).
-        OsGestureGuard.engage(this, getSharedPreferences("AirBridgePrefs", Context.MODE_PRIVATE))
+        OsGestureGuard.engage(this, getSharedPreferences("NexoPrefs", Context.MODE_PRIVATE))
         InputRouter.refreshPeers()
         resumed = true
         resumeCount++
@@ -243,7 +243,7 @@ class TrackpadActivity : ComponentActivity() {
         NetHooks.setBubbleSuppressed("trackpad", false)
         NetHooks.setBubbleSuppressed("mirror", false)
         OsGestureGuard.restore(this)
-        FirmPress.calibrator.save(getSharedPreferences("AirBridgePrefs", Context.MODE_PRIVATE))
+        FirmPress.calibrator.save(getSharedPreferences("NexoPrefs", Context.MODE_PRIVATE))
     }
 
     override fun onStop() {

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Made by tools/i18n/build.py from values-ar and i18n/android/ary.json: change those. -->
 <resources>
-    <string name="cs_cant_read">تعذّرت قراءة الحافظة. افتح AirBridge وحاول مرة أخرى.</string>
+    <string name="cs_cant_read">تعذّرت قراءة الحافظة. افتح Nexo وحاول مرة أخرى.</string>
     <string name="cs_no_text">لا يوجد نص في الحافظة</string>
     <string name="cs_too_large">الحافظة أكبر من أن تتزامن (الحد الأقصى 512 KB)</string>
     <string name="cs_copied_to">نُسخ إلى %1$s</string>

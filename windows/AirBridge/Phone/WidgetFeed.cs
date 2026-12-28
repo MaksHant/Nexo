@@ -26,14 +26,14 @@ namespace AirBridge.Phone
         private static int _started;
 
 
-        public static string DataPath => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "AirBridge", "widgets.json");
+        public static string DataPath => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Nexo", "widgets.json");
 
         /// <summary>The installer (MSIX) build: its own package declares the widgets (AirBridge.Package), nothing to register.</summary>
         public static bool InInstallerBuild
         {
             get
             {
-                try { return PackageIdentity.Has && Windows.ApplicationModel.Package.Current.Id.Name != "AirBridge.Identity"; }
+                try { return PackageIdentity.Has && Windows.ApplicationModel.Package.Current.Id.Name != "Nexo.Identity"; }
                 catch { return false; }
             }
         }

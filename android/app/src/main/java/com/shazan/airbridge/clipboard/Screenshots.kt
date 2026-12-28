@@ -13,12 +13,12 @@ import java.util.concurrent.Executors
  * Gboard shows is its own list), so AirBridge reads the one folder the user picked for this, and nothing else on the phone.
  */
 object Screenshots {
-    private const val TAG = "AirBridge.Shots"
+    private const val TAG = "Nexo.Shots"
     private const val PREF = "SCREENSHOT_FOLDER"
     /** A picture older than this isn't the screenshot that was just taken. */
     private const val FRESH_MS = 12_000L
     private val worker = Executors.newSingleThreadExecutor { r -> Thread(r, "screenshots").apply { isDaemon = true } }
-    private val prefs by lazy { ConnectionHub.app.getSharedPreferences("AirBridgePrefs", Context.MODE_PRIVATE) }
+    private val prefs by lazy { ConnectionHub.app.getSharedPreferences("NexoPrefs", Context.MODE_PRIVATE) }
     private var last: String? = null
 
     /** The folder the user picked, while Android still lets us read it. */

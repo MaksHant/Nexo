@@ -228,7 +228,7 @@ fun LinkDebugScreen(onBack: () -> Unit) {
                 }
             }
 
-            SectionHeader("AirBridge link (link_* over the LAN session)")
+            SectionHeader("Nexo link (link_* over the LAN session)")
             AbCard {
                 val st = peerId?.let { linkStates[it] }
                 InfoRow("Link state: ${st?.name ?: "IDLE"}",
@@ -248,7 +248,7 @@ fun LinkDebugScreen(onBack: () -> Unit) {
             }
             AbCard {
                 Text(
-                    if (log.isEmpty()) "No AirBridge.Link lines yet." else log.takeLast(120).joinToString("\n"),
+                    if (log.isEmpty()) "No Nexo.Link lines yet." else log.takeLast(120).joinToString("\n"),
                     Modifier.padding(Dimens.md),
                     fontFamily = FontFamily.Monospace, fontSize = 11.sp, lineHeight = 14.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,

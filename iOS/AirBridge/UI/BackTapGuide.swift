@@ -31,7 +31,7 @@ struct BackTapGuide: View {
             settingsStep
             tryStep
             if !compact {
-                Text(tr("Send Clipboard is also listed under AirBridge when you set up the Action Button or add a control to Control Center."))
+                Text(tr("Send Clipboard is also listed under Nexo when you set up the Action Button or add a control to Control Center."))
                     .font(.system(size: 13)).foregroundStyle(Ink.tertiary)
             }
         }

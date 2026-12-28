@@ -21,7 +21,7 @@ import kotlinx.coroutines.flow.StateFlow
  * `ctl_enter`. Both open the system accessibility settings.
  */
 object RemoteControlSetup {
-    private const val TAG = "AirBridgeSetup"
+    private const val TAG = "NexoSetup"
     private const val PREF_DISMISSED = "A11Y_CARD_DISMISSED"
     const val NOTIFY_EVERY_MS = 10 * 60_000L
 
@@ -32,7 +32,7 @@ object RemoteControlSetup {
     private val notifyLimit = OncePer(NOTIFY_EVERY_MS)
 
     fun init(ctx: Context) {
-        val p = ctx.applicationContext.getSharedPreferences("AirBridgePrefs", Context.MODE_PRIVATE)
+        val p = ctx.applicationContext.getSharedPreferences("NexoPrefs", Context.MODE_PRIVATE)
         prefs = p
         _dismissed.value = p.getBoolean(PREF_DISMISSED, false)
     }

@@ -91,7 +91,7 @@ namespace AirBridge.Input
                 Focusable = false;
                 IsHitTestVisible = false;
                 Width = 4; Height = 4; Left = -32000; Top = -32000;
-                Title = "AirBridge edge";
+                Title = "Nexo edge";
                 _bar = new Border { Background = Brushes.Transparent, CornerRadius = new CornerRadius(2), Opacity = 0 };
                 Content = _bar;
                 SourceInitialized += (_, _) =>

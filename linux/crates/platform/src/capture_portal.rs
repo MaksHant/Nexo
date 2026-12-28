@@ -144,7 +144,7 @@ async fn session(rx: &mut mpsc::UnboundedReceiver<Cmd>, on: &mut On, edges: &mut
     }
     let fd = ic.connect_to_eis(&s).await.map_err(e)?;
     let ctx = ei::Context::new(UnixStream::from(fd)).map_err(|e| e.to_string())?;
-    let (_conn, mut ei_events) = ctx.handshake_tokio("AirBridge", ei::handshake::ContextType::Receiver).await.map_err(|e| e.to_string())?;
+    let (_conn, mut ei_events) = ctx.handshake_tokio("Nexo", ei::handshake::ContextType::Receiver).await.map_err(|e| e.to_string())?;
     let mut activated = ic.receive_activated().await.map_err(e)?;
     let mut deactivated = ic.receive_deactivated().await.map_err(e)?;
     let mut zones_changed = ic.receive_zones_changed().await.map_err(e)?;

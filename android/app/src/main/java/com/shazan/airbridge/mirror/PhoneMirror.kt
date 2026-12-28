@@ -39,7 +39,7 @@ import org.json.JSONObject
  * One sink at a time. Network entry points may be called from any thread; all state lives on [h].
  */
 object PhoneMirror {
-    private const val TAG = "AirBridgeMirrorSrc"
+    private const val TAG = "NexoMirrorSrc"
     const val CONSENT_TIMEOUT_MS = 60_000L
     const val NOTIF_REQUEST = 4721
     const val NOTIF_ONGOING = 4722
@@ -366,7 +366,7 @@ object PhoneMirror {
             val sc = measure() ?: return false
             val e = newEncoder(sc) ?: return false
             vd = try {
-                projection.createVirtualDisplay("AirBridge mirror", e.width, e.height, sc.dpi,
+                projection.createVirtualDisplay("Nexo mirror", e.width, e.height, sc.dpi,
                     DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR, e.inputSurface, null, h)
             } catch (t: Throwable) {
                 Log.w(TAG, "createVirtualDisplay failed", t)

@@ -30,7 +30,7 @@ struct DropDockView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .animation(reduceMotion ? nil : DropMotion.dock, value: layout)
         .accessibilityElement(children: .contain)
-        .accessibilityLabel(tr("Send with AirBridge"))
+        .accessibilityLabel(tr("Send with Nexo"))
     }
 
     private func peer(_ slot: DockSlot) -> PeerInfo? {
@@ -39,10 +39,10 @@ struct DropDockView: View {
     }
 
     private var headerText: String {
-        if model.held { return layout.mode == .none ? tr("Send {0} with AirWeb", model.itemTitle) : tr("Choose where to send {0}", model.itemTitle) }
+        if model.held { return layout.mode == .none ? tr("Send {0} with Nexo Web", model.itemTitle) : tr("Choose where to send {0}", model.itemTitle) }
         if let hot = model.hot {
             switch hot {
-            case .airWeb: return tr("Share {0} with AirWeb", model.itemTitle)
+            case .airWeb: return tr("Share {0} with Nexo Web", model.itemTitle)
             case .device(let id): return tr("Send {0} to {1}", model.itemTitle, model.peer(id)?.name ?? "device")
             }
         }
@@ -76,7 +76,7 @@ struct DropDockView: View {
     private var emptyHint: some View {
         VStack(alignment: .leading, spacing: 3) {
             Text(tr("No devices connected")).font(.callout.weight(.semibold))
-            Text(tr("Pair one from the AirBridge menu, or share with AirWeb."))
+            Text(tr("Pair one from the Nexo menu, or share with Nexo Web."))
                 .font(.caption).foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -132,7 +132,7 @@ struct DockBubble: View {
         // Centre the bubble (not the whole column) on the slot's centre.
         .position(x: slot.center.x, y: slot.center.y + (DockLayout.gap + DockLayout.nameHeight) / 2)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(slot.kind == .airWeb ? "AirWeb" : tr("Send to {0}", name))
+        .accessibilityLabel(slot.kind == .airWeb ? "Nexo Web" : tr("Send to {0}", name))
         .accessibilityAddTraits(.isButton)
         .accessibilityAction { if clickable { onPick() } }
     }
@@ -143,7 +143,7 @@ struct DockBubble: View {
     }
 
     private var name: String {
-        if slot.kind == .airWeb { return "AirWeb" }
+        if slot.kind == .airWeb { return "Nexo Web" }
         return peer?.name ?? tr("Device")
     }
 }

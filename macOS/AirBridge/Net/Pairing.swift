@@ -12,10 +12,10 @@ nonisolated struct StoredPeer: Equatable, Sendable {
 
 /// Long-term peer keys (§3.3). Keychain generic passwords:
 /// service `com.shazan.AirBridge.peers`, account = peer id, data = raw 32-byte K,
-/// generic attribute = JSON `{"name":..,"plat":..}`, label = "AirBridge – <name>".
+/// generic attribute = JSON `{"name":..,"plat":..}`, label = "Nexo – <name>".
 nonisolated final class PeerStore: @unchecked Sendable {
     static let shared = PeerStore()
-    private static let service = "com.shazan.AirBridge.peers"
+    private static let service = "com.shazan.Nexo.peers"
 
     private let lock = NSLock()
     private var peers: [String: StoredPeer] = [:]
@@ -84,9 +84,9 @@ nonisolated final class PeerStore: @unchecked Sendable {
         var add = baseQuery(id)
         add[kSecValueData as String] = key
         add[kSecAttrGeneric as String] = meta(name: name, plat: plat, hw: hw)
-        add[kSecAttrLabel as String] = "AirBridge – \(name)"
+        add[kSecAttrLabel as String] = "Nexo – \(name)"
         let status = SecItemAdd(add as CFDictionary, nil)
-        if status != errSecSuccess { NSLog("AirBridge: Keychain save failed (\(status))") }
+        if status != errSecSuccess { NSLog("Nexo: Keychain save failed (\(status))") }
         peers[id] = StoredPeer(id: id, name: name, plat: plat, hw: hw)
         keys[id] = key
     }
@@ -99,7 +99,7 @@ nonisolated final class PeerStore: @unchecked Sendable {
         peers[id] = p
         let attrs: [String: Any] = [
             kSecAttrGeneric as String: meta(name: name, plat: p.plat, hw: p.hw),
-            kSecAttrLabel as String: "AirBridge – \(name)",
+            kSecAttrLabel as String: "Nexo – \(name)",
         ]
         SecItemUpdate(baseQuery(id) as CFDictionary, attrs as CFDictionary)
     }
@@ -161,7 +161,7 @@ nonisolated final class Pairing: @unchecked Sendable {
     private var secretCreated = Date.distantPast
     private var failures = 0
     private var lockedUntil: Date?
-    private var allow = UserDefaults.standard.object(forKey: "AirBridgeAllowPairing") as? Bool ?? true
+    private var allow = UserDefaults.standard.object(forKey: "NexoAllowPairing") as? Bool ?? true
     private var timer: DispatchSourceTimer?
 
     /// Called (on an arbitrary queue) whenever the secret or lock state changes.
@@ -187,7 +187,7 @@ nonisolated final class Pairing: @unchecked Sendable {
     func setAllowPairing(_ on: Bool) {
         lock.lock()
         allow = on
-        UserDefaults.standard.set(on, forKey: "AirBridgeAllowPairing")
+        UserDefaults.standard.set(on, forKey: "NexoAllowPairing")
         lock.unlock()
         publish()
     }

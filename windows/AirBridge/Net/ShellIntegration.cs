@@ -5,7 +5,7 @@ using Microsoft.Win32;
 namespace AirBridge.Net
 {
     /// <summary>
-    /// Explorer "Send via AirBridge" entry points.
+    /// Explorer "Send via Nexo" entry points.
     /// Unpackaged: HKCU *\shell + Directory\shell verbs and a SendTo shortcut pointing at the real exe.
     /// Packaged (MSIX): HKCU\Software\Classes and AppData writes are virtualised, so Explorer would never see
     /// them - we register nothing and rely on the manifest's Share target (see docs in the report for the
@@ -13,8 +13,8 @@ namespace AirBridge.Net
     /// </summary>
     public static class ShellIntegration
     {
-        private const string VerbName = "AirBridge";
-        private const string VerbText = "Send via AirBridge";
+        private const string VerbName = "Nexo";
+        private const string VerbText = "Send via Nexo";
 
         public static void RegisterIfUnpackaged()
         {
@@ -67,7 +67,7 @@ namespace AirBridge.Net
         {
             string sendTo = Environment.GetFolderPath(Environment.SpecialFolder.SendTo);
             if (string.IsNullOrEmpty(sendTo)) return;
-            string lnk = Path.Combine(sendTo, "AirBridge.lnk");
+            string lnk = Path.Combine(sendTo, "Nexo.lnk");
             Type? shellType = Type.GetTypeFromProgID("WScript.Shell");
             if (shellType == null) return;
             dynamic? shell = Activator.CreateInstance(shellType);

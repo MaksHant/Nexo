@@ -1,8 +1,8 @@
-"AirBridge Trackpad" = "Pavé tactile AirBridge";
 "Content" = "Contenu";
-"Opens AirBridge and sends what you copied to your devices." = "Ouvre AirBridge et envoie ce que vous avez copié à vos appareils.";
-"Opens AirBridge as a trackpad for your computer." = "Ouvre AirBridge comme pavé tactile pour votre ordinateur.";
-"Send ${content} with AirBridge" = "Envoyer ${content} avec AirBridge";
+"Nexo Trackpad" = "Pavé tactile Nexo";
+"Opens Nexo and sends what you copied to your devices." = "Ouvre Nexo et envoie ce que vous avez copié à vos appareils.";
+"Opens Nexo as a trackpad for your computer." = "Ouvre Nexo comme pavé tactile pour votre ordinateur.";
+"Send ${content} with Nexo" = "Envoyer ${content} avec Nexo";
 "Send Clipboard" = "Envoyer le presse-papiers";
-"Send Clipboard with AirBridge" = "Envoyer le presse-papiers avec AirBridge";
-"Sends what you copied to the computers and phones AirBridge is connected to." = "Envoie ce que vous avez copié aux ordinateurs et téléphones connectés à AirBridge.";
+"Send Clipboard with Nexo" = "Envoyer le presse-papiers avec Nexo";
+"Sends what you copied to the computers and phones Nexo is connected to." = "Envoie ce que vous avez copié aux ordinateurs et téléphones connectés à Nexo.";

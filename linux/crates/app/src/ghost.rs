@@ -48,7 +48,7 @@ pub fn show(g: Option<Ghost>) {
                     let _ = ww.set_cursor_hittest(false);
                 });
             }
-            platform::window::skip_taskbar("AirBridge drag");
+            platform::window::skip_taskbar("Nexo drag");
         });
     });
 }

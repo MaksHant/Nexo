@@ -26,7 +26,7 @@ import SwiftUI
             let w = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 760, height: 540),
                              styleMask: [.titled, .closable, .miniaturizable, .resizable],
                              backing: .buffered, defer: false)
-            w.title = "AirWeb"
+            w.title = "Nexo Web"
             w.isReleasedWhenClosed = false
             w.contentViewController = host
             w.setContentSize(NSSize(width: 760, height: 540))
@@ -45,7 +45,7 @@ import SwiftUI
         func end() { endSession(); window?.close() }
         guard session?.isBusy == true, let w = window else { end(); return }
         let alert = NSAlert()
-        alert.messageText = tr("Stop AirWeb?")
+        alert.messageText = tr("Stop Nexo Web?")
         alert.informativeText = tr("A file is still being sent. Stopping now cuts it off.")
         alert.addButton(withTitle: tr("Stop"))
         alert.addButton(withTitle: tr("Keep Sharing"))

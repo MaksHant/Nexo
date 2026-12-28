@@ -70,7 +70,7 @@ import Observation
         Surfaces.update()
         #if DEBUG
         // Test hook: launch with `-AirBridgeDebugPair "<device name>"` to start pairing with it as soon as it is seen.
-        if let target = UserDefaults.standard.string(forKey: "AirBridgeDebugPair"), !debugPairStarted,
+        if let target = UserDefaults.standard.string(forKey: "NexoDebugPair"), !debugPairStarted,
            let h = hosts.first(where: { $0.name == target }) {
             debugPairStarted = true
             PeerManager.shared.pairConfirm(hostId: h.id)
@@ -78,10 +78,10 @@ import Observation
         // Test hooks: `-AirBridgeDebugSendText "<text>"` / `-AirBridgeDebugSendFile <path>` send once something is connected.
         if !debugSendDone, let first = devices.first(where: \.connected) {
             debugSendDone = true
-            if let text = UserDefaults.standard.string(forKey: "AirBridgeDebugSendText") {
+            if let text = UserDefaults.standard.string(forKey: "NexoDebugSendText") {
                 ClipboardSync.shared.send(text: text, manual: true)
             }
-            if let path = UserDefaults.standard.string(forKey: "AirBridgeDebugSendFile") {
+            if let path = UserDefaults.standard.string(forKey: "NexoDebugSendFile") {
                 let staged = Outbox.stage([URL(fileURLWithPath: path)])
                 PeerManager.shared.sendFiles(staged.files, to: first.id, cleanup: staged.cleanup)
             }

@@ -447,9 +447,9 @@ nonisolated enum RelayError: LocalizedError {
 
 /// The relay's API: "where is this id" (the paired devices find each other without a room) and the pipe itself.
 nonisolated enum Relay {
-    static let addressKey = "AirBridge.relayAddress"
-    static let keyKey = "AirBridge.relayKey"
-    static let onKey = "AirBridge.relayOn"
+    static let addressKey = "Nexo.relayAddress"
+    static let keyKey = "Nexo.relayKey"
+    static let onKey = "Nexo.relayOn"
     static let defaultDataPort: UInt16 = 9443
 
     /// The shared key of the server: without it the relay refuses every call.

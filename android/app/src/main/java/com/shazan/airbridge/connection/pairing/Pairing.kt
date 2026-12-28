@@ -76,7 +76,7 @@ data class PairedPeer(
  * fallback used only if the Keystore is unusable on this device.
  */
 object PairStore : PauseStore {
-    private const val TAG = "AirBridge.PairStore"
+    private const val TAG = "Nexo.PairStore"
     private const val PREFS = "airbridge_pairs"
     private const val KS_ALIAS = "airbridge_pair_wrap"
 

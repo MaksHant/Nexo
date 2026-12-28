@@ -15,7 +15,7 @@
     <string name="noun_iphone">iPhone</string>
     <string name="noun_computer">computer</string>
     <string name="status_desc">Status: %1$s</string>
-    <string name="svc_core_name">AirBridge Universal Control</string>
-    <string name="svc_text_name">AirBridge Typing &amp; Clipboard</string>
+    <string name="svc_core_name">Nexo Universal Control</string>
+    <string name="svc_text_name">Nexo Typing &amp; Clipboard</string>
     <string name="tile_sync_clipboard">Sync clipboard</string>
 </resources>

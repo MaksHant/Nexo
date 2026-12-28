@@ -56,11 +56,11 @@ extension Glance {
 
 struct BatteriesWidget: Widget {
     var body: some WidgetConfiguration {
-        StaticConfiguration(kind: "AirBridgeBatteries", provider: GlanceProvider()) { e in
+        StaticConfiguration(kind: "NexoBatteries", provider: GlanceProvider()) { e in
             BatteriesView(glance: e.glance).containerBackground(Ink.page, for: .widget).widgetURL(AppLink.home)
         }
         .configurationDisplayName(tr("Batteries"))
-        .description(tr("How full your devices were when AirBridge last heard from them."))
+        .description(tr("How full your devices were when Nexo last heard from them."))
         .supportedFamilies([.systemSmall, .systemMedium, .accessoryCircular, .accessoryRectangular])
     }
 }
@@ -97,7 +97,7 @@ struct BatteriesView: View {
         }
     }
 
-    private var empty: some View { Text(tr("Open AirBridge to connect your devices")).font(.system(size: 13)).foregroundStyle(Ink.secondary).multilineTextAlignment(.center) }
+    private var empty: some View { Text(tr("Open Nexo to connect your devices")).font(.system(size: 13)).foregroundStyle(Ink.secondary).multilineTextAlignment(.center) }
 
     private func ring(_ c: Cell, named: Bool) -> some View {
         VStack(spacing: 6) {
@@ -125,7 +125,7 @@ struct BatteriesView: View {
 
 struct SendWidget: Widget {
     var body: some WidgetConfiguration {
-        StaticConfiguration(kind: "AirBridgeSend", provider: GlanceProvider()) { e in
+        StaticConfiguration(kind: "NexoSend", provider: GlanceProvider()) { e in
             SendView(glance: e.glance).containerBackground(Ink.page, for: .widget)
         }
         .configurationDisplayName(tr("Send clipboard"))
@@ -179,7 +179,7 @@ struct SendView: View {
 
 struct SendControl: ControlWidget {
     var body: some ControlWidgetConfiguration {
-        StaticControlConfiguration(kind: "com.shazan.AirBridge.iOS.send") {
+        StaticControlConfiguration(kind: "com.shazan.Nexo.iOS.send") {
             ControlWidgetButton(action: OpenAndSendIntent()) { Label(tr("Send Clipboard"), systemImage: "doc.on.clipboard") }
         }
         .displayName(.init(stringLiteral: tr("Send Clipboard")))
@@ -189,7 +189,7 @@ struct SendControl: ControlWidget {
 
 struct TrackpadControl: ControlWidget {
     var body: some ControlWidgetConfiguration {
-        StaticControlConfiguration(kind: "com.shazan.AirBridge.iOS.trackpad") {
+        StaticControlConfiguration(kind: "com.shazan.Nexo.iOS.trackpad") {
             ControlWidgetButton(action: OpenTrackpadIntent()) { Label(tr("Trackpad"), systemImage: "rectangle.and.hand.point.up.left") }
         }
         .displayName(.init(stringLiteral: tr("Trackpad")))

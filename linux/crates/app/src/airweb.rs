@@ -38,7 +38,7 @@ const PAGE: &str = include_str!("../assets/airweb.html");
 
 /// The page for a link that opens nothing. It says why ("gone", "short", "wait") in the visitor's language, and not whose computer this is.
 fn stop_page(why: &str) -> String {
-    PAGE.replace("{{NAME}}", "AirWeb").replace("data-stop=\"\"", &format!("data-stop=\"{why}\""))
+    PAGE.replace("{{NAME}}", "Nexo Web").replace("data-stop=\"\"", &format!("data-stop=\"{why}\""))
 }
 
 struct Peer {
@@ -477,7 +477,7 @@ impl Session {
         let outcome = self.0.short.lock().unwrap().check(&given, now);
         match outcome {
             Short::Match => {
-                let body = "Opening AirWeb…\n";
+                let body = "Opening Nexo Web…\n";
                 let token = self.0.token.lock().unwrap().clone();
                 s.write_all(aw::head(302, "Found", "text/plain; charset=utf-8", Some(body.len() as u64), &format!("Location: /?t={token}\r\n")).as_bytes()).await?;
                 if req.method != "HEAD" {
@@ -639,7 +639,7 @@ impl Session {
         if files.is_empty() {
             return simple(s, 410, "Gone", "").await;
         }
-        let extra = format!("Content-Disposition: {}\r\n", aw::content_disposition(&format!("AirWeb-{}-files.zip", files.len())));
+        let extra = format!("Content-Disposition: {}\r\n", aw::content_disposition(&format!("Nexo Web-{}-files.zip", files.len())));
         if req.method == "HEAD" {
             return s.write_all(aw::head(200, "OK", "application/zip", None, &extra).as_bytes()).await;
         }

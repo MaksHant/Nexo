@@ -322,7 +322,7 @@ namespace AirBridge
         {
             string? text = transient;
             if (text == null && _state.Phase == PhoneMirrorPhase.Streaming && _state.HasPicture && !_state.Control && !_state.Locked && _peer.Platform != "ios")
-                text = Words.T("Turn on AirBridge Universal Control on the phone to control it");
+                text = Words.T("Turn on Nexo Universal Control on the phone to control it");
             _hint.Text = text ?? "";
             _hintPill.Visibility = text == null ? Visibility.Collapsed : Visibility.Visible;
         }
@@ -727,7 +727,7 @@ namespace AirBridge
         private void ViewOnlyHint()
         {
             if (_state.Phase == PhoneMirrorPhase.Streaming && _state.HasPicture && !_state.Control && _peer.Platform != "ios")
-                Flash(Words.T("Turn on AirBridge Universal Control on the phone to control it"));
+                Flash(Words.T("Turn on Nexo Universal Control on the phone to control it"));
         }
 
         private (double x, double y) Point(MouseEventArgs e)
@@ -856,7 +856,7 @@ namespace AirBridge
             if (text != null)
             {
                 msg["text"] = text;
-                if (!_state.Typing) Flash(Words.T("Turn on AirBridge Typing & Clipboard on the phone to type here"));
+                if (!_state.Typing) Flash(Words.T("Turn on Nexo Typing & Clipboard on the phone to type here"));
             }
             _heldHids.Add(hid);
             Send(msg);

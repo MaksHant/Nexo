@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="svc_waiting">في انتظار الأجهزة</string>
-    <string name="svc_open_to_pair">افتح AirBridge للإقران</string>
+    <string name="svc_open_to_pair">افتح Nexo للإقران</string>
     <plurals name="svc_not_connected">
         <item quantity="zero">%1$s غير متصل</item>
         <item quantity="one">%1$s غير متصل</item>

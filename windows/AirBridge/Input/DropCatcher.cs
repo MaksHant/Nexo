@@ -116,7 +116,7 @@ namespace AirBridge.Input
                 Focusable = false;
                 AllowDrop = true;
                 Width = 4; Height = 4; Left = -32000; Top = -32000;
-                Title = "AirBridge drop";
+                Title = "Nexo drop";
                 SourceInitialized += (_, _) =>
                 {
                     IntPtr h = new WindowInteropHelper(this).Handle;

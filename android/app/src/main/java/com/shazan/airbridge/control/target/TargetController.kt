@@ -27,7 +27,7 @@ import kotlin.math.min
 class TargetController(internal val service: AccessibilityService) {
 
     companion object {
-        private const val TAG = "AirBridgeTarget"
+        private const val TAG = "NexoTarget"
         const val GAIN = 1.6f // owner-tuned feel
         const val CAP_KEYBOARDS = "kb_guest"
         /** Esc and Enter put the guide away. */

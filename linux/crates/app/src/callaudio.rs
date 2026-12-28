@@ -74,7 +74,7 @@ pub fn spawn(sessions: Sessions) -> mpsc::UnboundedSender<Cmd> {
                             let bt = phones.get(&peer).cloned().unwrap_or_default();
                             if available() && talk_here() {
                                 if let Some(why) = blocker(bt.on, bt.headset.as_deref(), &phone) {
-                                    crate::xfer::desktop_notice("AirBridge", &why);
+                                    crate::xfer::desktop_notice("Nexo", &why);
                                 } else {
                                     #[cfg(target_os = "linux")]
                                     {
@@ -82,9 +82,9 @@ pub fn spawn(sessions: Sessions) -> mpsc::UnboundedSender<Cmd> {
                                         match platform::btcall::find(&want).await {
                                             Ok(p) => match platform::btcall::connect(&p).await {
                                                 Ok(()) => { linked = Some((peer.clone(), p)); waiting_audio = 20; }
-                                                Err(e) => crate::xfer::desktop_notice("AirBridge", &e),
+                                                Err(e) => crate::xfer::desktop_notice("Nexo", &e),
                                             },
-                                            Err(e) => crate::xfer::desktop_notice("AirBridge", &e),
+                                            Err(e) => crate::xfer::desktop_notice("Nexo", &e),
                                         }
                                     }
                                 }

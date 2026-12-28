@@ -57,14 +57,14 @@ namespace AirBridge
             catch (Exception ex)
             {
                 Log.Error("Startup failed", ex);
-                MessageBox.Show(Words.T("AirBridge failed to start:\n{0}", ex.Message), "AirBridge", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Words.T("Nexo failed to start:\n{0}", ex.Message), "Nexo", MessageBoxButton.OK, MessageBoxImage.Error);
                 Shutdown();
             }
         }
 
         private void StartMainInstance(string[] pendingFiles)
         {
-            Log.Info($"AirBridge {Protocol.AppVersion} starting (packaged: {Win32.IsPackaged})");
+            Log.Info($"Nexo {Protocol.AppVersion} starting (packaged: {Win32.IsPackaged})");
 
             // 1. Local services first: IPC, clipboard hook, tray. Nothing here touches the network.
             IpcManager.StartServer(_ipcCts.Token);
@@ -87,7 +87,7 @@ namespace AirBridge
             ClipboardMonitor.LocalImageChanged += png => Peers?.Clipboard.OnLocalImage(png);
             ClipboardMonitor.Start(_hiddenClipboardWindow);
 
-            _trayIcon = new TaskbarIcon { ToolTipText = "AirBridge" };
+            _trayIcon = new TaskbarIcon { ToolTipText = "Nexo" };
             _trayIcon.TrayLeftMouseUp += (_, _) => TrayPopupWindow.Toggle();
             _trayIcon.TrayRightMouseUp += (_, _) => TrayPopupWindow.Toggle();
             _trayIcon.TrayMouseDoubleClick += (_, _) => { TrayPopupWindow.CloseIfOpen(); ShowMainWindow(); };
@@ -133,7 +133,7 @@ namespace AirBridge
                 catch (Exception ex)
                 {
                     Log.Error("Network start failed", ex);
-                    Notify("AirBridge", Words.T("Networking failed to start. See {0}", "%LOCALAPPDATA%\\AirBridge\\airbridge.log"));
+                    Notify("Nexo", Words.T("Networking failed to start. See {0}", "%LOCALAPPDATA%\\Nexo\\airbridge.log"));
                 }
             });
 
@@ -315,7 +315,7 @@ namespace AirBridge
             app?.Dispatcher.BeginInvoke(new Action(() =>
             {
                 if (app._trayIcon == null) return;
-                string tip = text == null ? "AirBridge" : $"AirBridge: {text}";
+                string tip = text == null ? "Nexo" : $"Nexo: {text}";
                 app._trayIcon.ToolTipText = tip.Length > 120 ? tip[..120] : tip;
             }));
         }
@@ -343,7 +343,7 @@ namespace AirBridge
                     w.Topmost = false; w.Topmost = true; // above other windows that also stay on top
                     Log.Info($"Pairing request on screen at {w.Left:0},{w.Top:0} {w.ActualWidth:0}x{w.ActualHeight:0}");
                 }
-                catch (Exception ex) { Log.Error("The pairing window didn't open; the request is in AirBridge's window", ex); ShowMainWindow(); }
+                catch (Exception ex) { Log.Error("The pairing window didn't open; the request is in Nexo's window", ex); ShowMainWindow(); }
             }));
         }
 

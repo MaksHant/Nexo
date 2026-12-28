@@ -118,7 +118,7 @@ pub fn drag(started: bool) {
         let _ = s.win.show();
         s.place();
         slint::Timer::single_shot(Duration::from_millis(80), || {
-            platform::window::skip_taskbar("AirBridge drop shelf");
+            platform::window::skip_taskbar("Nexo drop shelf");
         });
     } else {
         // The drop itself may still be on its way.

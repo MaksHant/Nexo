@@ -11,7 +11,7 @@ import android.util.Log
  * Reference-counted across transfers; released when the last one ends. Both locks are best-effort.
  */
 object TransferLocks {
-    private const val TAG = "AirBridge.Locks"
+    private const val TAG = "Nexo.Locks"
     private const val MAX_HOLD_MS = 2 * 60 * 60 * 1000L // safety net if a release is ever missed
 
     private var holders = 0
@@ -24,11 +24,11 @@ object TransferLocks {
         val app = ctx.applicationContext
         try {
             val wm = app.getSystemService(Context.WIFI_SERVICE) as WifiManager
-            wifi = wm.createWifiLock(wifiMode(), "AirBridge:xfer").apply { setReferenceCounted(false); acquire() }
+            wifi = wm.createWifiLock(wifiMode(), "Nexo:xfer").apply { setReferenceCounted(false); acquire() }
         } catch (e: Exception) { Log.w(TAG, "wifi lock: ${e.message}") }
         try {
             val pm = app.getSystemService(Context.POWER_SERVICE) as PowerManager
-            cpu = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "AirBridge:xfer").apply {
+            cpu = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "Nexo:xfer").apply {
                 setReferenceCounted(false); acquire(MAX_HOLD_MS)
             }
         } catch (e: Exception) { Log.w(TAG, "wake lock: ${e.message}") }

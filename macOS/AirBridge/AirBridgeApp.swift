@@ -54,7 +54,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCenterDele
         DropItems.purgeStale()
         // The device pictures in the Batteries widget come from types AirBridge declares: make sure the system knows them.
         LSRegisterURL(Bundle.main.bundleURL as CFURL, false)
-        // Finder's right-click menu: "Send with AirBridge" (Services). The file goes through the same dock as a drop.
+        // Finder's right-click menu: "Send with Nexo" (Services). The file goes through the same dock as a drop.
         NSApp.servicesProvider = self
         NSUpdateDynamicServices()
         InputInterceptor.shared.start()
@@ -73,7 +73,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCenterDele
         PeerManager.shared.shutdown()
     }
 
-    /// The "Send with AirBridge" service: the chosen files, handled like a drop on the menu bar icon.
+    /// The "Send with Nexo" service: the chosen files, handled like a drop on the menu bar icon.
     @objc func sendWithAirBridge(_ pboard: NSPasteboard, userData: String, error: AutoreleasingUnsafeMutablePointer<NSString>) {
         guard !DropItems.fileURLs(pboard).isEmpty else {
             error.pointee = tr("Choose files to send") as NSString
@@ -282,7 +282,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCenterDele
             if url.path == "/hud_dump", let out = q.first(where: { $0.name == "out" })?.value {
                 let hud = TransferHUD.shared
                 var lines = hud.cards.map { "\($0.transferKey ?? "-") \($0.background ? "background" : "screen") \($0.status.map(TransferText.finished) ?? "")" }
-                if let p = NSApp.windows.first(where: { $0.accessibilityLabel() == "AirBridge transfers" }) {
+                if let p = NSApp.windows.first(where: { $0.accessibilityLabel() == "Nexo transfers" }) {
                     lines.append("panel \(p.isVisible ? "visible" : "hidden") \(Int(p.frame.minX)) \(Int(p.frame.minY)) \(Int(p.frame.width)) \(Int(p.frame.height))")
                 }
                 lines.append("calls " + CallPanels.shared.board.calls.map { "\($0.phoneId):\($0.inBackground ? "background" : "screen")" }.joined(separator: " "))
@@ -339,7 +339,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCenterDele
                 let wait = Double(q.first(where: { $0.name == "wait" })?.value ?? "") ?? 1.5
                 DispatchQueue.main.asyncAfter(deadline: .now() + wait) {
                     let before = NotificationCenterAX.dump()
-                    let ok = NotificationCenterAX.reply(title: "Reply probe", body: tr("Say something back"), text: "hello from AirBridge")
+                    let ok = NotificationCenterAX.reply(title: "Reply probe", body: tr("Say something back"), text: "hello from Nexo")
                     try? "ok=\(ok) \(NotificationCenterAX.steps)\n\(before)\n--- after\n\(NotificationCenterAX.dump())".write(toFile: out, atomically: true, encoding: .utf8)
                 }
             }
@@ -425,7 +425,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCenterDele
         if targetWindowController == nil {
             let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 350, height: 300),
                                   styleMask: [.titled, .closable], backing: .buffered, defer: false)
-            window.title = tr("Send with AirBridge")
+            window.title = tr("Send with Nexo")
             window.isReleasedWhenClosed = false
             window.level = .floating
             window.contentViewController = NSHostingController(rootView: TargetSelectionView(model: AppModel.shared).wordsDirection())
@@ -480,12 +480,12 @@ struct AirBridgeApp: App {
     @StateObject private var model = AppModel.shared
 
     var body: some Scene {
-        MenuBarExtra("AirBridge", image: "MenuBarIcon") {
+        MenuBarExtra("Nexo", image: "MenuBarIcon") {
             LanguageRoot { MenuView(model: model) }
         }
         .menuBarExtraStyle(.window)
 
-        Window("AirBridge Display Arrangement", id: "arrangement") {
+        Window("Nexo Display Arrangement", id: "arrangement") {
             DisplayArrangementView()
                 .fixedSize()
                 .environment(\.layoutDirection, .leftToRight) // where the devices really sit: never mirrored
@@ -755,7 +755,7 @@ struct MenuView: View {
             actionBar
 
             HStack(spacing: 6) {
-                Button { openAndFront("arrangement", title: "AirBridge Display Arrangement") } label: {
+                Button { openAndFront("arrangement", title: "Nexo Display Arrangement") } label: {
                     ToolPill(title: tr("Displays"), icon: "rectangle.3.group")
                 }
                 .help(tr("Arrange where your devices sit around this screen"))
@@ -787,7 +787,7 @@ struct MenuView: View {
                     Label(tr("Settings"), systemImage: "gearshape")
                 }
                 Button { NSApplication.shared.terminate(nil) } label: {
-                    Label(tr("Quit AirBridge"), systemImage: "power")
+                    Label(tr("Quit Nexo"), systemImage: "power")
                 }
                 .keyboardShortcut("q")
             }
@@ -825,7 +825,7 @@ struct MenuView: View {
     /// Mirror [p], or explain why it can't be mirrored yet (an older AirBridge on the phone).
     private func mirror(_ p: PeerInfo) {
         if PhoneMirrorHub.canMirror(p) || ProMirrorHub.isSetUp(p.id) { PhoneMirrorWindows.shared.show(p) }
-        else { model.notice(tr("Update AirBridge on {0} to mirror its screen", p.name)) }
+        else { model.notice(tr("Update Nexo on {0} to mirror its screen", p.name)) }
     }
 
     /// The three things people do most, one tap each.
@@ -841,7 +841,7 @@ struct MenuView: View {
                 .disabled(phones.isEmpty)
                 .opacity(phones.isEmpty ? 0.45 : 1)
                 .help(phones.isEmpty ? tr("Connect a phone to mirror it") : (tvs ? tr("Show the TV's screen in a window") : tr("Show your phone's screen in a window")))
-            Button { AirWebWindow.shared.show() } label: { ActionTile(title: "AirWeb", icon: "qrcode.viewfinder") }
+            Button { AirWebWindow.shared.show() } label: { ActionTile(title: "Nexo Web", icon: "qrcode.viewfinder") }
                 .buttonStyle(.plain)
                 .help(tr("Send files to a phone or computer without the app"))
             // Phone notifications (§13): only once a phone that can send them is connected or some are listed.
@@ -879,7 +879,7 @@ struct MenuView: View {
 
     private var header: some View {
         HStack(alignment: .firstTextBaseline) {
-            Text("AirBridge").font(.headline)
+            Text("Nexo").font(.headline)
             Spacer()
             if let ip = model.localIP, let port = model.port {
                 Label("\(ip):\(String(port))", systemImage: "wifi")
@@ -1088,7 +1088,7 @@ struct MenuView: View {
                 }
                 Text(tr("Pair from your phone or PC"))
                     .font(.callout.weight(.semibold))
-                Text(tr("Scan this code in the AirBridge app, or pick this Mac from its device list. Both screens then show the same 6 digits to confirm."))
+                Text(tr("Scan this code in the Nexo app, or pick this Mac from its device list. Both screens then show the same 6 digits to confirm."))
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
@@ -1112,7 +1112,7 @@ struct MenuView: View {
             if model.hosts.isEmpty {
                 HStack(spacing: Theme.sm) {
                     ProgressView().controlSize(.small)
-                    Text(tr("Looking for AirBridge computers…")).font(.caption).foregroundStyle(.secondary)
+                    Text(tr("Looking for Nexo computers…")).font(.caption).foregroundStyle(.secondary)
                 }
             }
             ForEach(model.hosts) { h in
@@ -1363,7 +1363,7 @@ struct TargetSelectionView: View {
         HStack {
             Image(systemName: "qrcode.viewfinder")
             VStack(alignment: .leading, spacing: 1) {
-                Text("AirWeb")
+                Text("Nexo Web")
                 Text(tr("Send to a phone or computer without the app"))
                     .font(.caption).foregroundStyle(.secondary)
             }
@@ -1470,7 +1470,7 @@ struct AirWebRunningRow: View {
         HStack(spacing: 10) {
             Image(systemName: "qrcode.viewfinder").font(.system(size: 14)).foregroundStyle(.secondary).frame(width: 26)
             VStack(alignment: .leading, spacing: 1) {
-                Text(tr("AirWeb is running")).font(.callout)
+                Text(tr("Nexo Web is running")).font(.callout)
                 Text(session.peers.isEmpty ? tr("No one connected yet") : tr("{0} connected", session.peers.count))
                     .font(.caption2).foregroundStyle(.secondary)
             }

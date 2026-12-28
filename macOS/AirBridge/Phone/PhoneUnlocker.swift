@@ -97,9 +97,9 @@ import LocalAuthentication
     static func text(_ o: Outcome, phone: String) -> String? {
         switch o {
         case .opened, .cancelled: return nil
-        case .notAllowed: return tr("Turn on Unlock with Touch ID in AirBridge on {0}.", phone)
-        case .needsEnroll: return tr("Set up {0}'s lock in AirBridge first, under Settings › Unlock with a computer.", phone)
-        case .rejected: return tr("{0} didn't accept the lock. If you changed your pattern or PIN, re-enrol it in AirBridge on {1}.", phone, phone)
+        case .notAllowed: return tr("Turn on Unlock with Touch ID in Nexo on {0}.", phone)
+        case .needsEnroll: return tr("Set up {0}'s lock in Nexo first, under Settings › Unlock with a computer.", phone)
+        case .rejected: return tr("{0} didn't accept the lock. If you changed your pattern or PIN, re-enrol it in Nexo on {1}.", phone, phone)
         case .touchIDFailed(let why): return why
         case .failed(let r): return tr("{0} didn't open: {1}. Try again.", phone, r)
         }

@@ -29,7 +29,7 @@ struct RootView: View {
 struct MainTabs: View {
     @Environment(AppModel.self) private var model
     /// Test hook: `-AirBridgeTab <0-3>` opens on that tab.
-    @State private var tab = UserDefaults.standard.integer(forKey: "AirBridgeTab")
+    @State private var tab = UserDefaults.standard.integer(forKey: "NexoTab")
 
     var body: some View {
         TabView(selection: $tab) {

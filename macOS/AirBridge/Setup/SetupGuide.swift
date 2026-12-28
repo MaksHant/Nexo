@@ -38,18 +38,18 @@ enum ServiceEnabler {
             try? pbs.run()
             pbs.waitUntilExit()
             DispatchQueue.main.async { NSUpdateDynamicServices() }
-            NSLog("[AirBridge] services switched on in Settings › Services")
+            NSLog("[Nexo] services switched on in Settings › Services")
         }
     }
 }
 
-/// First-run setup (issue #15), like Android's "Get AirBridge ready": a few skippable slides about what AirBridge does,
+/// First-run setup (issue #15), like Android's "Get Nexo ready": a few skippable slides about what AirBridge does,
 /// then one full step per permission, each saying what it is for and what stops working without it, with a button to the
 /// exact Settings page and a live tick once it is granted. Ends with pairing a phone. Opens by itself on the first
-/// launch and again from Settings › "Set up AirBridge…".
+/// launch and again from Settings › "Set up Nexo…".
 @MainActor final class SetupGuideWindow: NSObject, NSWindowDelegate {
     static let shared = SetupGuideWindow()
-    static let shownKey = "AirBridge.setupGuideShown"
+    static let shownKey = "Nexo.setupGuideShown"
     private var window: NSWindow?
 
     /// First launch only.
@@ -69,7 +69,7 @@ enum ServiceEnabler {
             host.sizingOptions = []
             let w = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 760, height: 560),
                              styleMask: [.titled, .closable, .fullSizeContentView], backing: .buffered, defer: false)
-            w.title = tr("Set Up AirBridge")
+            w.title = tr("Set Up Nexo")
             w.titleVisibility = .hidden
             w.titlebarAppearsTransparent = true
             w.isReleasedWhenClosed = false
@@ -113,13 +113,13 @@ struct SetupStep: Identifiable {
         ("rectangle.on.rectangle", tr("Your computer and phone, one desk"), tr("Copy on one, paste on the other. Drop files across at full Wi-Fi speed. No cables, no accounts.")),
         ("cursorarrow.motionlines", tr("One keyboard and mouse"), tr("Push the cursor off the edge of the screen and it carries on on your phone or another computer, typing included.")),
         ("phone.and.waveform", tr("Calls and notifications"), tr("Your phone's notifications and calls show up here, to answer, reply or clear.")),
-        ("iphone.gen3", tr("Screens in a window"), tr("See and control your phone or another computer in a window, use AirWeb for any browser, and see batteries and screen time in the desktop widgets.")),
+        ("iphone.gen3", tr("Screens in a window"), tr("See and control your phone or another computer in a window, use Nexo Web for any browser, and see batteries and screen time in the desktop widgets.")),
     ] }
 
     var steps: [SetupStep] {
         [
             SetupStep(id: "ax", symbol: "keyboard", title: tr("Accessibility"),
-                      why: tr("Lets AirBridge move the cursor and type on your phone, and take the keyboard and mouse back."),
+                      why: tr("Lets Nexo move the cursor and type on your phone, and take the keyboard and mouse back."),
                       without: tr("The cursor stops at the screen edge; keyboard and mouse sharing don't work."),
                       action: tr("Open Accessibility Settings"),
                       state: { AXIsProcessTrusted() ? .done : .todo },
@@ -142,7 +142,7 @@ struct SetupStep: Identifiable {
                       state: { [weak self] in self?.notifAllowed == true ? .done : .todo },
                       run: { [weak self] in
                           UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { ok, _ in
-                              if !ok { DispatchQueue.main.async { Self.open("x-apple.systempreferences:com.apple.Notifications-Settings.extension?id=com.shazan.AirBridge") } }
+                              if !ok { DispatchQueue.main.async { Self.open("x-apple.systempreferences:com.apple.Notifications-Settings.extension?id=com.shazan.Nexo") } }
                               DispatchQueue.main.async { self?.refreshAsync() }
                           }
                       }),
@@ -171,13 +171,13 @@ struct SetupStep: Identifiable {
                       }),
             SetupStep(id: "fda", symbol: "externaldrive", title: tr("Full Disk Access"),
                       why: tr("Reads this Mac's own app usage history, so the Screen Time widget has the whole day, and the notifications Notification Center holds, so they show on your other computers too."),
-                      without: tr("The Screen Time widget only counts from when AirBridge was opened, and your other computers don't see this Mac's notifications."),
+                      without: tr("The Screen Time widget only counts from when Nexo was opened, and your other computers don't see this Mac's notifications."),
                       action: tr("Open Full Disk Access Settings"),
                       state: { MacUsageHistory.canRead() ? .done : .todo },
                       run: { Self.open("x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles") }),
             SetupStep(id: "net", symbol: "network", title: tr("Local Network"),
                       why: tr("Lets your phone and other computers find this computer and connect to it."),
-                      without: tr("No device can connect. If macOS asked and you chose Don't Allow, turn AirBridge on here."),
+                      without: tr("No device can connect. If macOS asked and you chose Don't Allow, turn Nexo on here."),
                       action: tr("Open Local Network Settings"),
                       state: { AppModel.shared.readyPeers.isEmpty ? .unknown : .done },
                       run: { Self.open("x-apple.systempreferences:com.apple.preference.security?Privacy_LocalNetwork") }),
@@ -192,19 +192,19 @@ struct SetupStep: Identifiable {
                       },
                       run: {}),
             SetupStep(id: "share", symbol: "square.and.arrow.up", title: tr("Share menu"),
-                      why: tr("Puts AirBridge in the Share menu, so anything you can share goes straight to your phone."),
+                      why: tr("Puts Nexo in the Share menu, so anything you can share goes straight to your phone."),
                       without: tr("Files go across by drag and drop or the menu bar only."),
                       action: tr("Open Extensions Settings"),
                       state: { [weak self] in self?.shareOn == true ? .done : .todo },
                       run: { Self.open("x-apple.systempreferences:com.apple.ExtensionsPreferences?extensionPointIdentifier=com.apple.share-services") }),
             SetupStep(id: "login", symbol: "power", title: tr("Open at login"),
-                      why: tr("AirBridge starts with your computer, so devices reconnect by themselves."),
-                      without: tr("Nothing connects until you open AirBridge."),
+                      why: tr("Nexo starts with your computer, so devices reconnect by themselves."),
+                      without: tr("Nothing connects until you open Nexo."),
                       action: tr("Turn On"),
                       state: { LoginItem.isOn ? .done : .todo },
                       run: { [weak self] in LoginItem.set(true); self?.refreshAsync() }),
             SetupStep(id: "widgets", symbol: "square.grid.2x2", title: tr("Widgets"),
-                      why: tr("The Batteries widget shows your phone's battery next to your Mac's; the AirBridge widget shows screen time for all your devices."),
+                      why: tr("The Batteries widget shows your phone's battery next to your Mac's; the Nexo widget shows screen time for all your devices."),
                       without: tr("Nothing breaks; you just don't see them at a glance."),
                       action: "",
                       state: { .unknown },
@@ -238,7 +238,7 @@ struct SetupStep: Identifiable {
     nonisolated static func shareExtensionOn() -> Bool {
         let p = Process()
         p.executableURL = URL(fileURLWithPath: "/usr/bin/pluginkit")
-        p.arguments = ["-m", "-i", "com.shazan.AirBridge.AirBridgeShare"]
+        p.arguments = ["-m", "-i", "com.shazan.Nexo.NexoShare"]
         let out = Pipe()
         p.standardOutput = out
         p.standardError = Pipe()
@@ -317,7 +317,7 @@ struct SetupGuideView: View {
             if s.id == "widgets" {
                 VStack(alignment: .leading, spacing: 6) {
                     Text(tr("1. Click the date and time in the menu bar, then Edit Widgets at the bottom."))
-                    Text(tr("2. Search for AirBridge and drag its widget onto the desktop or into Notification Center."))
+                    Text(tr("2. Search for Nexo and drag its widget onto the desktop or into Notification Center."))
                     Text(tr("3. Do the same with Batteries to see your phone's battery."))
                 }
                 .font(.system(size: 13.5)).foregroundStyle(Ink.secondary)
@@ -381,11 +381,11 @@ struct SetupGuideView: View {
                         .padding(10).background(RoundedRectangle(cornerRadius: Ink.radius).fill(.white))
                         .accessibilityLabel(tr("Pairing QR code"))
                 }
-                Text(tr("Open AirBridge on your phone, tap Add device and scan this code. Both screens then show the same 6 digits to confirm."))
+                Text(tr("Open Nexo on your phone, tap Add device and scan this code. Both screens then show the same 6 digits to confirm."))
                     .font(.system(size: 13.5)).foregroundStyle(Ink.secondary).multilineTextAlignment(.center).frame(maxWidth: 440)
             } else {
                 Image(systemName: "checkmark.circle").font(.system(size: 48, weight: .light)).foregroundStyle(Ink.secondary)
-                Text(tr("You're all set. Everything here is also in AirBridge's tray menu and its Settings."))
+                Text(tr("You're all set. Everything here is also in Nexo's tray menu and its Settings."))
                     .font(.system(size: 14)).foregroundStyle(Ink.secondary)
             }
             Spacer()
@@ -411,7 +411,7 @@ struct SetupGuideView: View {
             Spacer()
             if model.page < slideCount {
                 Button(tr("Skip intro")) { model.page = slideCount }.buttonStyle(SetupQuietStyle())
-                Button(model.page == slideCount - 1 ? tr("Set up AirBridge") : tr("Next")) { model.page += 1 }.buttonStyle(SetupPrimaryStyle())
+                Button(model.page == slideCount - 1 ? tr("Set up Nexo") : tr("Next")) { model.page += 1 }.buttonStyle(SetupPrimaryStyle())
             } else if model.page < pageCount - 1 {
                 let s = steps[model.page - slideCount]
                 Button(s.state() == .done ? tr("Next") : tr("Skip")) { model.page += 1 }

@@ -42,7 +42,7 @@ nonisolated final class Server: @unchecked Sendable {
     private func bind(index: Int) {
         restartWork = nil
         guard index < Proto.ports.count else {
-            NSLog("AirBridge: no free port in \(Proto.ports.first!)–\(Proto.ports.last!); retrying")
+            NSLog("Nexo: no free port in \(Proto.ports.first!)–\(Proto.ports.last!); retrying")
             scheduleRestart(after: 10)
             return
         }
@@ -83,7 +83,7 @@ nonisolated final class Server: @unchecked Sendable {
             if c < 0 {
                 if errno == EINTR { continue }
                 if errno != EAGAIN && errno != ECONNABORTED {
-                    NSLog("AirBridge: accept failed (errno \(errno)); restarting the listener")
+                    NSLog("Nexo: accept failed (errno \(errno)); restarting the listener")
                     closeListener()
                     setPort(nil)
                     scheduleRestart(after: 2)
@@ -104,7 +104,7 @@ nonisolated final class Server: @unchecked Sendable {
                                UInt16(raw.count), raw.baseAddress, nil, nil)
         }
         guard err == kDNSServiceErr_NoError, let ref else {
-            NSLog("AirBridge: Bonjour registration failed (\(err))")
+            NSLog("Nexo: Bonjour registration failed (\(err))")
             return
         }
         service = ref

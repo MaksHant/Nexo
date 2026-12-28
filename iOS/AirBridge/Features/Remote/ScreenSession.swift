@@ -40,7 +40,7 @@ import Observation
         guard ok else { phase = .stopped(tr("This device isn't connected")); return }
         let w = DispatchWorkItem { [weak self] in
             guard let self, self.phase == .connecting else { return }
-            self.finish(tr("It didn't answer. Check that AirBridge is open there."))
+            self.finish(tr("It didn't answer. Check that Nexo is open there."))
             PeerManager.shared.send(to: self.peerId, ["t": "mirror_stop"])
         }
         watchdog = w
@@ -89,7 +89,7 @@ import Observation
         case "error":
             switch m.str("code") {
             case "mirror_permission":
-                finish(m.str("reason") == nil ? tr("Screen recording is off for AirBridge on that computer. Allow it there, then try again.") : tr("Not allowed on the other device"))
+                finish(m.str("reason") == nil ? tr("Screen recording is off for Nexo on that computer. Allow it there, then try again.") : tr("Not allowed on the other device"))
             case "mirror_codec": finish(tr("That device can't encode its screen"))
             default: break
             }

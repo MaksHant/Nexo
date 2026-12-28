@@ -85,7 +85,7 @@ namespace AirBridge
             {
                 HostsPanel.Children.Add(new TextBlock
                 {
-                    Text = Words.T("Searching the network…\nIf your computer doesn't show up, make sure AirBridge is open on it and both are on the same network, or enter its address below."),
+                    Text = Words.T("Searching the network…\nIf your computer doesn't show up, make sure Nexo is open on it and both are on the same network, or enter its address below."),
                     Style = (Style)FindResource("AB.Text.Caption"), TextAlignment = TextAlignment.Center,
                     Margin = new Thickness(8, 24, 8, 0),
                 });

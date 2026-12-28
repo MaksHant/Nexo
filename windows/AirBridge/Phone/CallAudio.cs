@@ -36,7 +36,7 @@ namespace AirBridge.Phone
         /// <summary>Pure rule (tests): can the PC offer to carry this phone's call right now, and if not, why.</summary>
         public static string? Blocker(bool supported, PhoneBt? s, string phoneName)
         {
-            if (!supported) return Words.T("Calls through this PC need the installed AirBridge (Windows 10 2004 or later).");
+            if (!supported) return Words.T("Calls through this PC need the installed Nexo (Windows 10 2004 or later).");
             if (s == null) return null; // the phone hasn't said; try
             if (s.On == false) return Words.T("Bluetooth is off on {0}.", phoneName);
             if (!string.IsNullOrEmpty(s.Headset)) return Words.T("{0} is using {1}.", phoneName, s.Headset);

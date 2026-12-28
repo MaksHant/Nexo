@@ -297,8 +297,8 @@ namespace AirBridge.Phone
             foreach (var p in PhoneNotifHub.SourcePhones())
                 if (PhoneNotifHub.States.TryGetValue(p.Id, out var st) && !st.Notifs)
                     Add(st.Why == "no_access"
-                        ? Words.T("Allow notification access for AirBridge on {0} to see its notifications here.", p.Name)
-                        : Words.T("Turn on “Show phone notifications on your computers” in AirBridge on {0}.", p.Name));
+                        ? Words.T("Allow notification access for Nexo on {0} to see its notifications here.", p.Name)
+                        : Words.T("Turn on “Show phone notifications on your computers” in Nexo on {0}.", p.Name));
             if (!PhoneSettings.ShowNotifs) Add(Words.T("Phone notifications are turned off on this PC (tray menu)."));
             else if (PhoneToasts.DoNotDisturb)
                 Add(Words.T("Do Not Disturb is on in Windows, so new notifications arrive without a banner."), Words.T("Change"), () =>
@@ -376,7 +376,7 @@ namespace AirBridge.Phone
             head.TextAlignment = TextAlignment.Center; head.Margin = new Thickness(0, 10, 0, 4);
             s.Children.Add(head);
             var sub = Ui.Text(PhoneNotifHub.SourcePhones().Count == 0
-                ? Words.T("Connect your phone and turn on notifications in AirBridge on the phone.")
+                ? Words.T("Connect your phone and turn on notifications in Nexo on the phone.")
                 : Words.T("New notifications from your phone show up here."), "AB.Text.Caption");
             sub.TextAlignment = TextAlignment.Center; sub.MaxWidth = 280;
             s.Children.Add(sub);

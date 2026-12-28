@@ -42,7 +42,7 @@ import java.io.ByteArrayOutputStream
  * open requests. All work runs on one worker thread.
  */
 object PhoneRelay {
-    private const val TAG = "AirBridge.Relay"
+    private const val TAG = "Nexo.Relay"
     private const val ICON_PX = 96
 
     private val thread = HandlerThread("airbridge-notifs").apply { start() }

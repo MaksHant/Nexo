@@ -262,7 +262,7 @@ namespace AirBridge.Input
         /// <summary>Notice for the user, or null when the end needs no explanation.</summary>
         public static string? Notice(this CaptureEnd e, string name, bool android)
         {
-            string hint = android ? (" " + Words.T("Turn on the AirBridge accessibility service on it.")) : "";
+            string hint = android ? (" " + Words.T("Turn on the Nexo accessibility service on it.")) : "";
             return e switch
             {
                 CaptureEnd.NoAck => Words.T("{0} isn't ready to be controlled.{1}", name, hint),

@@ -23,7 +23,7 @@ import java.util.Locale
  * photo the phone app puts in its call notification are used. Unknown numbers are formatted for reading.
  */
 object CallerInfo {
-    private const val TAG = "AirBridge.Caller"
+    private const val TAG = "Nexo.Caller"
     private const val PHOTO_PX = 128
 
     data class Caller(val name: String?, val number: String?, val label: String?, val photoJpgB64: String?)

@@ -49,7 +49,7 @@ nonisolated final class ProMirrorHub: @unchecked Sendable {
 
     /// The phone's IP as AirBridge last saw it (PeerManager keeps "host|port" per peer under this key).
     static func phoneIP(_ peerId: String) -> String? {
-        let all = UserDefaults.standard.dictionary(forKey: "AirBridgeLastAddresses") as? [String: String] ?? [:]
+        let all = UserDefaults.standard.dictionary(forKey: "NexoLastAddresses") as? [String: String] ?? [:]
         guard let host = all[peerId]?.split(separator: "|").first else { return nil }
         return normalizeIP(String(host))
     }

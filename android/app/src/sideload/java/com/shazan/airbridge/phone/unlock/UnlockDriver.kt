@@ -30,7 +30,7 @@ import kotlin.math.max
  * tied to one screen size.
  */
 object UnlockDriver {
-    private const val TAG = "AirBridge.Unlock"
+    private const val TAG = "Nexo.Unlock"
     private val scope = CoroutineScope(Dispatchers.Main)
 
     /** What happened, in words the computer and the UI can show. */

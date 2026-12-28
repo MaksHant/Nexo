@@ -23,10 +23,10 @@ namespace AirBridge
     public static class Install
     {
         private const string ExtraPrefix = "extra/";
-        private const string UninstallKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\AirBridge";
+        private const string UninstallKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\Nexo";
 
-        public static string Dir => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", "AirBridge");
-        public static string Exe => Path.Combine(Dir, "AirBridge.exe");
+        public static string Dir => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", "Nexo");
+        public static string Exe => Path.Combine(Dir, "Nexo.exe");
 
         /// <summary>True for the one-file build (its assemblies live inside the exe, so they have no path).</summary>
         private static bool IsOneFile => string.IsNullOrEmpty(typeof(Install).Assembly.Location)
@@ -119,7 +119,7 @@ namespace AirBridge
         private static void StopInstalled()
         {
             int me = Environment.ProcessId;
-            foreach (var p in Process.GetProcessesByName("AirBridge").Concat(Process.GetProcessesByName("AirBridge.Widgets")))
+            foreach (var p in Process.GetProcessesByName("Nexo").Concat(Process.GetProcessesByName("Nexo.Widgets")))
             {
                 try
                 {
@@ -173,8 +173,8 @@ namespace AirBridge
             }
         }
 
-        private static string StartMenuLink => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), "AirBridge.lnk");
-        private static string DesktopLink => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), "AirBridge.lnk");
+        private static string StartMenuLink => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), "Nexo.lnk");
+        private static string DesktopLink => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), "Nexo.lnk");
 
         private static void Shortcuts()
         {
@@ -200,14 +200,14 @@ namespace AirBridge
         private static void RegisterUninstall()
         {
             using var k = Registry.CurrentUser.CreateSubKey(UninstallKey);
-            k.SetValue("DisplayName", "AirBridge");
+            k.SetValue("DisplayName", "Nexo");
             k.SetValue("DisplayVersion", MyVersion.ToString(3));
             k.SetValue("Publisher", "Shazan Zaidi");
             k.SetValue("DisplayIcon", Exe);
             k.SetValue("InstallLocation", Dir);
             k.SetValue("UninstallString", $"\"{Exe}\" --uninstall");
             k.SetValue("QuietUninstallString", $"\"{Exe}\" --uninstall --quiet");
-            k.SetValue("URLInfoAbout", "https://github.com/ShazanZaidii/AirBridge");
+            k.SetValue("URLInfoAbout", "https://github.com/ShazanZaidii/Nexo");
             k.SetValue("NoModify", 1, RegistryValueKind.DWord);
             k.SetValue("NoRepair", 1, RegistryValueKind.DWord);
             try
@@ -226,8 +226,8 @@ namespace AirBridge
         {
             if (!quiet)
             {
-                var answer = MessageBox.Show(Words.T("Remove AirBridge from this PC?") + "\n\n" + Words.T("Your paired devices and settings are kept, in case you install it again."),
-                                             Words.T("Uninstall AirBridge"), MessageBoxButton.OKCancel, MessageBoxImage.Question);
+                var answer = MessageBox.Show(Words.T("Remove Nexo from this PC?") + "\n\n" + Words.T("Your paired devices and settings are kept, in case you install it again."),
+                                             Words.T("Uninstall Nexo"), MessageBoxButton.OKCancel, MessageBoxImage.Question);
                 if (answer != MessageBoxResult.OK) return;
             }
             Log.Info("Uninstalling" + (quiet ? " (quiet)" : ""));
@@ -236,7 +236,7 @@ namespace AirBridge
             try
             {
                 var pm = new PackageManager();
-                foreach (var p in pm.FindPackagesForUser(string.Empty).Where(p => p.Id.Name is "AirBridge.Identity" or "AirBridge.Widgets"))
+                foreach (var p in pm.FindPackagesForUser(string.Empty).Where(p => p.Id.Name is "Nexo.Identity" or "Nexo.Widgets"))
                     pm.RemovePackageAsync(p.Id.FullName).AsTask().Wait(TimeSpan.FromSeconds(20));
             }
             catch (Exception ex) { Log.Warn($"Uninstall: identity packages not removed: {ex.Message}"); }

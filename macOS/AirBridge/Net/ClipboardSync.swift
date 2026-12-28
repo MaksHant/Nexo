@@ -9,7 +9,7 @@ import CryptoKit
     /// Settings › "what is copied on this Mac goes to my devices". On unless the user turns it off: whatever
     /// is copied here reaches the other devices by itself. Sending on demand works either way
     /// ([sendCurrent], [sendText], right-click → Services, the ⌃⌥⌘S shortcut).
-    nonisolated static let autoSendKey = "AirBridge.clipAutoSend"
+    nonisolated static let autoSendKey = "Nexo.clipAutoSend"
     nonisolated static var autoSend: Bool { UserDefaults.standard.object(forKey: autoSendKey) as? Bool ?? true }
 
     private var timer: Timer?
@@ -76,7 +76,7 @@ import CryptoKit
     }
 
     /// Send this text to every connected device as if it had been copied here, without touching the pasteboard:
-    /// the "Send the clipboard now" button and right-click → Services → "Send selection with AirBridge".
+    /// the "Send the clipboard now" button and right-click → Services → "Send selection with Nexo".
     /// False when nobody is connected, or the text is filtered or too big.
     @discardableResult
     func sendText(_ text: String) -> Bool {
@@ -139,7 +139,7 @@ import CryptoKit
             else if v?.isDirectory == true { folders += 1 }
         }
         guard !files.isEmpty else {
-            if folders > 0 { notice(tr("Folders can't go through the clipboard yet. Send them with AirBridge instead.")) }
+            if folders > 0 { notice(tr("Folders can't go through the clipboard yet. Send them with Nexo instead.")) }
             return
         }
         guard files.count <= Proto.clipFilesMaxCount, total <= Int64(Proto.clipFilesMaxBytes) else {
@@ -196,7 +196,7 @@ import CryptoKit
 
 // MARK: - Sending on demand to one chosen device
 
-/// What right-click → Services ("Send selection with AirBridge") and the ⌃⌥⌘S shortcut use: text, an image
+/// What right-click → Services ("Send selection with Nexo") and the ⌃⌥⌘S shortcut use: text, an image
 /// or files, to the device the user picks (straight away when only one is connected).
 @MainActor enum ClipSend {
     /// Devices that can take it. One - it goes there; several - a list to pick from; none - a notice.
@@ -290,7 +290,7 @@ import CryptoKit
     }
 }
 
-// MARK: - Right-click → Services → "Send selection with AirBridge"
+// MARK: - Right-click → Services → "Send selection with Nexo"
 
 /// The text or the picture selected in any app, sent to the device the user picks. The pasteboard is not
 /// touched, and nothing goes out unless the user picked this menu item (Info.plist: NSServices, NSMessage

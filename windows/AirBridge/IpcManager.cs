@@ -19,10 +19,10 @@ namespace AirBridge
     public static class IpcManager
     {
         private static readonly string UserTag = SafeUserSid();
-        public static readonly string MutexName = @"Local\AirBridge_v2_Single_Instance_" + UserTag;
+        public static readonly string MutexName = @"Local\Nexo_v2_Single_Instance_" + UserTag;
         /// <summary>Sent instead of file paths by a second launch: "show your window".</summary>
         public const string ShowMainToken = "@show-main";
-        private static readonly string PipeName = "AirBridge_v2_Files_" + UserTag;
+        private static readonly string PipeName = "Nexo_v2_Files_" + UserTag;
 
         private static readonly List<string> Buffer = new();
         private static readonly System.Timers.Timer BatchTimer = new(200) { AutoReset = false };

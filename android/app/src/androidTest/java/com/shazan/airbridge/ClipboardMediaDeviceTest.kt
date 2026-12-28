@@ -52,7 +52,7 @@ class ClipboardMediaDeviceTest {
         val clip = focused { cm.primaryClip }
         assertNotNull("clipboard is empty", clip)
         val item = clip!!.getItemAt(0)
-        assertEquals("AirBridge", clip.description.label?.toString())
+        assertEquals("Nexo", clip.description.label?.toString())
         assertTrue("not an image: ${clip.description.getMimeType(0)}", clip.description.hasMimeType("image/png"))
         assertEquals("content", item.uri.scheme)
         val bytes = ctx.contentResolver.openInputStream(item.uri)!!.use { it.readBytes() }

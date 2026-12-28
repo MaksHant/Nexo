@@ -4,7 +4,7 @@
     <string name="files">الملفات</string>
     <string name="files_received">المستلمة</string>
     <string name="files_empty">لا توجد ملفات بعد</string>
-    <string name="files_empty_sub">الملفات المرسلة إلى هذا الهاتف تصل إلى هنا وإلى التنزيلات، في مجلد AirBridge Transfers.</string>
+    <string name="files_empty_sub">الملفات المرسلة إلى هذا الهاتف تصل إلى هنا وإلى التنزيلات، في مجلد Nexo Transfers.</string>
     <string name="files_from">من %1$s</string>
     <string name="files_more">المزيد لـ %1$s</string>
     <string name="files_share">مشاركة</string>

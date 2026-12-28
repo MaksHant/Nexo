@@ -115,7 +115,7 @@ import WidgetKit
 @MainActor enum BroadcastPicker {
     private static let view: RPSystemBroadcastPickerView = {
         let v = RPSystemBroadcastPickerView(frame: CGRect(x: 0, y: 0, width: 44, height: 44))
-        v.preferredExtension = "com.shazan.AirBridge.iOS.Broadcast"
+        v.preferredExtension = "com.shazan.Nexo.iOS.Broadcast"
         if let id = Bundle.main.bundleIdentifier { v.preferredExtension = id + ".Broadcast" }
         v.showsMicrophoneButton = false
         return v

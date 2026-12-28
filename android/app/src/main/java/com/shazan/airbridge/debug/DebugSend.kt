@@ -20,7 +20,7 @@ import java.io.File
  *   adb shell am broadcast -a com.shazan.airbridge.DEBUG_VOLUME --es how key|direct|stop --es dir up|down
  */
 object DebugSend {
-    private const val TAG = "AirBridge.DebugSend"
+    private const val TAG = "Nexo.DebugSend"
     const val ACTION = "com.shazan.airbridge.DEBUG_SEND"
     const val ACTION_TCP = "com.shazan.airbridge.DEBUG_TCP"
     const val ACTION_VOLUME = "com.shazan.airbridge.DEBUG_VOLUME"

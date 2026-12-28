@@ -68,7 +68,7 @@ object ControlGuide {
     private const val TEXT = 0xFFF4F4F6.toInt()
     private const val MUTED = 0xFFA1A1AA.toInt()
 
-    private fun prefs(c: Context) = c.getSharedPreferences("AirBridgePrefs", Context.MODE_PRIVATE)
+    private fun prefs(c: Context) = c.getSharedPreferences("NexoPrefs", Context.MODE_PRIVATE)
     private const val SEEN = "CONTROL_GUIDE_SEEN"
     private const val DECIDED = "CONTROL_GUIDE_DECIDED"
 
@@ -109,7 +109,7 @@ object ControlGuide {
             wm.addView(root, lp)
             shown = root
             if (ValueAnimator.areAnimatorsEnabled()) { root.alpha = 0f; root.animate().alpha(1f).setDuration(180).start() }
-        } catch (t: Throwable) { Log.w("AirBridgeGuide", "overlay", t) }
+        } catch (t: Throwable) { Log.w("NexoGuide", "overlay", t) }
     }
 
     /** "Got it", from the keyboard. */

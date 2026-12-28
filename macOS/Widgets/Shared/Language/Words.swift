@@ -42,7 +42,7 @@ final class Language: ObservableObject {
 }
 
 nonisolated enum Words {
-    static let chosenKey = "AirBridge.language"
+    static let chosenKey = "Nexo.language"
     private static let isWidget = Bundle.main.bundlePath.hasSuffix(".appex")
     /// The widget can't read the app's settings: the app leaves the choice beside the widget's data.
     private static var file: URL? { ScreenTimeShared.folder()?.appendingPathComponent("language") }

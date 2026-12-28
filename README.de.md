@@ -14,8 +14,8 @@ vom Schreibtisch aus bedienen.
 
 Alles läuft über dein eigenes Netz. Kein Konto, keine Cloud, nichts wird gesammelt.
 
-**Releases:** [github.com/MaksHant/AirBridge/releases](https://github.com/MaksHant/AirBridge/releases) ·
-**Fehler:** [github.com/MaksHant/AirBridge/issues](https://github.com/MaksHant/AirBridge/issues) ·
+**Releases:** [github.com/MaksHant/Nexo/releases](https://github.com/MaksHant/Nexo/releases) ·
+**Fehler:** [github.com/MaksHant/Nexo/issues](https://github.com/MaksHant/Nexo/issues) ·
 **Selbst bauen:** [docs/building.md](docs/building.md) ·
 **Protokoll:** [docs/protocol.md](docs/protocol.md)
 
@@ -26,7 +26,7 @@ Alles läuft über dein eigenes Netz. Kein Konto, keine Cloud, nichts wird gesam
   [`relay/`](relay/) und startet mit einem `docker compose`.
 - **Updates kommen aus diesem Repository.** Die Apps fragen hier nach einer neuen Version.
 - Alles aus der Basis-App: Zwischenablage, Dateien jeder Größe, eine Maus und Tastatur, Anrufe und Benachrichtigungen,
-  Bildschirme im Fenster, Android per Touch ID entsperren, AirWeb für alle ohne App.
+  Bildschirme im Fenster, Android per Touch ID entsperren, Nexo Web für alle ohne App.
 
 Was wo funktioniert: [docs/what-works-where.md](docs/what-works-where.md).
 

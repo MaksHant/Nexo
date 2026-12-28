@@ -19,7 +19,7 @@ It does not care which system is on the other side and it does not need an accou
 devices talk to each other directly over the local network, and every byte between them is encrypted.
 
 Two things can be added on top: **your own server** (a small relay you host, so devices that are not on the same
-Wi-Fi still reach each other) and **AirWeb** (a web page that lets someone without Nexo swap files with you).
+Wi-Fi still reach each other) and **Nexo Web** (a web page that lets someone without Nexo swap files with you).
 
 ## What it can do
 
@@ -50,7 +50,7 @@ no Wi-Fi needed.
 macOS widgets), a phone's battery in the Mac's own battery list, a Quick Settings tile for the clipboard, a floating
 bubble to push the clipboard from any app.
 
-**AirWeb.** Open a page on the phone or computer, the other person scans the QR code with any browser and you swap
+**Nexo Web.** Open a page on the phone or computer, the other person scans the QR code with any browser and you swap
 files — nothing to install on their side.
 
 ## Where you can use it
@@ -66,7 +66,7 @@ files — nothing to install on their side.
 - **Different networks (on the road, office and home).** Turn on **Connect through my server**: devices announce
   themselves on your own relay and reach each other from anywhere; if they ever land on the same Wi-Fi, they switch
   to a direct connection by themselves.
-- **A guest or a colleague without the app.** AirWeb: they scan a QR code and send or receive files in the browser.
+- **A guest or a colleague without the app.** Nexo Web: they scan a QR code and send or receive files in the browser.
 - **iOS and iPadOS** work too, within what the system allows (they dial out, run in the foreground, and let you share
   files, the clipboard and notifications).
 
@@ -94,7 +94,7 @@ Not every system allows everything — the table is in [docs/what-works-where.md
 
 ## Get it / build it
 
-Releases: [github.com/MaksHant/AirBridge/releases](https://github.com/MaksHant/AirBridge/releases). To build from
+Releases: [github.com/MaksHant/Nexo/releases](https://github.com/MaksHant/Nexo/releases). To build from
 source, see [docs/building.md](docs/building.md); the relay is in [`relay/`](relay/) and starts with one
 `docker compose up`.
 

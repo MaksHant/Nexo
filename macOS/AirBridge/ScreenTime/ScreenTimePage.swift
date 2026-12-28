@@ -46,7 +46,7 @@ import SwiftUI
             w.setContentSize(NSSize(width: 1120, height: 880))
             w.minSize = NSSize(width: 820, height: 600)
             w.delegate = self
-            w.setFrameAutosaveName("AirBridgeScreenTime")
+            w.setFrameAutosaveName("NexoScreenTime")
             if w.frame.origin == .zero { w.center() }
             window = w
         }
@@ -528,7 +528,7 @@ private struct UsageChart: View {
             ids.contains(d.id) && d.days.contains { $0.day == key && $0.seconds > 0 && ($0.hours?.count ?? 0) != 24 }
         }.map(\.name)
         guard !names.isEmpty else { return nil }
-        return "\(names.joined(separator: ", ")) sent no hour-by-hour numbers for this day, so that time isn't in the bars. Updating AirBridge on it fixes this."
+        return "\(names.joined(separator: ", ")) sent no hour-by-hour numbers for this day, so that time isn't in the bars. Updating Nexo on it fixes this."
     }
 
     private struct Seg: Hashable { let bucket: Int; let group: STFilter; let lo: Double; let hi: Double }
@@ -967,7 +967,7 @@ private struct AccessCard: View {
                     .background(Circle().fill(Ink.raised))
                 VStack(alignment: .leading, spacing: 3) {
                     Text(tr("Fill in this Mac's whole day")).font(.system(size: 13.5, weight: .semibold))
-                    Text(tr("Right now this Mac only counts from when AirBridge started. With Full Disk Access, AirBridge reads the records macOS keeps for its own Screen Time: today from midnight, and the weeks before."))
+                    Text(tr("Right now this Mac only counts from when Nexo started. With Full Disk Access, Nexo reads the records macOS keeps for its own Screen Time: today from midnight, and the weeks before."))
                         .font(.system(size: 12)).foregroundStyle(Ink.secondary).fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer(minLength: 12)
@@ -993,7 +993,7 @@ private struct EmptyPage: View {
             VStack(spacing: 12) {
                 Image(systemName: "hourglass").font(.system(size: 26, weight: .light)).foregroundStyle(Ink.secondary)
                 Text(tr("No screen time yet")).font(.system(size: 18, weight: .semibold))
-                Text(tr("Your phone sends its screen time once AirBridge on it has Usage access. This Mac counts its own when \"This Mac's screen time\" is on in Settings."))
+                Text(tr("Your phone sends its screen time once Nexo on it has Usage access. This Mac counts its own when \"This Mac's screen time\" is on in Settings."))
                     .font(.system(size: 13)).foregroundStyle(Ink.secondary).multilineTextAlignment(.center).frame(maxWidth: 440)
             }
             .frame(maxWidth: .infinity, minHeight: 320)

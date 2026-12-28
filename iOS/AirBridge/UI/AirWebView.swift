@@ -27,8 +27,8 @@ struct AirWebView: View {
                             theirs(ctx.date)
                         }
                     }
-                    Button { session.end(); dismiss() } label: { Text(tr("Stop AirWeb")) }.buttonStyle(PillButtonStyle(filled: false))
-                    Text(tr("Keep AirBridge open while others are sending or getting files: iOS pauses it soon after you leave. The same link works again when you come back."))
+                    Button { session.end(); dismiss() } label: { Text(tr("Stop Nexo Web")) }.buttonStyle(PillButtonStyle(filled: false))
+                    Text(tr("Keep Nexo open while others are sending or getting files: iOS pauses it soon after you leave. The same link works again when you come back."))
                         .font(.system(size: 12)).foregroundStyle(Ink.tertiary).fixedSize(horizontal: false, vertical: true)
                 }
                 .padding(.horizontal, 18)
@@ -36,7 +36,7 @@ struct AirWebView: View {
             }
             .scrollIndicators(.hidden)
             .background(PageBackground())
-            .navigationTitle("AirWeb")
+            .navigationTitle("Nexo Web")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button(tr("Done")) { dismiss() } } }
             .quickLookPreview($preview)
@@ -70,7 +70,7 @@ struct AirWebView: View {
 
     @ViewBuilder private var connect: some View {
         if session.failed {
-            problem("exclamationmark.triangle", tr("Couldn't start AirWeb"), tr("Try again in a moment."), tr("Try again")) { session.startServer() }
+            problem("exclamationmark.triangle", tr("Couldn't start Nexo Web"), tr("Try again in a moment."), tr("Try again")) { session.startServer() }
         } else if session.address == nil {
             problem("wifi.slash", tr("Join a Wi-Fi network"), tr("Connect this iPhone to Wi-Fi, or turn on its Personal Hotspot. The others have to be on the same network."), nil) {}
         } else if let link = session.link {
@@ -80,7 +80,7 @@ struct AirWebView: View {
                         Image(decorative: qr, scale: 1).interpolation(.none).resizable().aspectRatio(1, contentMode: .fit)
                             .padding(12).background(.white, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                             .frame(maxWidth: 250)
-                            .accessibilityElement().accessibilityLabel(tr("QR code for the AirWeb link"))
+                            .accessibilityElement().accessibilityLabel(tr("QR code for the Nexo Web link"))
                     }
                     Text(tr("Scan or open this on a phone or computer on the same Wi-Fi. No app needed."))
                         .font(.system(size: 14)).foregroundStyle(Ink.secondary).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
@@ -178,7 +178,7 @@ struct AirWebView: View {
             Eyebrow(text: tr("Added by others"))
             if session.received.isEmpty {
                 Card(padding: 14) {
-                    Text(tr("Files that others add appear here, and in the Files app under On My iPhone › AirBridge.")).font(.system(size: 14)).foregroundStyle(Ink.secondary)
+                    Text(tr("Files that others add appear here, and in the Files app under On My iPhone › Nexo.")).font(.system(size: 14)).foregroundStyle(Ink.secondary)
                 }
             }
             ForEach(session.received.reversed()) { r in

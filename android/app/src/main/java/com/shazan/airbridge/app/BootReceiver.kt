@@ -12,7 +12,7 @@ import com.shazan.airbridge.connection.transport.WsClient
 class BootReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action != Intent.ACTION_BOOT_COMPLETED && intent.action != Intent.ACTION_MY_PACKAGE_REPLACED) return
-        val autoConnect = context.getSharedPreferences("AirBridgePrefs", Context.MODE_PRIVATE).getBoolean(WsClient.PREF_AUTO_CONNECT, true)
+        val autoConnect = context.getSharedPreferences("NexoPrefs", Context.MODE_PRIVATE).getBoolean(WsClient.PREF_AUTO_CONNECT, true)
         if (autoConnect && AirBridgeService.shouldRun(context)) AirBridgeService.start(context)
     }
 }

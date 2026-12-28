@@ -103,7 +103,7 @@ namespace AirBridge.Drop
             public ShelfWindow()
             {
                 DropUi.MakeOverlay(this);
-                Title = "AirBridge drop shelf";
+                Title = "Nexo drop shelf";
                 AllowDrop = true;
                 Content = _root;
 
@@ -112,7 +112,7 @@ namespace AirBridge.Drop
                     Width = PillWidth, Height = PillHeight, CornerRadius = new CornerRadius(PillHeight / 2),
                     Background = DropUi.Card, BorderBrush = DropUi.CardBorder, BorderThickness = new Thickness(1),
                     HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Bottom,
-                    Margin = new Thickness(Gutter), Opacity = 0.72, ToolTip = Words.T("Drop files here to send them with AirBridge"),
+                    Margin = new Thickness(Gutter), Opacity = 0.72, ToolTip = Words.T("Drop files here to send them with Nexo"),
                 };
                 var pillContent = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
                 pillContent.Children.Add(DropUi.Glyph(DropUi.GDrop, 12, DropUi.Muted));
@@ -120,7 +120,7 @@ namespace AirBridge.Drop
                 pillText.Margin = new Thickness(7, 0, 0, 1);
                 pillContent.Children.Add(pillText);
                 _pill.Child = pillContent;
-                System.Windows.Automation.AutomationProperties.SetName(_pill, "AirBridge drop shelf");
+                System.Windows.Automation.AutomationProperties.SetName(_pill, "Nexo drop shelf");
                 _pill.MouseEnter += (_, _) => DropUi.Animate(_pill, OpacityProperty, 1, 150);
                 _pill.MouseLeave += (_, _) => { if (!_expanded) DropUi.Animate(_pill, OpacityProperty, 0.72, 200); };
                 var menu = new ContextMenu();
@@ -145,7 +145,7 @@ namespace AirBridge.Drop
                     RenderTransformOrigin = new Point(1, 1), RenderTransform = _dockScale,
                     Effect = new System.Windows.Media.Effects.DropShadowEffect { BlurRadius = 18, ShadowDepth = 5, Direction = 270, Opacity = 0.4 },
                 };
-                System.Windows.Automation.AutomationProperties.SetName(_dock, Words.T("Send with AirBridge"));
+                System.Windows.Automation.AutomationProperties.SetName(_dock, Words.T("Send with Nexo"));
                 _root.Children.Add(_dock);
                 _root.Children.Add(_pill);
 
@@ -202,7 +202,7 @@ namespace AirBridge.Drop
                 {
                     var hint = new StackPanel { Width = _layout.Width - 2 * DockLayout.Padding };
                     var t1 = DropUi.Text(Words.T("No devices connected"), 13.5, null, FontWeights.SemiBold);
-                    var t2 = DropUi.Text(Words.T("Pair one from the AirBridge tray menu."), 12, DropUi.Muted);
+                    var t2 = DropUi.Text(Words.T("Pair one from the Nexo tray menu."), 12, DropUi.Muted);
                     t1.HorizontalAlignment = t2.HorizontalAlignment = HorizontalAlignment.Center;
                     hint.Children.Add(t1);
                     hint.Children.Add(t2);
@@ -272,7 +272,7 @@ namespace AirBridge.Drop
                     if (files.Count == 0)
                     {
                         _held = null;
-                        App.Notify("AirBridge", Words.T("Only files and folders with files in them can be sent."));
+                        App.Notify("Nexo", Words.T("Only files and folders with files in them can be sent."));
                         Collapse();
                         return;
                     }
@@ -364,7 +364,7 @@ namespace AirBridge.Drop
                 _header.Text = _held is { Count: > 0 } ? Words.T("Choose where to send {0}", what)
                              : hot != null ? Words.T("Send {0} to {1}", what, _targets.FirstOrDefault(t => t.Id == hot.PeerId)?.Name)
                              : _layout.Mode == DockMode.Single ? Words.T("Drop to send to {0}", _targets[0].Name)
-                             : _layout.Mode == DockMode.None ? "AirBridge"
+                             : _layout.Mode == DockMode.None ? "Nexo"
                              : Words.T("Send {0}", what);
             }
         }

@@ -37,8 +37,8 @@ import kotlinx.coroutines.launch
  * Network half only. Every [LinkMachine] call runs on [ConnectionHub.scheduler] (single thread).
  */
 object LinkManager {
-    const val TAG = "AirBridge.Link"
-    private const val PREFS = "AirBridgeLink"
+    const val TAG = "Nexo.Link"
+    private const val PREFS = "NexoLink"
     /** Automatic upgrade of large transfers (Send fast always asks). */
     const val PREF_AUTO = "LINK_AUTO"
     private const val KEY_GEN = "gen:"

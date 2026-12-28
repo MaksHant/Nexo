@@ -71,7 +71,7 @@ class Session(
 ) {
     private enum class State { NEW, HANDSHAKE, READY, CLOSED }
 
-    private val tag = "AirBridge.Session"
+    private val tag = "Nexo.Session"
     private val lock = Any()
     /** Held across seal + enqueue so envelope seq order equals wire order. */
     private val sendLock = Any()

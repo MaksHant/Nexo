@@ -247,18 +247,18 @@ import SwiftUI
         }, 1, &eventType, selfPtr, &handlerRef)
         let id = EventHotKeyID(signature: OSType(0x41425253 /* "ABRS" */), id: 2)
         let status = RegisterEventHotKey(keyCode, carbonMods, id, GetApplicationEventTarget(), 0, &hotKeyRef)
-        if status != noErr { NSLog("[AirBridge] send hotkey not registered: %d (комбинация занята другим приложением?)", status) }
+        if status != noErr { NSLog("[Nexo] send hotkey not registered: %d (комбинация занята другим приложением?)", status) }
     }
 
     private func fire() {
         guard AXIsProcessTrusted() else {
             alert("Нужен «Универсальный доступ»",
-                  "Чтобы прочитать выделенное или нажать ⌘C за вас, AirBridge нужен доступ: Системные настройки → Конфиденциальность и безопасность → Универсальный доступ → включить AirBridge, затем перезапустить его.")
+                  "Чтобы прочитать выделенное или нажать ⌘C за вас, Nexo нужен доступ: Системные настройки → Конфиденциальность и безопасность → Универсальный доступ → включить Nexo, затем перезапустить его.")
             return
         }
         // 1. The focused element's own selected text, when the app exposes it: nothing is copied at all.
         if let text = Self.selectedText(), !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-            NSLog("[AirBridge] send hotkey: selection taken from Accessibility (%d chars)", text.count)
+            NSLog("[Nexo] send hotkey: selection taken from Accessibility (%d chars)", text.count)
             send(text: text.trimmingCharacters(in: .whitespacesAndNewlines))
             return
         }
@@ -288,7 +288,7 @@ import SwiftUI
             let png = pb.data(forType: .png) ?? pb.data(forType: .tiff).flatMap { ClipSend.png(from: $0) }
             let urls = pb.readObjects(forClasses: [NSURL.self], options: [.urlReadingFileURLsOnly: true]) as? [URL] ?? []
             let text = pb.string(forType: .string)
-            NSLog("[AirBridge] send hotkey: ⌘C landeed after %d retries", attempt)
+            NSLog("[Nexo] send hotkey: ⌘C landeed after %d retries", attempt)
             if let png {
                 ClipSend.pick(cap: "clip_media") { id in ClipSend.image(png, to: id) }
             } else if !urls.isEmpty {
@@ -401,7 +401,7 @@ struct HotkeySettingsRow: View {
                         .controlSize(.small)
                         .monospaced()
                 }
-                Text(tr("Opens the AirBridge panel anywhere — even when the menu bar icon is hidden behind another app's menus."))
+                Text(tr("Opens the Nexo panel anywhere — even when the menu bar icon is hidden behind another app's menus."))
                     .font(.caption2).foregroundStyle(.secondary)
             }
         }

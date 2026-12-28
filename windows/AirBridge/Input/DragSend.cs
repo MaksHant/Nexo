@@ -25,7 +25,7 @@ namespace AirBridge.Input
                     {
                         if (File.Exists(item)) { paths.Add(item); continue; }
                         if (!Directory.Exists(item)) continue;
-                        temp ??= Directory.CreateDirectory(Path.Combine(Path.GetTempPath(), "AirBridge-drag-" + Guid.NewGuid().ToString("N"))).FullName;
+                        temp ??= Directory.CreateDirectory(Path.Combine(Path.GetTempPath(), "Nexo-drag-" + Guid.NewGuid().ToString("N"))).FullName;
                         if (Zip(item, temp) is { } zip) paths.Add(zip);
                     }
                     if (paths.Count == 0) return;

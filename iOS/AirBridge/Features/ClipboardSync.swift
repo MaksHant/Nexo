@@ -210,7 +210,7 @@ import UniformTypeIdentifiers
         UserDefaults.standard.set(kept.map(\.lastPathComponent), forKey: Self.lateFilesKey)
         let picture = kept.count == 1 && UTType(filenameExtension: kept[0].pathExtension)?.conforms(to: .image) == true
         LocalAlerts.post(id: "clip", title: picture ? tr("Picture copied on another device") : tr("Files copied on another device"),
-                         body: tr("Open AirBridge, then paste it anywhere."), thread: "clip", sound: false)
+                         body: tr("Open Nexo, then paste it anywhere."), thread: "clip", sound: false)
     }
 
     private static let lateFilesKey = "ClipboardFilesArrivedLate"

@@ -30,7 +30,7 @@ class TargetKeys(private val host: TargetController) {
 
     /** Core service: global actions, prefs, toasts. Has no access to screen content. */
     private val svc: AccessibilityService get() = host.service
-    /** "AirBridge Typing & Clipboard", or null while the user has it off. */
+    /** "Nexo Typing & Clipboard", or null while the user has it off. */
     private val textSvc: AccessibilityService? get() = TypingAccessibilityService.instance
     private val pressed = HashSet<Int>()
     private var lastArrowSwipe = 0L
@@ -318,7 +318,7 @@ class TargetKeys(private val host: TargetController) {
         val now = SystemClock.uptimeMillis()
         if (now - lastArrowSwipe < 300) return
         lastArrowSwipe = now
-        val prefs = svc.getSharedPreferences("AirBridgePrefs", Context.MODE_PRIVATE)
+        val prefs = svc.getSharedPreferences("NexoPrefs", Context.MODE_PRIVATE)
         var dir = when (hid) { Hid.UP -> "down"; Hid.DOWN -> "up"; Hid.LEFT -> "right"; else -> "left" }
         if (prefs.getBoolean("INVERT_X", false)) dir = when (dir) { "left" -> "right"; "right" -> "left"; else -> dir }
         if (prefs.getBoolean("INVERT_Y", false)) dir = when (dir) { "up" -> "down"; "down" -> "up"; else -> dir }

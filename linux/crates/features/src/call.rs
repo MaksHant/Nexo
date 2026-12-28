@@ -89,7 +89,7 @@ pub fn failure(m: &Value) -> Option<String> {
     }
     let why = match m.s("reason").unwrap_or("") {
         "no_call" => "the call is over",
-        "no_permission" => "AirBridge on the phone isn't allowed to handle calls",
+        "no_permission" => "Nexo on the phone isn't allowed to handle calls",
         "off" => "calls are off on the phone",
         _ => "the phone said no",
     };

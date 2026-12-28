@@ -56,7 +56,7 @@ class FloatingBubble(private val ctx: Context) {
     private val SIZE = px(SIZE_DP)
 
     private val wm = ctx.getSystemService(WindowManager::class.java)
-    private val prefs = ctx.getSharedPreferences("AirBridgePrefs", Context.MODE_PRIVATE)
+    private val prefs = ctx.getSharedPreferences("NexoPrefs", Context.MODE_PRIVATE)
     private val main = Handler(Looper.getMainLooper())
     private var bubble: FrameLayout? = null
     private var menu: View? = null
@@ -152,7 +152,7 @@ class FloatingBubble(private val ctx: Context) {
                     when {
                         hoveringClose && !locked -> {
                             hoveringClose = false
-                            ctx.getSharedPreferences("AirBridgePrefs", Context.MODE_PRIVATE).edit().putBoolean(PREF_ENABLED, false).apply()
+                            ctx.getSharedPreferences("NexoPrefs", Context.MODE_PRIVATE).edit().putBoolean(PREF_ENABLED, false).apply()
                             hide()
                             toast(ctx.getString(R.string.bubble_hidden))
                         }

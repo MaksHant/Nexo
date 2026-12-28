@@ -307,13 +307,13 @@ struct PhoneNotifsView: View {
                 if let st = center.states[p.id], !st.notifs {
                     Notice(symbol: "iphone.slash",
                            text: st.why == "no_access"
-                               ? tr("Allow notification access for AirBridge on {0} to see its notifications here.", p.name)
-                               : tr("Turn on “Show phone notifications on your computers” in AirBridge on {0}.", p.name),
+                               ? tr("Allow notification access for Nexo on {0} to see its notifications here.", p.name)
+                               : tr("Turn on “Show phone notifications on your computers” in Nexo on {0}.", p.name),
                            action: nil)
                 }
             }
             if !PhoneNotifSettings.showNotifs {
-                Notice(symbol: "bell.slash", text: tr("Phone notifications are turned off in AirBridge Settings on this Mac."), action: nil)
+                Notice(symbol: "bell.slash", text: tr("Phone notifications are turned off in Nexo Settings on this Mac."), action: nil)
             }
             if let err = center.lastError {
                 Notice(symbol: "exclamationmark.circle", text: err, action: (tr("Dismiss"), { center.lastError = nil }))
@@ -328,7 +328,7 @@ struct PhoneNotifsView: View {
                 Image(systemName: "bell").font(.system(size: 24, weight: .light)).foregroundStyle(Ink.secondary)
                 Text(tr("You're all caught up")).font(.system(size: 15, weight: .semibold))
                 Text(center.sourcePhones.isEmpty
-                     ? tr("Connect your phone and turn on notifications in AirBridge on the phone.")
+                     ? tr("Connect your phone and turn on notifications in Nexo on the phone.")
                      : tr("New notifications from your phone show up here."))
                     .font(.system(size: 12.5)).foregroundStyle(Ink.secondary)
                     .multilineTextAlignment(.center)

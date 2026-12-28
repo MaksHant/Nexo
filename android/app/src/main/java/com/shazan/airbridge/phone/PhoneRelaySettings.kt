@@ -17,7 +17,7 @@ import kotlinx.coroutines.flow.StateFlow
  * turns it on in Settings; nothing leaves the phone except to its own paired, connected computers.
  */
 object PhoneRelaySettings {
-    private const val PREFS = "AirBridgePrefs"
+    private const val PREFS = "NexoPrefs"
     const val PREF_NOTIFS = "PHONE_NOTIFS_ON"
     const val PREF_CALLS = "PHONE_CALLS_ON"
     const val PREF_MUTED = "PHONE_NOTIFS_MUTED_APPS"

@@ -12,7 +12,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
 /**
- * Core accessibility service "AirBridge Universal Control": hosts the target role (virtual cursor,
+ * Core accessibility service "Nexo Universal Control": hosts the target role (virtual cursor,
  * gestures, global actions). All protocol logic lives in [TargetController]; messages arrive via
  * [InputRouter] / PeerBus.
  *
@@ -36,7 +36,7 @@ class ControlAccessibilityService : AccessibilityService() {
         fun turnOff(): Boolean {
             val s = running ?: return false
             android.os.Handler(android.os.Looper.getMainLooper()).post {
-                try { s.disableSelf() } catch (t: Throwable) { Log.w("AirBridgePayPause", "disableSelf", t) }
+                try { s.disableSelf() } catch (t: Throwable) { Log.w("NexoPayPause", "disableSelf", t) }
             }
             return true
         }
@@ -61,7 +61,7 @@ class ControlAccessibilityService : AccessibilityService() {
                 override fun onCancelled(gd: android.accessibilityservice.GestureDescription?) { onDone(false) }
             }
             android.os.Handler(android.os.Looper.getMainLooper()).post {
-                val dispatched = try { s.dispatchGesture(g, cb, null) } catch (t: Throwable) { Log.w("AirBridge.Unlock", "stroke", t); false }
+                val dispatched = try { s.dispatchGesture(g, cb, null) } catch (t: Throwable) { Log.w("Nexo.Unlock", "stroke", t); false }
                 if (!dispatched) onDone(false)
             }
         }
@@ -77,7 +77,7 @@ class ControlAccessibilityService : AccessibilityService() {
         // A re-connect without unbind must not leave the old overlay (and its cursor) behind.
         controller?.let { old ->
             if (InputRouter.target === old) InputRouter.target = null
-            try { old.stop() } catch (t: Throwable) { Log.w("AirBridgeInput", "old controller stop", t) }
+            try { old.stop() } catch (t: Throwable) { Log.w("NexoInput", "old controller stop", t) }
         }
         val c = TargetController(this)
         c.start()
@@ -122,7 +122,7 @@ class ControlAccessibilityService : AccessibilityService() {
     private fun changed(on: Boolean) {
         if (_runningFlow.value == on) return
         _runningFlow.value = on
-        Log.i("AirBridgeInput", "accessibility service ${if (on) "connected" else "stopped"}")
-        try { CapsRefresh.poke() } catch (t: Throwable) { Log.w("AirBridgeInput", "caps refresh", t) }
+        Log.i("NexoInput", "accessibility service ${if (on) "connected" else "stopped"}")
+        try { CapsRefresh.poke() } catch (t: Throwable) { Log.w("NexoInput", "caps refresh", t) }
     }
 }

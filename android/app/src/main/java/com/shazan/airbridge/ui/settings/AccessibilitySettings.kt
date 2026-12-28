@@ -43,7 +43,7 @@ private fun openSafely(ctx: android.content.Context, intent: Intent) {
 
 /**
  * The two accessibility services, for the "Remote control" card: the required core service
- * ("AirBridge Universal Control", gestures only) and the optional typing/clipboard service, shown as a
+ * ("Nexo Universal Control", gestures only) and the optional typing/clipboard service, shown as a
  * smaller secondary row. Both open the system accessibility settings (apps can't toggle them). The
  * optional one is never nagged about anywhere else.
  */

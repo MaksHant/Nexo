@@ -34,7 +34,7 @@ import com.shazan.airbridge.ui.theme.Dimens
 import com.shazan.airbridge.ui.theme.PrimaryButton
 
 /**
- * Top-of-list warning while the core accessibility service ("AirBridge Universal Control") is off:
+ * Top-of-list warning while the core accessibility service ("Nexo Universal Control") is off:
  * the computer would otherwise try to move its cursor onto a phone that can't show it (§8.1
  * `unavailable`). The optional typing service is never mentioned here.
  */

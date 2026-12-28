@@ -29,7 +29,7 @@ import UserNotifications
     /// Control state from the input half, e.g. "Controlled by Pixel 9" or
     /// "Controlling Pixel 9 · Ctrl+Opt+Cmd+Esc to return". nil = idle.
     ///
-    /// Contract: post `Notification.Name("AirBridgeControlStatus")` on `NotificationCenter.default` from any
+    /// Contract: post `Notification.Name("NexoControlStatus")` on `NotificationCenter.default` from any
     /// thread with `userInfo: ["text": String]`. A missing, nil (`NSNull`) or empty `text` clears the status.
     /// Optional keys: `"peer"` (peer id, String) and `"role"` (`"controlling"` | `"controlled"`) let the menu
     /// mark that device's row; without them only the banner is shown.
@@ -77,7 +77,7 @@ import UserNotifications
 
     // MARK: Control status (input half → menu)
 
-    private static let controlStatusNote = Notification.Name("AirBridgeControlStatus")
+    private static let controlStatusNote = Notification.Name("NexoControlStatus")
     private var controlObserver: NSObjectProtocol?
 
     /// Starts listening for `AirBridgeControlStatus` (see `controlStatus`).
@@ -114,7 +114,7 @@ import UserNotifications
         }
         refreshScreenCapture()
         if !screenCaptureAllowed {
-            notice(tr("After allowing AirBridge under Screen Recording, quit and reopen it to enable mirroring"))
+            notice(tr("After allowing Nexo under Screen Recording, quit and reopen it to enable mirroring"))
         }
     }
 
@@ -233,7 +233,7 @@ import UserNotifications
         addPictureToClipboard(first: urls.first, after: pb.changeCount)
 
         let content = UNMutableNotificationContent()
-        content.title = "AirBridge"
+        content.title = "Nexo"
         content.subtitle = tr("Received from {0}", peer)
         content.body = urls.count == 1 ? urls[0].lastPathComponent : tr("{0} files copied to the clipboard", urls.count)
         content.sound = .default

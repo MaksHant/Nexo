@@ -164,8 +164,8 @@ enum PhoneNotifSettings {
             let reason = m["reason"] as? String
             let text: String
             switch reason {
-            case "no_permission": text = tr("Allow the Phone permission for AirBridge on {0} to answer or end calls from here", phoneName(phone))
-            case "off": text = tr("Calls are turned off in AirBridge on {0}", phoneName(phone))
+            case "no_permission": text = tr("Allow the Phone permission for Nexo on {0} to answer or end calls from here", phoneName(phone))
+            case "off": text = tr("Calls are turned off in Nexo on {0}", phoneName(phone))
             case "no_call": text = tr("That call has already ended")
             default: text = tr("{0} couldn't do that. Use the phone instead.", phoneName(phone))
             }
@@ -197,7 +197,7 @@ enum PhoneNotifSettings {
         switch reason {
         case "gone": return op == "dismiss" ? nil : tr("That notification is no longer on {0}", p)
         case "no_reply": return tr("That notification can't be answered from here")
-        case "off": return tr("Notifications are turned off in AirBridge on {0}", p)
+        case "off": return tr("Notifications are turned off in Nexo on {0}", p)
         default:
             switch op {
             case "reply": return tr("Couldn't send the reply. Open it on {0} instead.", p)
@@ -423,9 +423,9 @@ enum PhoneNotifSettings {
         UNUserNotificationCenter.current().getNotificationSettings { s in
             let problem: String?
             switch s.authorizationStatus {
-            case .denied: problem = tr("Notifications for AirBridge are turned off on this Mac, so phone notifications can't pop up.")
-            case .notDetermined: problem = tr("AirBridge hasn't been allowed to show notifications on this Mac yet.")
-            default: problem = s.alertStyle == .none ? tr("AirBridge's notifications are set to show no banners on this Mac.") : nil
+            case .denied: problem = tr("Notifications for Nexo are turned off on this Mac, so phone notifications can't pop up.")
+            case .notDetermined: problem = tr("Nexo hasn't been allowed to show notifications on this Mac yet.")
+            default: problem = s.alertStyle == .none ? tr("Nexo's notifications are set to show no banners on this Mac.") : nil
             }
             let line = "auth=\(s.authorizationStatus.rawValue) alertStyle=\(s.alertStyle.rawValue) alert=\(s.alertSetting.rawValue) " +
                 "center=\(s.notificationCenterSetting.rawValue) sound=\(s.soundSetting.rawValue)"
@@ -440,7 +440,7 @@ enum PhoneNotifSettings {
 
     /// Opens AirBridge's page in System Settings → Notifications.
     func openNotificationSettings() {
-        let id = Bundle.main.bundleIdentifier ?? "com.shazan.AirBridge"
+        let id = Bundle.main.bundleIdentifier ?? "com.shazan.Nexo"
         if let url = URL(string: "x-apple.systempreferences:com.apple.Notifications-Settings.extension?id=\(id)") { NSWorkspace.shared.open(url) }
     }
 
@@ -477,7 +477,7 @@ enum PhoneNotifSettings {
 
     private static let iconDir: URL = {
         let base = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0]
-        let dir = base.appendingPathComponent("AirBridge/PhoneIcons", isDirectory: true)
+        let dir = base.appendingPathComponent("Nexo/PhoneIcons", isDirectory: true)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         return dir
     }()

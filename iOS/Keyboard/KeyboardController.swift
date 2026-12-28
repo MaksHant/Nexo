@@ -112,7 +112,7 @@ private struct GlobeKey: UIViewRepresentable {
     func sendClipboard() {
         guard let text = UIPasteboard.general.string ?? UIPasteboard.general.url?.absoluteString, !text.isEmpty else { status = tr("Nothing to send"); return }
         let to = connected.filter { $0.caps.contains("clip") }
-        guard !to.isEmpty else { status = Glance.appIsActive ? tr("Send it from AirBridge") : tr("No device is connected"); return }
+        guard !to.isEmpty else { status = Glance.appIsActive ? tr("Send it from Nexo") : tr("No device is connected"); return }
         PeerManager.shared.broadcastClip(["t": "clip", "kind": "text", "text": String(text.prefix(Proto.clipMaxBytes / 4)), "ts": Proto.nowMs()])
         status = to.count == 1 ? tr("Sent to {0}", to[0].name) : tr("Sent to {0} devices", to.count)
     }
@@ -148,9 +148,9 @@ struct KeyboardView: View {
 
     private var line: String {
         if let s = state.status { return s }
-        if !state.fullAccess { return "AirBridge" }
+        if !state.fullAccess { return "Nexo" }
         switch state.connected.count {
-        case 0: return Glance.appIsActive ? "AirBridge" : tr("Looking for your devices…")
+        case 0: return Glance.appIsActive ? "Nexo" : tr("Looking for your devices…")
         case 1: return state.connected[0].name
         default: return tr("{0} devices", state.connected.count)
         }
@@ -158,7 +158,7 @@ struct KeyboardView: View {
 
     @ViewBuilder private var content: some View {
         if !state.fullAccess {
-            message(tr("Turn on Allow Full Access to show what your devices copied"), tr("Settings › General › Keyboard › Keyboards › AirBridge. This keyboard only ever sends your clipboard, when you press Send."))
+            message(tr("Turn on Allow Full Access to show what your devices copied"), tr("Settings › General › Keyboard › Keyboards › Nexo. This keyboard only ever sends your clipboard, when you press Send."))
         } else if state.glance.clips.isEmpty {
             message(tr("Nothing copied yet"), tr("Text you copy on your other devices shows here, ready to insert."))
         } else {

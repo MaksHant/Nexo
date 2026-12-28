@@ -1,4 +1,4 @@
-# AirBridge for Linux
+# Nexo for Linux
 
 Rust, one workspace, one crate per concern. UI in Slint, in the same grayscale frosted glass as the Mac and Windows
 apps. Built to run on any distribution without per-distro setup: screen sharing and remote input go through the
@@ -9,8 +9,8 @@ What it does, like the Mac and Windows apps:
 
 - **Clipboard** both ways: text, pictures and files, with filters (copied text that starts with, contains or ends with
   something stays here).
-- **Files** both ways, the drop dock (start dragging files and AirBridge comes out to drop them on; X11) and dragging
-  files across a screen edge onto another computer (X11); **AirWeb** for phones and computers without AirBridge.
+- **Files** both ways, the drop dock (start dragging files and Nexo comes out to drop them on; X11) and dragging
+  files across a screen edge onto another computer (X11); **Nexo Web** for phones and computers without Nexo.
 - **One keyboard and mouse**: push the pointer through a screen edge onto your phone or another computer (X11, and the
   InputCapture portal on GNOME 45+ / KDE Plasma 6.1+), with the edge glow and display arrangement; be controlled from
   them; keyboard capture.
@@ -46,7 +46,7 @@ Tested in an Ubuntu 24.04 VM against the real Mac app (pairing, clipboard, files
 time, notifications both ways, the widgets) and under headless Sway for Wayland; not yet on real GNOME or KDE hardware
 or with a phone. `airbridge --headless` runs without a window.
 
-Packages: `packaging/appimage.sh` builds `AirBridge-Linux-<arch>.AppImage` (x86_64 on Ubuntu 22.04 so it runs on
-glibc 2.35 and newer; aarch64 the same way on ARM). On GNOME, AirBridge installs its own small Shell extension
+Packages: `packaging/appimage.sh` builds `Nexo-Linux-<arch>.AppImage` (x86_64 on Ubuntu 22.04 so it runs on
+glibc 2.35 and newer; aarch64 the same way on ARM). On GNOME, Nexo installs its own small Shell extension
 (`crates/platform/assets/gnome-extension`) the first time it runs; it starts working after the next login and gives
 per-app screen time and the drop dock there.

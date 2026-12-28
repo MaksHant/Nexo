@@ -3,7 +3,7 @@
     <string name="files">파일</string>
     <string name="files_received">받음</string>
     <string name="files_empty">아직 파일 없음</string>
-    <string name="files_empty_sub">이 휴대폰으로 보낸 파일은 여기와 다운로드의 AirBridge Transfers 폴더에 저장돼요.</string>
+    <string name="files_empty_sub">이 휴대폰으로 보낸 파일은 여기와 다운로드의 Nexo Transfers 폴더에 저장돼요.</string>
     <string name="files_from">%1$s에게서</string>
     <string name="files_more">%1$s 더 보기</string>
     <string name="files_share">공유</string>

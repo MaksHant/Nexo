@@ -159,7 +159,7 @@ namespace AirBridge.Input
             private double _s = 1;
             private int _gen;
 
-            public GhostWindow() : base("AirBridge drag")
+            public GhostWindow() : base("Nexo drag")
             {
                 _back = new Border
                 {
@@ -281,7 +281,7 @@ namespace AirBridge.Input
             private readonly DispatcherTimer _timer;
             private int _gen;
 
-            public NoteWindow() : base("AirBridge note")
+            public NoteWindow() : base("Nexo note")
             {
                 _text = new TextBlock { Foreground = Brushes.White, FontSize = 12.5, FontWeight = FontWeights.Medium, TextTrimming = TextTrimming.CharacterEllipsis, VerticalAlignment = VerticalAlignment.Center };
                 _pill = new Border

@@ -40,7 +40,7 @@ class AirBridgeApp : Application() {
         com.shazan.airbridge.payment.PaymentPause.ensureRunning(this)
         NetHooks.clipboardPush = { reason -> ClipboardSync.pushNow(reason) }
         // v1 pinned ws:// URLs are meaningless in v2 (peers are found by id).
-        getSharedPreferences("AirBridgePrefs", Context.MODE_PRIVATE).edit().remove("WS_URLS").apply()
+        getSharedPreferences("NexoPrefs", Context.MODE_PRIVATE).edit().remove("WS_URLS").apply()
         Thread({ Saver.cleanupStalePending(this) }, "airbridge-cleanup").start()
         registerActivityLifecycleCallbacks(BubbleSuppressor)
     }

@@ -29,8 +29,8 @@ import java.util.UUID
  * ([BeaconId]) that just the paired computers can recognise. Runs on [PhoneRelay.worker].
  */
 object BeaconAdvertiser {
-    private const val TAG = "AirBridge.Beacon"
-    private const val PREFS = "AirBridgePrefs"
+    private const val TAG = "Nexo.Beacon"
+    private const val PREFS = "NexoPrefs"
     private const val K_KEY = "CE_BEACON_KEY"
 
     private lateinit var app: Context

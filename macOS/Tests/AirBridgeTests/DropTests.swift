@@ -25,7 +25,7 @@ final class DropTests: XCTestCase {
         try! bytes.write(to: shot)
 
         // A normal file the user keeps somewhere safe (outside the temporary areas).
-        let home = fm.homeDirectoryForCurrentUser.appendingPathComponent("Library/Caches/AirBridge-dropcheck-\(UUID().uuidString.prefix(6))", isDirectory: true)
+        let home = fm.homeDirectoryForCurrentUser.appendingPathComponent("Library/Caches/Nexo-dropcheck-\(UUID().uuidString.prefix(6))", isDirectory: true)
         try! fm.createDirectory(at: home, withIntermediateDirectories: true)
         let keep = home.appendingPathComponent("Holiday.mov")
         try! bytes.write(to: keep)
@@ -82,7 +82,7 @@ final class DropTests: XCTestCase {
         check(viaImage != nil && (try? Data(contentsOf: viaImage!)) == png && viaImage!.pathExtension == "png", "a failed screenshot is rebuilt from the pasteboard's picture")
         // ...else the saved file of the same name, once it exists and has stopped growing.
         let saveDir = DropItems.screenshotFolder
-        let probeName = "AirBridge-dropcheck-\(UUID().uuidString.prefix(6)).png"
+        let probeName = "Nexo-dropcheck-\(UUID().uuidString.prefix(6)).png"
         let savedFile = saveDir.appendingPathComponent(probeName)
         if fm.isWritableFile(atPath: saveDir.path) {
             DispatchQueue.global().asyncAfter(deadline: .now() + 0.6) { try? bytes.write(to: savedFile) }  // macOS saves it a moment later

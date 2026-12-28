@@ -21,7 +21,7 @@ nonisolated final class TransferService: @unchecked Sendable {
 
     static var destination: URL {
         FileManager.default.urls(for: .downloadsDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("AirBridge Transfers", isDirectory: true)
+            .appendingPathComponent("Nexo Transfers", isDirectory: true)
     }
 
     func handle(_ t: String, _ msg: [String: Any]) {
@@ -474,7 +474,7 @@ nonisolated final class OutgoingTransfer: @unchecked Sendable {
         let secs = Date().timeIntervalSince(startedAt)
         let timing = String(format: "tx %d: %.0f MiB in %.2f s = %.1f MiB/s | waiting for acks %.2f s, network queue full %.2f s, reading %.2f s, %d acks",
                             Int(id), Double(acked) / 1048576, secs, Double(acked) / 1048576 / max(secs, 0.001), windowWait, queueWait, readTime, acks)
-        NSLog("AirBridge: %@", timing)
+        NSLog("Nexo: %@", timing)
         #if DEBUG
         if let u = ScreenTimeShared.folder()?.appendingPathComponent("transfer-timing.txt") {
             let line = Data((timing + "\n").utf8)

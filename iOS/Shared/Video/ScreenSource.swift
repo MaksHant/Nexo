@@ -73,7 +73,7 @@ nonisolated final class ScreenSource: @unchecked Sendable {
 
     private func receive(_ t: String, _ m: [String: Any]) {
         #if DEBUG
-        if t != "mirror_ack" { setvbuf(stdout, nil, _IOLBF, 0); print("AirBridge source: \(t)") }
+        if t != "mirror_ack" { setvbuf(stdout, nil, _IOLBF, 0); print("Nexo source: \(t)") }
         #endif
         switch t {
         case "mirror_start":
@@ -116,7 +116,7 @@ nonisolated final class ScreenSource: @unchecked Sendable {
             guard let self else { return }
             let now = CACurrentMediaTimeCompat()
             guard self.streaming else {
-                if Date().timeIntervalSince(self.started) > 15 { self.fail(tr("The computer didn't answer. Check that AirBridge is open and up to date there.")) }
+                if Date().timeIntervalSince(self.started) > 15 { self.fail(tr("The computer didn't answer. Check that Nexo is open and up to date there.")) }
                 return
             }
             self.started = Date()
@@ -162,7 +162,7 @@ nonisolated final class ScreenSource: @unchecked Sendable {
         var dst: CVPixelBuffer?
         guard CVPixelBufferPoolCreatePixelBuffer(nil, pool, &dst) == kCVReturnSuccess, let dst, draw(pb, into: dst, sideways: sideways) else {
             #if DEBUG
-            print("AirBridge source: couldn't scale the frame")
+            print("Nexo source: couldn't scale the frame")
             #endif
             return
         }
@@ -199,7 +199,7 @@ nonisolated final class ScreenSource: @unchecked Sendable {
         f.append(o.annexB)
         guard f.count <= Proto.maxBinaryFrame else { sent.removeAll { $0.pts == o.ptsUs }; encoder?.requestKeyframe(); rate(0.5); return }
         #if DEBUG
-        print("AirBridge source: frame \(o.annexB.count) key \(o.keyframe)")
+        print("Nexo source: frame \(o.annexB.count) key \(o.keyframe)")
         Self.tap?(o)
         #endif
         PeerManager.shared.sendBinary(to: target, f)

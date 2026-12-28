@@ -17,7 +17,7 @@ use std::time::Duration;
 
 /// This fork's own catalogue: its builds carry changes the upstream app does not have, so an update must come from
 /// here (and [`newer`] refuses anything that points at the upstream repository).
-const HOME: &str = "https://raw.githubusercontent.com/MaksHant/AirBridge/updates/";
+const HOME: &str = "https://raw.githubusercontent.com/MaksHant/Nexo/updates/";
 /// Only a list signed with the release key counts - or, for this fork, an unsigned one from its own catalogue (the
 /// download itself is still checked: size and sha256).
 const KEY: &str = "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEYK2STp5x4Cz2gYMSchgo8QgI2+rH8YKZudqRelvSr69EKBUILj2iLWeXTF7X0Xph5zgwRmHLQuwqQezrZgzAQA==";
@@ -94,7 +94,7 @@ fn appimage() -> Option<PathBuf> {
 }
 
 fn agent() -> ureq::Agent {
-    let tls = ureq::AgentBuilder::new().user_agent("AirBridge").timeout_connect(Duration::from_secs(15)).timeout_read(Duration::from_secs(30));
+    let tls = ureq::AgentBuilder::new().user_agent("Nexo").timeout_connect(Duration::from_secs(15)).timeout_read(Duration::from_secs(30));
     tls.build()
 }
 
@@ -131,11 +131,11 @@ impl Updater {
         let Some(list) = read("updates.json") else { return };
         let signature = read("updates.json.sig").map(|b| String::from_utf8_lossy(&b).into_owned()).unwrap_or_default();
         if !genuine(&list, &signature, KEY) {
-            eprintln!("airbridge: update: the list of versions is not signed by AirBridge, ignored");
+            eprintln!("airbridge: update: the list of versions is not signed by Nexo, ignored");
             return;
         }
         let Some(r) = newer(&list, &format!("linux-{}", std::env::consts::ARCH), env!("CARGO_PKG_VERSION")) else { return };
-        crate::xfer::desktop_notice(&tr!("AirBridge {0} is ready", r.version), &tr!("Open AirBridge to update. It takes a moment."));
+        crate::xfer::desktop_notice(&tr!("Nexo {0} is ready", r.version), &tr!("Open Nexo to update. It takes a moment."));
         *self.found.lock().unwrap() = Some(r.clone());
         self.show(Show::Ready(r));
     }
@@ -159,7 +159,7 @@ impl Updater {
         self.stop.store(false, Ordering::SeqCst);
         let me = self.clone();
         let _ = std::thread::Builder::new().name("update".into()).spawn(move || {
-            let part = here.with_file_name(tr!(".AirBridge-{0}.part", r.version));
+            let part = here.with_file_name(tr!(".Nexo-{0}.part", r.version));
             let done = me.put_in_place(&r, &here, &part);
             if done.is_err() {
                 let _ = std::fs::remove_file(&part);
@@ -191,7 +191,7 @@ impl Updater {
         self.show(Show::Loading(r.version.clone(), 0.0));
         let place = |e: std::io::Error| match e.raw_os_error() {
             Some(28) => tr!("There isn't enough room on this computer.").to_string(),
-            _ => tr!("AirBridge can't write to {0}.", here.parent().unwrap_or(here).display()),
+            _ => tr!("Nexo can't write to {0}.", here.parent().unwrap_or(here).display()),
         };
         let mut from = agent().get(&r.url).call().map_err(|_| net())?.into_reader();
         let mut to = std::fs::File::create(part).map_err(place)?;
@@ -233,9 +233,9 @@ impl Updater {
         let _ = self.window.upgrade_in_event_loop(move |w| {
             let (title, text, button, part) = match s {
                 Show::Nothing => (String::new(), String::new(), String::new(), -1.0),
-                Show::Ready(r) => (tr!("AirBridge {0} is ready", r.version), r.notes, tr!("Update ({0} MB)", (r.size / 1_000_000).max(1)), -1.0),
-                Show::Loading(v, p) => (tr!("Getting AirBridge {0}", v), String::new(), String::new(), p),
-                Show::Installing(v) => (tr!("Installing AirBridge {0}. It opens again by itself.", v), String::new(), String::new(), -1.0),
+                Show::Ready(r) => (tr!("Nexo {0} is ready", r.version), r.notes, tr!("Update ({0} MB)", (r.size / 1_000_000).max(1)), -1.0),
+                Show::Loading(v, p) => (tr!("Getting Nexo {0}", v), String::new(), String::new(), p),
+                Show::Installing(v) => (tr!("Installing Nexo {0}. It opens again by itself.", v), String::new(), String::new(), -1.0),
                 Show::Failed(why) => (tr!("The update didn't work"), why, tr!("Try again").into(), -1.0),
             };
             w.set_update_title(title.into());
@@ -277,7 +277,7 @@ mod tests {
         assert!(newer(l.as_bytes(), "linux-x86_64", "4.0").is_none(), "never back");
         assert!(newer(l.as_bytes(), "linux-mips", "3.0").is_none());
         assert!(is_newer("3.5", "3.4.9") && !is_newer("3.5", "3.5.0"));
-        let upstream = l.replace("https://x/a", "https://github.com/ShazanZaidii/AirBridge/releases/x");
+        let upstream = l.replace("https://x/a", "https://github.com/ShazanZaidii/Nexo/releases/x");
         assert!(newer(upstream.as_bytes(), "linux-x86_64", "3.9.4").is_none(), "an upstream build is not this fork's");
     }
 }

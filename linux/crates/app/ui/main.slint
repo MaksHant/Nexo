@@ -466,7 +466,7 @@ component Arrangement inherits Card {
 }
 
 export component MainWindow inherits Window {
-    title: "AirBridge";
+    title: "Nexo";
     icon: @image-url("../assets/icon-256.png");
     default-font-family: "Inter";
     default-font-size: 13px;
@@ -579,7 +579,7 @@ export component MainWindow inherits Window {
     in property <int> prompt-conn;
     in property <string> prompt-title;
     in property <string> prompt-digits;
-    /// A setup step is still undone ("Set Up AirBridge…" shows in Settings only then).
+    /// A setup step is still undone ("Set Up Nexo…" shows in Settings only then).
     in property <bool> setup-needed: true;
     in property <bool> phone-connected;
     /// Every connected Android device is a TV (#52): "Mirror TV".
@@ -685,7 +685,7 @@ export component MainWindow inherits Window {
                     padding-left: 10px;
                     padding-right: 4px;
                     height: 24px;
-                    Text { text: "AirBridge"; color: Ink.text; font-size: 17px; font-weight: 700; vertical-alignment: center; horizontal-stretch: 1; }
+                    Text { text: "Nexo"; color: Ink.text; font-size: 17px; font-weight: 700; vertical-alignment: center; horizontal-stretch: 1; }
                     Text { text: root.address != "" ? root.address : W.t("Starting…"); color: Ink.tertiary; font-size: 12px; vertical-alignment: center; }
                 }
 
@@ -858,7 +858,7 @@ export component MainWindow inherits Window {
                     NavRow { icon: root.tv-only ? @image-url("../assets/tv.svg") : @image-url("../assets/phone.svg"); label: root.tv-only ? W.t("Mirror TV") : W.t("Mirror phone"); enabled: root.phone-connected; clicked => { root.mirror-phone(); } }
                     NavRow { icon: @image-url("../assets/send.svg"); label: W.t("Send files…"); on: root.page == "send"; clicked => { root.show("send"); } }
                     NavRow { icon: @image-url("../assets/bell.svg"); label: W.t("Notifications"); count: root.unread > 0 ? root.unread : ""; on: root.page == "notifs"; clicked => { root.reply-key = ""; root.show("notifs"); } }
-                    NavRow { icon: @image-url("../assets/globe.svg"); label: "AirWeb"; count: root.aw-running ? W.t("On") : ""; on: root.page == "airweb"; clicked => { root.show("airweb"); root.aw-start(); } }
+                    NavRow { icon: @image-url("../assets/globe.svg"); label: "Nexo Web"; count: root.aw-running ? W.t("On") : ""; on: root.page == "airweb"; clicked => { root.show("airweb"); root.aw-start(); } }
                     NavRow { icon: @image-url("../assets/displays.svg"); label: W.t("Displays"); on: root.page == "displays"; clicked => { root.show("displays"); } }
                     NavRow { icon: @image-url("../assets/filter.svg"); label: W.t("Clipboard"); on: root.page == "clipboard"; clicked => { root.show("clipboard"); } }
                     NavRow { icon: @image-url("../assets/hourglass.svg"); label: W.t("Screen Time"); on: root.page == "time"; clicked => { root.show("time"); } }
@@ -868,7 +868,7 @@ export component MainWindow inherits Window {
                     spacing: 8px;
                     Btn { icon: @image-url("../assets/plus.svg"); label: W.t("Add device"); horizontal-stretch: 1; prominent: root.devices.length == 0; clicked => { root.show("add"); } }
                     VerticalLayout { alignment: center; IconBtn { width: 32px; height: 32px; icon: @image-url("../assets/gear-line.svg"); glyph: 17px; label: W.t("Settings"); on: root.page == "settings" || root.page == "language"; clicked => { root.show("settings"); } } }
-                    VerticalLayout { alignment: center; IconBtn { width: 32px; height: 32px; icon: @image-url("../assets/power.svg"); glyph: 16px; label: W.t("Quit AirBridge"); clicked => { root.quit(); } } }
+                    VerticalLayout { alignment: center; IconBtn { width: 32px; height: 32px; icon: @image-url("../assets/power.svg"); glyph: 16px; label: W.t("Quit Nexo"); clicked => { root.quit(); } } }
                 }
             }
         }
@@ -883,7 +883,7 @@ export component MainWindow inherits Window {
                 if root.page == "language": VerticalLayout { alignment: center; IconBtn { icon: @image-url("../assets/back.svg"); label: W.t("Back"); clicked => { root.show("settings"); } } }
                 Text {
                     text: root.page == "settings" ? W.t("Settings") : root.page == "language" ? W.t("Language") : root.page == "add" ? W.t("Add a device") : root.page == "notifs" ? W.t("Notifications")
-                        : root.page == "airweb" ? "AirWeb" : root.page == "displays" ? W.t("Displays") : root.page == "clipboard" ? W.t("Clipboard") : root.page == "time" ? W.t("Screen Time")
+                        : root.page == "airweb" ? "Nexo Web" : root.page == "displays" ? W.t("Displays") : root.page == "clipboard" ? W.t("Clipboard") : root.page == "time" ? W.t("Screen Time")
                         : root.page == "send" ? W.t("Send files") : W.t("Pro Mirroring") + " · " + root.pro-name;
                     color: Ink.text;
                     font-size: 20px;
@@ -912,15 +912,15 @@ export component MainWindow inherits Window {
                 // ---------------------------------------------------------------------------------------- settings
                 if root.page == "settings" && root.settings-tab == 0: VerticalLayout {
                     ActionRow { title: W.t("Language"); hint: root.language; action: W.t("Change"); clicked => { root.show("language"); } }
-                    ActionRow { title: W.t("Tips and shortcuts"); hint: W.t("What AirBridge can do, and the keys for it"); action: W.t("Open"); clicked => { root.open-tips(); } }
-                    if root.setup-needed: ActionRow { title: W.t("Set up AirBridge"); hint: W.t("Firewall, start at login and pairing, step by step"); action: W.t("Open"); clicked => { root.open-setup(); } }
-                    SettingRow { title: W.t("Start when you log in"); hint: W.t("AirBridge runs in the background so your devices stay connected"); checked <=> root.autostart; toggled(on) => { root.set-autostart(on); } }
+                    ActionRow { title: W.t("Tips and shortcuts"); hint: W.t("What Nexo can do, and the keys for it"); action: W.t("Open"); clicked => { root.open-tips(); } }
+                    if root.setup-needed: ActionRow { title: W.t("Set up Nexo"); hint: W.t("Firewall, start at login and pairing, step by step"); action: W.t("Open"); clicked => { root.open-setup(); } }
+                    SettingRow { title: W.t("Start when you log in"); hint: W.t("Nexo runs in the background so your devices stay connected"); checked <=> root.autostart; toggled(on) => { root.set-autostart(on); } }
                     SettingRow { title: W.t("Drop shelf"); hint: W.t("Start dragging files and a small target comes out to drop them on"); checked <=> root.drop-dock; toggled(on) => { root.set-flag("drop_dock", on); } }
                     if root.can-preview: SettingRow { title: W.t("Preview with Space"); hint: W.t("Select a file in Files or Nemo and press Space to look inside"); checked <=> root.preview-space; toggled(on) => { root.set-flag("preview_space", on); } }
                     SettingRow { title: W.t("Tidy up finished transfers"); hint: W.t("Hide them 5 seconds after they finish"); checked <=> root.tidy; toggled(on) => { root.set-flag("tidy", on); } }
                     SettingRow { title: W.t("Desktop widgets"); hint: W.t("Batteries and Screen Time on the desktop, under your windows"); checked <=> root.desktop-widgets; toggled(on) => { root.set-flag("desktop_widgets", on); } }
                     SettingRow { title: W.t("This computer's screen time"); hint: W.t(root.st-hint); checked <=> root.track-screen-time; toggled(on) => { root.set-flag("track_screen_time", on); } }
-                    SettingRow { title: W.t("Tell me about new versions"); hint: W.t("Looks when AirBridge starts. Nothing about you is sent"); checked <=> root.update-check; toggled(on) => { root.set-flag("update_check", on); } }
+                    SettingRow { title: W.t("Tell me about new versions"); hint: W.t("Looks when Nexo starts. Nothing about you is sent"); checked <=> root.update-check; toggled(on) => { root.set-flag("update_check", on); } }
                     // My server (issue #34): a relay of one's own, for when the devices are not on one Wi-Fi.
                     SettingRow { title: W.t("Connect through my server"); hint: W.t("For when the devices are not on the same Wi-Fi"); checked <=> root.relay-on; toggled(on) => { root.set-flag("relay_on", on); } }
                     if root.relay-on: VerticalLayout {
@@ -969,7 +969,7 @@ export component MainWindow inherits Window {
                         }
                     }
                     if root.phone-calls && root.can-talk-here: SettingRow { title: W.t("Talk on this computer"); hint: W.t("Calls you answer here use its mic and speakers (Bluetooth)"); checked <=> root.talk-here; toggled(on) => { root.set-flag("talk_here", on); } }
-                    if root.has-iphone: SettingRow { title: W.t("iPhone notifications and calls"); hint: W.t("Over Bluetooth, also when AirBridge is closed there. Turn on Reach this iPhone in AirBridge on it, then choose Pair and Allow when it asks."); checked <=> root.iphone-alerts; toggled(on) => { root.set-flag("iphone_alerts", on); } }
+                    if root.has-iphone: SettingRow { title: W.t("iPhone notifications and calls"); hint: W.t("Over Bluetooth, also when Nexo is closed there. Turn on Reach this iPhone in Nexo on it, then choose Pair and Allow when it asks."); checked <=> root.iphone-alerts; toggled(on) => { root.set-flag("iphone_alerts", on); } }
                     SettingRow { title: W.t("Phone battery"); hint: W.t("Show it beside the phone"); checked <=> root.phone-battery; toggled(on) => { root.set-flag("phone_battery", on); } }
                 }
                 if root.page == "settings" && root.settings-tab == 2: VerticalLayout {
@@ -1039,7 +1039,7 @@ export component MainWindow inherits Window {
                             spacing: 10px;
                             alignment: center;
                             Text { height: self.preferred-height + W.deep; text: W.t("Pair your phone"); color: Ink.text; font-size: 15px; font-weight: 600; }
-                            Text { height: self.preferred-height + W.deep; text: W.t("Open AirBridge on your phone, tap Add device and scan this code."); color: Ink.secondary; font-size: 13px; wrap: word-wrap; }
+                            Text { height: self.preferred-height + W.deep; text: W.t("Open Nexo on your phone, tap Add device and scan this code."); color: Ink.secondary; font-size: 13px; wrap: word-wrap; }
                             Text { height: self.preferred-height + W.deep; text: W.t("On a Mac or PC, open the link, or pick this computer from its list and compare the six digits."); color: Ink.secondary; font-size: 13px; wrap: word-wrap; }
                             HorizontalLayout { alignment: start; Btn { label: W.t("Copy link"); clicked => { root.copy-link(); } } }
                         }
@@ -1086,7 +1086,7 @@ export component MainWindow inherits Window {
                     if !root.can-send: Text { height: self.preferred-height + W.deep; text: W.t("No connected device can take files right now."); color: Ink.text; font-size: 13.5px; wrap: word-wrap; }
                     if root.drop-label != "": HorizontalLayout { padding-top: 6px; alignment: start; Btn { label: W.t("Cancel"); clicked => { root.drop-cancel(); root.show("settings"); } } }
                     Rectangle { height: 8px; }
-                    ActionRow { title: W.t("Device without AirBridge? Use AirWeb"); hint: W.t("Swap files with a phone or computer that doesn't have AirBridge, through its browser."); action: W.t("Open"); clicked => { root.show("airweb"); root.aw-start(); } }
+                    ActionRow { title: W.t("Device without Nexo? Use Nexo Web"); hint: W.t("Swap files with a phone or computer that doesn't have Nexo, through its browser."); action: W.t("Open"); clicked => { root.show("airweb"); root.aw-start(); } }
                 }
 
                 // -------------------------------------------------------------------------------------- notifications
@@ -1094,7 +1094,7 @@ export component MainWindow inherits Window {
                     spacing: 8px;
                     if root.notifs.length == 0: Text {
                         height: self.preferred-height + W.deep;
-                        text: root.phone-connected ? W.t("You're all caught up") : W.t("Connect your phone and turn on notifications in AirBridge on the phone.");
+                        text: root.phone-connected ? W.t("You're all caught up") : W.t("Connect your phone and turn on notifications in Nexo on the phone.");
                         color: Ink.secondary;
                         font-size: 13.5px;
                         wrap: word-wrap;
@@ -1122,7 +1122,7 @@ export component MainWindow inherits Window {
                             height: 172px;
                             background: #ffffff;
                             border-radius: Ink.radius;
-                            Image { source: root.aw-qr; width: 156px; height: 156px; image-rendering: pixelated; accessible-role: image; accessible-label: W.t("AirWeb link"); }
+                            Image { source: root.aw-qr; width: 156px; height: 156px; image-rendering: pixelated; accessible-role: image; accessible-label: W.t("Nexo Web link"); }
                         }
                         VerticalLayout {
                             spacing: 10px;
@@ -1216,7 +1216,7 @@ export component MainWindow inherits Window {
                 // --------------------------------------------------------------------------------------- screen time
                 if root.page == "time" && root.st-devices.length == 0: Text {
                     height: self.preferred-height + W.deep;
-                    text: W.t("No screen time yet. Turn on Screen Time in AirBridge on your phone, and this computer counts its own on X11.");
+                    text: W.t("No screen time yet. Turn on Screen Time in Nexo on your phone, and this computer counts its own on X11.");
                     color: Ink.secondary;
                     font-size: 13.5px;
                     wrap: word-wrap;

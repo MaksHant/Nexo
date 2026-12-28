@@ -70,7 +70,7 @@ struct RemoteView: View {
             modeChanged()
             #if DEBUG
             // Test hook: `-AirBridgeRemoteMove <points>` moves the other device's pointer right by that much, once.
-            let d = UserDefaults.standard.double(forKey: "AirBridgeRemoteMove")
+            let d = UserDefaults.standard.double(forKey: "NexoRemoteMove")
             if d != 0 { DispatchQueue.main.asyncAfter(deadline: .now() + 2) { input.move(dx: d, dy: 0) } }
             #endif
         }
@@ -177,7 +177,7 @@ struct RemoteView: View {
                 case .streaming:
                     if !s.hasPicture { waiting(tr("Opening {0}'s screen…", peer.name), spinner: true) }
                     else if peer.platform == "android", !s.control {
-                        VStack { Spacer(); ToastView(text: tr("View only. Turn on Universal Control in AirBridge on {0} to control it.", peer.name)).padding(.bottom, 14) }
+                        VStack { Spacer(); ToastView(text: tr("View only. Turn on Universal Control in Nexo on {0} to control it.", peer.name)).padding(.bottom, 14) }
                     }
                 case .stopped(let why):
                     VStack(spacing: 16) {

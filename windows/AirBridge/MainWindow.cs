@@ -13,7 +13,7 @@ namespace AirBridge
     {
         public MainWindow()
         {
-            Title = "AirBridge";
+            Title = "Nexo";
             MinWidth = 700;
             MinHeight = 420;
             UiKit.Standard(this);

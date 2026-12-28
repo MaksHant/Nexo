@@ -14,8 +14,8 @@ import com.shazan.airbridge.phone.notifications.PhoneNotificationListener
  * change the user made meanwhile is never overridden.
  */
 object RingSilencer {
-    private const val TAG = "AirBridge.Ring"
-    private const val PREFS = "AirBridgePrefs"
+    private const val TAG = "Nexo.Ring"
+    private const val PREFS = "NexoPrefs"
     private const val K_VOL = "CE_RING_SAVED_VOLUME"
     private const val K_MODE = "CE_RING_MODE_AFTER"
 

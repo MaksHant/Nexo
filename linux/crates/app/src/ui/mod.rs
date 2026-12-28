@@ -901,7 +901,7 @@ fn dropped(w: &MainWindow, paths: Vec<std::path::PathBuf>) {
     match targets.len() {
         0 => {
             DROPS.with(|d| d.borrow_mut().clear());
-            crate::xfer::desktop_notice("AirBridge", &tr!("No device that takes files is connected"));
+            crate::xfer::desktop_notice("Nexo", &tr!("No device that takes files is connected"));
         }
         1 => w.invoke_drop_send(targets[0].id.clone()),
         _ => {
@@ -1078,7 +1078,7 @@ pub fn toggle() {
 pub fn bring(w: &MainWindow) {
     let _ = w.show();
     w.window().set_minimized(false);
-    platform::window::activate_own("AirBridge");
+    platform::window::activate_own("Nexo");
 }
 
 /// A model that keeps its rows: what changed is changed in place, so nothing under the pointer jumps or flickers.

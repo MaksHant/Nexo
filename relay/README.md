@@ -1,12 +1,12 @@
-# airbridge-relay (in the AirBridge repository)
+# airbridge-relay (in the Nexo repository)
 
-A small server that lets two AirBridge devices reach each other when they are not on the same network.
-It is the self-hosted version of the idea in [issue #34](https://github.com/ShazanZaidii/AirBridge/issues/34):
+A small server that lets two Nexo devices reach each other when they are not on the same network.
+It is the self-hosted version of the idea in [issue #34](https://github.com/ShazanZaidii/Nexo/issues/34):
 a room with a name and a 6-digit PIN, typed in on both devices — plus the simple mode the apps use by
 default: a device says "I am online at this id" (`/v1/here`) and its paired devices ask where it is
 (`/v1/find`), so there is nothing to type at all.
 
-Nothing here is needed for what AirBridge already does on a local network. Turn the server off and the
+Nothing here is needed for what Nexo already does on a local network. Turn the server off and the
 apps are exactly what they were.
 
 ## What it does
@@ -20,7 +20,7 @@ That is all of it. The server never dials out on its own, and it is on the open 
 
 ## Why the operator cannot read anything
 
-The AirBridge protocol runs inside the pipe exactly as it does on a local network: in `hello` both devices
+The Nexo protocol runs inside the pipe exactly as it does on a local network: in `hello` both devices
 send a fresh P-256 key, and the transcript the `auth` / `pair_ok` HMACs cover includes both of those keys, so
 a relay that swapped one would fail the check instead of reading anything. After `ready` every frame is
 AES-256-GCM ciphertext. The server sees the size and the timing of frames, and nothing else. It keeps no logs
@@ -34,8 +34,8 @@ silence, so the log only shows the two devices that really meet in a room.
 Only Docker is needed.
 
 ```bash
-git clone https://github.com/MaksHant/AirBridge
-cd AirBridge/relay
+git clone https://github.com/MaksHant/Nexo
+cd Nexo/relay
 cp .env.example .env
 # edit .env: RELAY_DOMAIN (a name that points at this server), ACME_EMAIL and RELAY_KEY
 #   RELAY_KEY: a long random string, the same on every device: openssl rand -hex 24
@@ -108,4 +108,4 @@ go test ./...
 
 ## Licence
 
-[GNU AGPL v3](../LICENSE), the same as AirBridge.
+[GNU AGPL v3](../LICENSE), the same as Nexo.

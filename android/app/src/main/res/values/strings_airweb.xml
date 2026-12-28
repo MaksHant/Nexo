@@ -8,7 +8,7 @@
     <string name="aw_join_wifi">Join a Wi-Fi network</string>
     <string name="aw_join_wifi_sub">Connect this phone to Wi-Fi, or turn on its hotspot and connect the other phone to it.</string>
     <string name="aw_wifi_settings">Open Wi-Fi settings</string>
-    <string name="aw_start_failed">Couldn\'t start AirWeb</string>
+    <string name="aw_start_failed">Couldn\'t start Nexo Web</string>
     <string name="aw_start_failed_sub">Another app may be using the network ports. Try again.</string>
     <string name="aw_try_again">Try again</string>
     <string name="aw_files_to_send">Shared by this phone</string>
@@ -26,7 +26,7 @@
     <string name="aw_copy_link">Copy link</string>
     <string name="aw_instructions">On the other phone, scan this with the camera and open the link. Both phones must be on the same Wi-Fi, or connect it to this phone\'s hotspot.</string>
     <string name="aw_another_address">Use another address</string>
-    <string name="aw_qr_desc">QR code for the AirWeb link</string>
+    <string name="aw_qr_desc">QR code for the Nexo Web link</string>
     <string name="aw_no_app">No app can open this file</string>
     <string name="aw_add_files">Add files</string>
     <string name="aw_connected_none">No one connected yet</string>

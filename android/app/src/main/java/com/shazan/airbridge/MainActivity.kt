@@ -42,7 +42,7 @@ internal val pendingPairLink = mutableStateOf<String?>(null)
 internal object UsedPairLink {
     private const val KEY = "LAST_PAIR_LINK"
     private var running: String? = null
-    private fun prefs(c: Context) = c.getSharedPreferences("AirBridgePrefs", Context.MODE_PRIVATE)
+    private fun prefs(c: Context) = c.getSharedPreferences("NexoPrefs", Context.MODE_PRIVATE)
     fun was(c: Context, link: String) = prefs(c).getInt(KEY, 0) == link.hashCode()
     fun started(link: String) { running = link }
     fun paired(c: Context) { running?.let { prefs(c).edit().putInt(KEY, it.hashCode()).apply() }; running = null }

@@ -14,8 +14,8 @@ l'ordinateur, piloter le téléphone depuis le bureau.
 
 Tout passe par votre propre réseau. Pas de compte, pas de cloud, rien n'est collecté.
 
-**Versions :** [github.com/MaksHant/AirBridge/releases](https://github.com/MaksHant/AirBridge/releases) ·
-**Signaler un bug :** [github.com/MaksHant/AirBridge/issues](https://github.com/MaksHant/AirBridge/issues) ·
+**Versions :** [github.com/MaksHant/Nexo/releases](https://github.com/MaksHant/Nexo/releases) ·
+**Signaler un bug :** [github.com/MaksHant/Nexo/issues](https://github.com/MaksHant/Nexo/issues) ·
 **Compiler soi-même :** [docs/building.md](docs/building.md) ·
 **Protocole :** [docs/protocol.md](docs/protocol.md)
 
@@ -26,7 +26,7 @@ Tout passe par votre propre réseau. Pas de compte, pas de cloud, rien n'est col
   et démarre avec un `docker compose`.
 - **Les mises à jour viennent de ce dépôt.** Les applis cherchent une nouvelle version ici.
 - Tout le reste de l'appli de base : presse-papiers, fichiers de toute taille, une souris et un clavier, appels et
-  notifications, écrans dans une fenêtre, déverrouillage Android par Touch ID, AirWeb pour ceux qui n'ont pas l'appli.
+  notifications, écrans dans une fenêtre, déverrouillage Android par Touch ID, Nexo Web pour ceux qui n'ont pas l'appli.
 
 Ce qui marche où : [docs/what-works-where.md](docs/what-works-where.md).
 

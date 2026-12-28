@@ -15,7 +15,7 @@ import kotlinx.coroutines.flow.StateFlow
  * Trackpad tab).
  */
 object GestureDebug {
-    const val TAG = "AirBridgeGesture"
+    const val TAG = "NexoGesture"
     /** On-screen overlay (off by default; it sits over the pad). Logcat logging is always on. */
     const val PREF_OVERLAY = "TP_GESTURE_OVERLAY"
 

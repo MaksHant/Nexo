@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="cs_cant_read">Не удалось прочитать буфер обмена. Откройте AirBridge и попробуйте ещё раз.</string>
+    <string name="cs_cant_read">Не удалось прочитать буфер обмена. Откройте Nexo и попробуйте ещё раз.</string>
     <string name="cs_no_text">В буфере обмена нет текста</string>
     <string name="cs_too_large">Буфер обмена слишком большой для синхронизации (макс. 512 КБ)</string>
     <string name="cs_copied_to">Скопировано на %1$s</string>

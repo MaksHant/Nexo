@@ -269,8 +269,8 @@ class WfdJoiner(context: Context) {
     }
 
     companion object {
-        private const val TAG = "AirBridge.Wfd"
-        private const val PREFS = "AirBridgeLink"
+        private const val TAG = "Nexo.Wfd"
+        private const val PREFS = "NexoLink"
         private const val KEY_JOINED = "joined:"
         private const val KEY_BSSID = "bssid:"
         private const val REDACTED_BSSID = "02:00:00:00:00:00"

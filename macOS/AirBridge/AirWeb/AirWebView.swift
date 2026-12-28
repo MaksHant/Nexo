@@ -45,7 +45,7 @@ struct AirWebView: View {
     @ViewBuilder private var connectPane: some View {
         VStack(spacing: 14) {
             if session.failed {
-                stateCard(icon: "exclamationmark.triangle", title: tr("Couldn't start AirWeb"),
+                stateCard(icon: "exclamationmark.triangle", title: tr("Couldn't start Nexo Web"),
                           text: tr("Another app may be using the network ports. Try again.")) {
                     Button(tr("Try Again")) { session.startServer() }
                 }
@@ -60,7 +60,7 @@ struct AirWebView: View {
                 }
             } else if let link = session.link {
                 if let qr = session.qr {
-                    Image(qr, scale: 1, label: Text(tr("QR code for the AirWeb link")))
+                    Image(qr, scale: 1, label: Text(tr("QR code for the Nexo Web link")))
                         .interpolation(.none)
                         .resizable()
                         .aspectRatio(1, contentMode: .fit)
@@ -253,7 +253,7 @@ struct AirWebView: View {
             SectionHeader(title: tr("Added by others"))
             card {
                 if session.received.isEmpty {
-                    emptyRow(tr("Nothing yet"), tr("Files that others add appear here and in Downloads › AirBridge Transfers."))
+                    emptyRow(tr("Nothing yet"), tr("Files that others add appear here and in Downloads › Nexo Transfers."))
                 } else {
                     let list = Array(session.received.reversed())
                     ForEach(Array(list.enumerated()), id: \.element.id) { i, r in

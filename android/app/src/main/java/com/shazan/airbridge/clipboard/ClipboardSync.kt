@@ -31,7 +31,7 @@ import kotlinx.coroutines.flow.StateFlow
  *  - the clipboard changes while the service runs and automatic sync is on → [onChangeSignal]: debounced,
  *    then read by briefly taking focus ([ClipFocusWindow], else the invisible [SyncActivity]). Signals come
  *    from the change listener (fires in the background on some ROMs, and whenever we are focused) and from
- *    the optional "AirBridge Typing & Clipboard" accessibility service when the user enabled it
+ *    the optional "Nexo Typing & Clipboard" accessibility service when the user enabled it
  *    ([onAccessibilityEvent]; without it the text selection entry / bubble / tile paths below remain). If
  *    the focused read is blocked, the copy is marked [pending] and the bubble shows a dot.
  *  - the user pushes (text selection entry / tile / bubble / share / notification) → [pushNow] or [pushText], always sent
@@ -43,7 +43,7 @@ import kotlinx.coroutines.flow.StateFlow
  * Logs carry only lengths and short hashes, never clipboard text.
  */
 object ClipboardSync {
-    private const val TAG = "AirBridge.Clip"
+    private const val TAG = "Nexo.Clip"
     const val EXTRA_REASON = "reason"
     /** Settings switch "Send copies to my computers automatically" (default on). */
     const val PREF_AUTO = "CLIP_AUTO_SEND"
@@ -51,7 +51,7 @@ object ClipboardSync {
     /** How long after a tap on Copy the clipboard is looked at again when nothing new was on it. */
     private const val AGAIN_MS = 900L
     /** Label of clips AirBridge sets itself (own-change suppression). */
-    private const val OWN_LABEL = "AirBridge"
+    private const val OWN_LABEL = "Nexo"
     // Same strings as ClipDescription.EXTRA_IS_SENSITIVE / EXTRA_IS_REMOTE_DEVICE (API 33), which apps
     // set on older releases too.
     private const val EXTRA_IS_SENSITIVE = "android.content.extra.IS_SENSITIVE"
@@ -64,7 +64,7 @@ object ClipboardSync {
     private val FORCED = setOf("tile", "bubble", "share", "manual")
 
     private val cm: ClipboardManager by lazy { ConnectionHub.app.getSystemService(ClipboardManager::class.java) }
-    private val prefs by lazy { ConnectionHub.app.getSharedPreferences("AirBridgePrefs", Context.MODE_PRIVATE) }
+    private val prefs by lazy { ConnectionHub.app.getSharedPreferences("NexoPrefs", Context.MODE_PRIVATE) }
 
     /** Main thread only. */
     private val policy = ClipAutoPolicy()

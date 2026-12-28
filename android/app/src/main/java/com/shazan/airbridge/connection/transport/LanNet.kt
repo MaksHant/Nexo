@@ -17,7 +17,7 @@ import javax.net.SocketFactory
  * that interface: the same Wi-Fi, the same hotspot, VPN or not.
  */
 object LanNet {
-    private const val TAG = "AirBridge.LanNet"
+    private const val TAG = "Nexo.LanNet"
 
     /** The Wi-Fi / Ethernet network, or null when this phone is not on one (mobile data only). */
     fun wifi(ctx: Context): Network? = try {
@@ -39,7 +39,7 @@ class SoftSocketFactory(private val bound: SocketFactory) : SocketFactory() {
     private fun make(): Socket = try {
         bound.createSocket()
     } catch (e: Exception) {
-        Log.d("AirBridge.LanNet", "cannot bind to the network, using the usual one: ${e.message}")
+        Log.d("Nexo.LanNet", "cannot bind to the network, using the usual one: ${e.message}")
         getDefault().createSocket()
     }
 

@@ -112,7 +112,7 @@ nonisolated final class MirrorDecoder {
         }
         if st != noErr || !ok {
             // Bad data or a session the system invalidated (sleep, GPU change): start over at a keyframe.
-            NSLog("[AirBridge] phone mirror: decode failed (%d)", st)
+            NSLog("[Nexo] phone mirror: decode failed (%d)", st)
             invalidate()
             waitKey = true
             return .needKeyframe
@@ -132,7 +132,7 @@ nonisolated final class MirrorDecoder {
                                               imageBufferAttributes: attrs as CFDictionary, outputCallback: nil,
                                               decompressionSessionOut: &s)
         guard st == noErr, let s else {
-            NSLog("[AirBridge] phone mirror: decoder session failed (%d)", st)
+            NSLog("[Nexo] phone mirror: decoder session failed (%d)", st)
             return false
         }
         VTSessionSetProperty(s, key: kVTDecompressionPropertyKey_RealTime, value: kCFBooleanTrue)

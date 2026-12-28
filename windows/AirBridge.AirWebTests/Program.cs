@@ -5,7 +5,7 @@ using System.Text;
 using AirBridge.AirWeb;
 
 // Self-check and live test host for AirWeb on Windows.
-string page = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "../../../../AirBridge/AirWeb/airweb.html"));
+string page = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "../../../../Nexo/Nexo Web/airweb.html"));
 string save = Path.Combine(Path.GetTempPath(), "airweb-win-test-" + Guid.NewGuid().ToString("N")[..8]);
 var session = new AirWebSession(() => new[] { "127.0.0.1", "192.168.50.7" }, () => "Test PC", () => page, save);
 
@@ -23,7 +23,7 @@ if (args.Length > 0 && args[0] == "serve")
     }
     session.Start();
     session.Add(paths);
-    Console.WriteLine($"LINK {AirWebServer.Url("127.0.0.1", session.Port, session.Token)}");
+    Console.WriteLine($"LINK {Nexo WebServer.Url("127.0.0.1", session.Port, session.Token)}");
     Console.Out.Flush();
     await Task.Delay(Timeout.Infinite);
     return 0;

@@ -6,7 +6,7 @@ import android.util.Log
 import com.shazan.airbridge.phone.PhoneRelay
 
 /**
- * "AirBridge Notifications": the system binds it once the user allows notification access. It only hands
+ * "Nexo Notifications": the system binds it once the user allows notification access. It only hands
  * events to [PhoneRelay], which does nothing unless "Show phone notifications on your computers" (or calls)
  * is on in AirBridge's Settings.
  */
@@ -76,7 +76,7 @@ class PhoneNotificationListener : NotificationListenerService() {
     fun dismiss(sbnKey: String): Boolean = try { cancelNotification(sbnKey); true } catch (t: Throwable) { Log.w(TAG, "cancel", t); false }
 
     companion object {
-        private const val TAG = "AirBridge.NotifL"
+        private const val TAG = "Nexo.NotifL"
 
         @Volatile var instance: PhoneNotificationListener? = null
             private set

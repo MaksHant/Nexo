@@ -7,7 +7,7 @@
     <string name="aw_join_wifi">加入 Wi-Fi 網路</string>
     <string name="aw_join_wifi_sub">將這部手機連線到 Wi-Fi，或開啟它的熱點並讓另一部手機連線。</string>
     <string name="aw_wifi_settings">開啟 Wi-Fi 設定</string>
-    <string name="aw_start_failed">無法啟動 AirWeb</string>
+    <string name="aw_start_failed">無法啟動 Nexo Web</string>
     <string name="aw_start_failed_sub">可能有其他應用程式正在使用網路連接埠。請重試。</string>
     <string name="aw_try_again">重試</string>
     <string name="aw_files_to_send">由這部手機共享</string>
@@ -25,7 +25,7 @@
     <string name="aw_copy_link">複製連結</string>
     <string name="aw_instructions">在另一部手機上用相機掃描此QR 碼並開啟連結。兩部手機必須連線同一 Wi-Fi，或者連線到這部手機的熱點。</string>
     <string name="aw_another_address">使用其他位址</string>
-    <string name="aw_qr_desc">AirWeb 連結的QR 碼</string>
+    <string name="aw_qr_desc">Nexo Web 連結的QR 碼</string>
     <string name="aw_no_app">沒有應用程式可以開啟此檔案</string>
     <string name="aw_add_files">新增檔案</string>
     <string name="aw_connected_none">還沒有人連線</string>

@@ -26,8 +26,8 @@ import org.json.JSONObject
  * is the user's own informed choice; see the Releases note).
  */
 object UnlockVault {
-    private const val TAG = "AirBridge.Unlock"
-    private const val PREFS = "AirBridgeUnlockVault"
+    private const val TAG = "Nexo.Unlock"
+    private const val PREFS = "NexoUnlockVault"
     private const val KEY_ALIAS = "airbridge_unlock_v1"
     private const val GCM_TAG_BITS = 128
 

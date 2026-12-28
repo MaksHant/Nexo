@@ -2,7 +2,7 @@
 <!-- English source text. Translations live in values-<lang>/strings_service.xml. -->
 <resources>
     <string name="svc_waiting">Ожидание устройств</string>
-    <string name="svc_open_to_pair">Откройте AirBridge, чтобы создать пару</string>
+    <string name="svc_open_to_pair">Откройте Nexo, чтобы создать пару</string>
     <plurals name="svc_not_connected">
         <item quantity="one">Не подключено: %1$s</item>
         <item quantity="few">Не подключены: %1$s</item>

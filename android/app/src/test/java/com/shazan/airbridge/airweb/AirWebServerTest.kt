@@ -150,7 +150,7 @@ class AirWebServerTest {
         assertTrue(r, r.startsWith("HTTP/1.1 403"))
         assertTrue(dir.listFiles()!!.isEmpty())
         // The page says the link is gone (in the visitor's language), and not whose phone this is.
-        assertEquals("<html data-stop=\"gone\"><title>AirWeb</title></html>", String(get("/", withToken = false).second))
+        assertEquals("<html data-stop=\"gone\"><title>Nexo Web</title></html>", String(get("/", withToken = false).second))
     }
 
     @Test fun servesThePageWithTheEscapedName() {

@@ -497,10 +497,10 @@ nonisolated enum RelayError: LocalizedError {
 
 /// The rooms API of the relay: create a room, or join one with its PIN.
 nonisolated enum Relay {
-    static let addressKey = "AirBridge.relayAddress"
+    static let addressKey = "Nexo.relayAddress"
     static let defaultDataPort: UInt16 = 9443
-    static let keyKey = "AirBridge.relayKey"
-    static let onKey = "AirBridge.relayOn"
+    static let keyKey = "Nexo.relayKey"
+    static let onKey = "Nexo.relayOn"
 
     /// The shared key of the server: without it the relay refuses every call.
     static var key: String {

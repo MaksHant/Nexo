@@ -7,7 +7,7 @@
     <string name="aw_join_wifi">加入 Wi-Fi 网络</string>
     <string name="aw_join_wifi_sub">将这部手机连接到 Wi-Fi，或开启它的热点并让另一部手机连接。</string>
     <string name="aw_wifi_settings">打开 Wi-Fi 设置</string>
-    <string name="aw_start_failed">无法启动 AirWeb</string>
+    <string name="aw_start_failed">无法启动 Nexo Web</string>
     <string name="aw_start_failed_sub">可能有其他应用正在使用网络端口。请重试。</string>
     <string name="aw_try_again">重试</string>
     <string name="aw_files_to_send">由这部手机共享</string>
@@ -25,7 +25,7 @@
     <string name="aw_copy_link">复制链接</string>
     <string name="aw_instructions">在另一部手机上用相机扫描此二维码并打开链接。两部手机必须连接同一 Wi-Fi，或者连接到这部手机的热点。</string>
     <string name="aw_another_address">使用其他地址</string>
-    <string name="aw_qr_desc">AirWeb 链接的二维码</string>
+    <string name="aw_qr_desc">Nexo Web 链接的二维码</string>
     <string name="aw_no_app">没有应用可以打开此文件</string>
     <string name="aw_add_files">添加文件</string>
     <string name="aw_connected_none">还没有人连接</string>

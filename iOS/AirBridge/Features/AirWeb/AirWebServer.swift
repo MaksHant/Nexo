@@ -568,7 +568,7 @@ nonisolated final class AirWebServer: @unchecked Sendable {
     private func moved(_ fd: Int32, _ req: AirWebHTTP.Request) throws {
         let to = "/?t=\(token)"
         if req.path == "/api/state" && req.method == "GET" {
-            try json(fd, 200, "OK", "{\"moved\":\(AirWebHTTP.jsonString(to))}")
+            try json(fd, 200, "OK", "{\"moved\":\(Nexo WebHTTP.jsonString(to))}")
         } else if req.path == "/" && (req.method == "GET" || req.method == "HEAD") {
             let body = Array("This link was replaced. Opening the new one…\n".utf8)
             let head = AirWebHTTP.head(302, "Found", "text/plain; charset=utf-8", Int64(body.count), extra: "Location: \(to)\r\n")
@@ -587,7 +587,7 @@ nonisolated final class AirWebServer: @unchecked Sendable {
         while given.hasSuffix("/") { given.removeLast() }
         switch shortLink.check(given) {
         case .match:
-            let body = Array("Opening AirWeb…\n".utf8)
+            let body = Array("Opening Nexo Web…\n".utf8)
             let head = AirWebHTTP.head(302, "Found", "text/plain; charset=utf-8", Int64(body.count), extra: "Location: /?t=\(token)\r\n")
             try Self.sendAll(fd, Array(head.utf8) + (req.method == "HEAD" ? [] : body))
         case .miss:
@@ -605,7 +605,7 @@ nonisolated final class AirWebServer: @unchecked Sendable {
 
     /// The page for a link that opens nothing. It says why ("gone", "short", "wait") in the visitor's language, and not whose iPhone this is.
     private func stopPage(_ why: String) -> String {
-        (host?.page() ?? "").replacingOccurrences(of: "{{NAME}}", with: "AirWeb").replacingOccurrences(of: "data-stop=\"\"", with: "data-stop=\"\(why)\"")
+        (host?.page() ?? "").replacingOccurrences(of: "{{NAME}}", with: "Nexo Web").replacingOccurrences(of: "data-stop=\"\"", with: "data-stop=\"\(why)\"")
     }
 
     private func html(_ fd: Int32, _ code: Int, _ reason: String, _ page: String, headOnly: Bool = false) throws {
@@ -629,7 +629,7 @@ nonisolated final class AirWebServer: @unchecked Sendable {
         // What this browser has received in full (and is receiving now), so the page can grey those files out.
         let (got, act) = c.map { log(for: $0, pool) } ?? ([], [])
         let now = Int64(Date().timeIntervalSince1970 * 1000)
-        var s = "{\"name\":\(AirWebHTTP.jsonString(host.deviceName())),\"free\":\(host.freeSpace()),\"now\":\(now)"
+        var s = "{\"name\":\(Nexo WebHTTP.jsonString(host.deviceName())),\"free\":\(host.freeSpace()),\"now\":\(now)"
         // The page polls this often: slower the more browsers there are, so 50 of them stay cheap.
         s += ",\"poll\":\(min(max(2_000 + 100 * peers.count, 2_000), 8_000)),\"v\":\"\(sig)\",\"gn\":\(got.count),\"act\":[\(act.map(String.init).joined(separator: ","))],\"dl\":{\(c.map { timedJSON($0, pool) } ?? "")},\"count\":\(peers.count),\"peers\":["
         // With a big crowd only some names are listed; the asking page is always among them (it marks itself "you").
@@ -637,7 +637,7 @@ nonisolated final class AirWebServer: @unchecked Sendable {
         if let mine = peers.first(where: { $0.id == c }), !shown.contains(where: { $0.id == c }) {
             shown.removeLast(); shown.append(mine)
         }
-        s += shown.map { "{\"id\":\(AirWebHTTP.jsonString($0.id)),\"name\":\(AirWebHTTP.jsonString($0.label))}" }
+        s += shown.map { "{\"id\":\(Nexo WebHTTP.jsonString($0.id)),\"name\":\(Nexo WebHTTP.jsonString($0.label))}" }
             .joined(separator: ",")
         s += "]"
         if c != nil && req.query["g"] != String(got.count) { s += ",\"got\":[\(got.map(String.init).joined(separator: ","))]" }
@@ -646,8 +646,8 @@ nonisolated final class AirWebServer: @unchecked Sendable {
         } else {
             s += ",\"files\":["
             s += pool.map { f in
-                var o = "{\"id\":\(f.id),\"name\":\(AirWebHTTP.jsonString(f.name)),\"size\":\(f.size),\"added\":\(f.added)"
-                if let by = f.by { o += ",\"by\":\(AirWebHTTP.jsonString(by))" }
+                var o = "{\"id\":\(f.id),\"name\":\(Nexo WebHTTP.jsonString(f.name)),\"size\":\(f.size),\"added\":\(f.added)"
+                if let by = f.by { o += ",\"by\":\(Nexo WebHTTP.jsonString(by))" }
                 if let owner = f.owner, owner == c { o += ",\"own\":true" }
                 return o + "}"
             }.joined(separator: ",")
@@ -672,7 +672,7 @@ nonisolated final class AirWebServer: @unchecked Sendable {
             try simple(fd, 404, "Not Found"); return
         }
         let type = f.mime.flatMap { $0.contains("/") ? $0 : nil } ?? "application/octet-stream"
-        let extra = "Content-Disposition: \(AirWebHTTP.contentDisposition(f.name))\r\n"
+        let extra = "Content-Disposition: \(Nexo WebHTTP.contentDisposition(f.name))\r\n"
         if req.method == "HEAD" {
             try Self.sendAll(fd, Array(AirWebHTTP.head(200, "OK", type, f.size >= 0 ? f.size : nil, extra: extra).utf8))
             return
@@ -721,7 +721,7 @@ nonisolated final class AirWebServer: @unchecked Sendable {
         if files.isEmpty { try simple(fd, 410, "Gone"); return }
         let now = Int64(Date().timeIntervalSince1970 * 1000)
         let archive = AirWebZip(files.map { AirWebZip.Entry(name: $0.name, size: $0.size, timeMs: $0.added > 0 ? $0.added : now, path: $0.url.path) })
-        let extra = "Content-Disposition: \(AirWebHTTP.contentDisposition("AirWeb-\(files.count)-files.zip"))\r\n"
+        let extra = "Content-Disposition: \(Nexo WebHTTP.contentDisposition("AirWeb-\(files.count)-files.zip"))\r\n"
         let head = Array(AirWebHTTP.head(200, "OK", "application/zip", archive.length >= 0 ? archive.length : nil, extra: extra).utf8)
         if req.method == "HEAD" { try Self.sendAll(fd, head); return }
         guard acquireSlot() else { try busy(fd); return }
@@ -780,7 +780,7 @@ nonisolated final class AirWebServer: @unchecked Sendable {
             target.discard()
             throw error
         }
-        try json(fd, 200, "OK", "{\"ok\":true,\"name\":\(AirWebHTTP.jsonString(saved?.lastPathComponent ?? ""))}")
+        try json(fd, 200, "OK", "{\"ok\":true,\"name\":\(Nexo WebHTTP.jsonString(saved?.lastPathComponent ?? ""))}")
     }
 
     // MARK: Socket writes

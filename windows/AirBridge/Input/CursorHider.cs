@@ -96,7 +96,7 @@ namespace AirBridge.Input
                 int pid = Environment.ProcessId;
                 // Set when the cursors come back, which lets the guard go. A new name each time, so a guard that is slow
                 // to start never takes an earlier signal for its own.
-                string name = $"Local\\AirBridge.CursorShown.{pid}.{++_guardSerial}";
+                string name = $"Local\\Nexo.CursorShown.{pid}.{++_guardSerial}";
                 _shown = new EventWaitHandle(false, EventResetMode.ManualReset, name);
                 // Through cmd's start: the guard then isn't AirBridge's child, so Task Manager doesn't group the two, and
                 // ending AirBridge there doesn't end the guard with it.

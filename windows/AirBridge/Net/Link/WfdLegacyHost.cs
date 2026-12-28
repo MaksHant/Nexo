@@ -95,7 +95,7 @@ namespace AirBridge.Net.Link
             }
             catch (Exception ex)
             {
-                LinkLog.Write($"AirBridge.Link probe publisher construct failed: {ex.GetType().Name} {ex.Message}");
+                LinkLog.Write($"Nexo.Link probe publisher construct failed: {ex.GetType().Name} {ex.Message}");
                 return false;
             }
         }
@@ -226,7 +226,7 @@ namespace AirBridge.Net.Link
                             WiFiDirectError.ResourceInUse => LinkWire.Reason.HotspotActive,
                             _ => "stopped",
                         };
-                        try { Lost?.Invoke(reason); } catch (Exception ex) { LinkLog.Write($"AirBridge.Link Lost handler threw: {ex.Message}"); }
+                        try { Lost?.Invoke(reason); } catch (Exception ex) { LinkLog.Write($"Nexo.Link Lost handler threw: {ex.Message}"); }
                     }
                     break;
             }

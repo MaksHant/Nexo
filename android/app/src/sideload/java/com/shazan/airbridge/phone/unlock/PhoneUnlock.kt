@@ -23,7 +23,7 @@ import org.json.JSONObject
  * Off by default; the user turns it on and enrols their lock in Settings. Sideloaded build only.
  */
 object PhoneUnlock {
-    private const val TAG = "AirBridge.Unlock"
+    private const val TAG = "Nexo.Unlock"
     /** `hello.caps`: we take `unlock_request` and send `unlock_state`. */
     const val CAP = "unlock_target"
     /** Caps this build advertises. The sideloaded build offers the unlock target; the Play build's stub offers none. */
@@ -101,10 +101,10 @@ object PhoneUnlock {
         }
     }
 
-    fun allowed(ctx: Context = app): Boolean = ctx.getSharedPreferences("AirBridgePrefs", Context.MODE_PRIVATE).getBoolean(PREF, false)
+    fun allowed(ctx: Context = app): Boolean = ctx.getSharedPreferences("NexoPrefs", Context.MODE_PRIVATE).getBoolean(PREF, false)
 
     fun setAllowed(ctx: Context, on: Boolean) {
-        ctx.getSharedPreferences("AirBridgePrefs", Context.MODE_PRIVATE).edit().putBoolean(PREF, on).apply()
+        ctx.getSharedPreferences("NexoPrefs", Context.MODE_PRIVATE).edit().putBoolean(PREF, on).apply()
         if (::app.isInitialized) worker.post { pushAll() }
     }
 

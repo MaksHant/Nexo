@@ -21,7 +21,7 @@ import java.util.concurrent.TimeUnit
  * [Policy.MIN_GAP_MS], and a session moving a file, a link upgrade or a stream is deferred.
  */
 object CapsRefresh {
-    private const val TAG = "AirBridge.Caps"
+    private const val TAG = "Nexo.Caps"
     const val BYE_REASON = "shutdown"
 
     /** Pure decision logic (CapsRefreshTest). */

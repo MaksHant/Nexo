@@ -19,7 +19,7 @@ import com.shazan.airbridge.app.Notifs
  */
 class MirrorConsentActivity : ComponentActivity() {
     companion object {
-        private const val TAG = "AirBridgeMirrorConsent"
+        private const val TAG = "NexoMirrorConsent"
         fun intent(ctx: Context): Intent = Intent(ctx, MirrorConsentActivity::class.java)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS or Intent.FLAG_ACTIVITY_NO_ANIMATION)
     }

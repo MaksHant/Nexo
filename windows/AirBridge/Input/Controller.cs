@@ -174,10 +174,10 @@ namespace AirBridge.Input
             Layout.Changed += RebuildPortals;
             Layout.Changed += Layout.TellPhones;
 
-            _sender = new Thread(SenderMain) { IsBackground = true, Name = "AirBridge input sender", Priority = ThreadPriority.AboveNormal };
+            _sender = new Thread(SenderMain) { IsBackground = true, Name = "Nexo input sender", Priority = ThreadPriority.AboveNormal };
             _sender.Start();
 
-            _hookThread = new Thread(HookMain) { IsBackground = true, Name = "AirBridge input hooks", Priority = ThreadPriority.Highest };
+            _hookThread = new Thread(HookMain) { IsBackground = true, Name = "Nexo input hooks", Priority = ThreadPriority.Highest };
             _hookThread.SetApartmentState(ApartmentState.STA);
             _hookThread.Start();
             _hookReady.Wait(3000);
@@ -388,7 +388,7 @@ namespace AirBridge.Input
             try
             {
                 // A message-only window of the built-in STATIC class: no WndProc delegate to keep alive.
-                _rawHwnd = NativeMethods.CreateWindowEx(0, "STATIC", "AirBridge raw input", 0, 0, 0, 0, 0,
+                _rawHwnd = NativeMethods.CreateWindowEx(0, "STATIC", "Nexo raw input", 0, 0, 0, 0, 0,
                     NativeMethods.HWND_MESSAGE, IntPtr.Zero, NativeMethods.GetModuleHandle(null), IntPtr.Zero);
                 if (_rawHwnd == IntPtr.Zero) { Debug.WriteLine($"raw input window failed: {Marshal.GetLastWin32Error()}"); return; }
                 _rawBuf = Marshal.AllocHGlobal(RawBufSize);

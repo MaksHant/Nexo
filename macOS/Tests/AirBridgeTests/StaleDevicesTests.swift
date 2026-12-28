@@ -36,7 +36,7 @@ final class StaleDevicesTests: XCTestCase {
         check("kept entries are not offered again", StaleDevices.candidates(current: me, among: legacy, connected: ["live"], dismissed: ["l1"]).map(\.id) == ["l2"])
 
         // --- layout: the arrangement follows a reinstalled device, dead ids go
-        UserDefaults.standard.removeObject(forKey: "AirBridge.layout.v2")
+        UserDefaults.standard.removeObject(forKey: "Nexo.layout.v2")
         let L = Layout.shared
         L.set("old1", edge: .right, start: 0.2, end: 0.8, name: "V2404")
         L.set("gone", edge: .left, start: 0, end: 1, name: "Old")
@@ -54,7 +54,7 @@ final class StaleDevicesTests: XCTestCase {
         check("remove forgets one placement", L.placement(for: "new2") == nil)
         check("the right edge is assigned to the new id", L.assignments(for: .right).first?.id == "new")
 
-        UserDefaults.standard.removeObject(forKey: "AirBridge.layout.v2")
+        UserDefaults.standard.removeObject(forKey: "Nexo.layout.v2")
         print("\(passed) passed, \(failed) failed")
 
         XCTAssertEqual(failed, 0, "StaleDevices: \(failed) checks failed (printed above)")

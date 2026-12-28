@@ -35,7 +35,7 @@ import javax.net.SocketFactory
  * time; exponential backoff 1 s → 60 s; immediate retry on network change or mDNS update.
  */
 object WsClient {
-    private const val TAG = "AirBridge.Ws"
+    private const val TAG = "Nexo.Ws"
     const val PREF_AUTO_CONNECT = "AUTO_CONNECT"
 
     /**
@@ -95,7 +95,7 @@ object WsClient {
     @Volatile private var running = false
 
     private val autoConnect: Boolean
-        get() = ConnectionHub.app.getSharedPreferences("AirBridgePrefs", Context.MODE_PRIVATE).getBoolean(PREF_AUTO_CONNECT, true)
+        get() = ConnectionHub.app.getSharedPreferences("NexoPrefs", Context.MODE_PRIVATE).getBoolean(PREF_AUTO_CONNECT, true)
 
     fun start() {
         running = true

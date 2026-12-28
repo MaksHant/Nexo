@@ -173,7 +173,7 @@ internal static class Program
 
     private static void Trust()
     {
-        Check(MirrorTrust.ValidPackage("com.shazan.airbridge") && MirrorTrust.ValidPackage("com.shazan.airbridge.debug"), "AirBridge's own packages");
+        Check(MirrorTrust.ValidPackage("com.shazan.airbridge") && MirrorTrust.ValidPackage("com.shazan.airbridge.debug"), "Nexo's own packages");
         Check(!MirrorTrust.ValidPackage("com.evil") && !MirrorTrust.ValidPackage("com.shazan.airbridgex") && !MirrorTrust.ValidPackage("com.shazan.airbridge;rm -rf /"), "nothing else, no shell tricks");
         Check(MirrorTrust.Command("grant", "com.shazan.airbridge") == "appops set com.shazan.airbridge PROJECT_MEDIA allow && appops get com.shazan.airbridge PROJECT_MEDIA", "grant command");
         Check(MirrorTrust.Command("revoke", "com.shazan.airbridge").Contains("PROJECT_MEDIA default"), "revoke command");
@@ -377,7 +377,7 @@ internal static class Program
 
         a = new Ancs();
         a.Source(new byte[] { 0, 0, 0, 1, 2, 0, 0, 0 });
-        a.Data(Answer(2, "com.shazan.AirBridge.iOS", "Copied on PC", "", "hi", "", "", ""), now);
-        Check(Msg(a.Data(AppAnswer("com.shazan.AirBridge.iOS", "AirBridge"), now)) == null, "iphone: our own never echo");
+        a.Data(Answer(2, "com.shazan.Nexo.iOS", "Copied on PC", "", "hi", "", "", ""), now);
+        Check(Msg(a.Data(AppAnswer("com.shazan.Nexo.iOS", "Nexo"), now)) == null, "iphone: our own never echo");
     }
 }

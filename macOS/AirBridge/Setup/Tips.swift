@@ -9,15 +9,15 @@ import SwiftUI
     /// Once, at the first start of a version that opens the tips by itself: whoever had devices paired before doesn't need them.
     func decide(usedBefore: Bool) {
         let d = UserDefaults.standard
-        guard !d.bool(forKey: "AirBridge.tipsDecided") else { return }
-        d.set(true, forKey: "AirBridge.tipsDecided")
-        if usedBefore { d.set(true, forKey: "AirBridge.tipsShown") }
+        guard !d.bool(forKey: "Nexo.tipsDecided") else { return }
+        d.set(true, forKey: "Nexo.tipsDecided")
+        if usedBefore { d.set(true, forKey: "Nexo.tipsShown") }
     }
 
     /// The first time another computer's pointer comes to this Mac: what it can do here. Once.
     func showFirstTime() {
-        guard !UserDefaults.standard.bool(forKey: "AirBridge.tipsShown") else { return }
-        UserDefaults.standard.set(true, forKey: "AirBridge.tipsShown")
+        guard !UserDefaults.standard.bool(forKey: "Nexo.tipsShown") else { return }
+        UserDefaults.standard.set(true, forKey: "Nexo.tipsShown")
         show()
     }
 
@@ -71,7 +71,7 @@ private struct Topic: Identifiable {
             Tip(tr("Come back"), nil, tr("Push back through the side you came in by.")),
             Tip(tr("Come back from anywhere"), "esc esc esc", tr("Quickly, one after the other.")),
             Tip(tr("Any keyboard works"), nil, tr("Went through the PC to the phone? Both keyboards type on the phone. Move the PC's own mouse and its keyboard is back there.")),
-            Tip(tr("Choose the sides"), nil, tr("Displays in AirBridge's menu. Two devices can share a side; pull the end of a tile to divide it.")),
+            Tip(tr("Choose the sides"), nil, tr("Displays in Nexo's menu. Two devices can share a side; pull the end of a tile to divide it.")),
             Tip(tr("Hold on to things"), nil, tr("With the mouse button held the pointer stays, so a selection can go right up to the edge.")),
         ]),
         Topic(icon: "iphone", title: tr("Your phone from this keyboard"),
@@ -96,16 +96,16 @@ private struct Topic: Identifiable {
               intro: tr("What you copy on one device is ready to paste on the others. It stays between your devices."), tips: [
             Tip(tr("Text, pictures, files"), "⌘ C|⌘ V", tr("Up to 25 MB for a picture, 100 MB for files.")),
             Tip(tr("A part of the screen"), "⌃ ⇧ ⌘ 4", tr("Straight to the clipboard, so you can paste it on the phone.")),
-            Tip(tr("From an Android phone by itself"), nil, tr("Switch on Typing & Clipboard in AirBridge on the phone.")),
-            Tip(tr("From an iPhone"), nil, tr("Open AirBridge on it, or use its keyboard or Back Tap.")),
-            Tip(tr("Keep something back"), nil, tr("AirBridge › Clipboard: text that fits a filter is never sent.")),
+            Tip(tr("From an Android phone by itself"), nil, tr("Switch on Typing & Clipboard in Nexo on the phone.")),
+            Tip(tr("From an iPhone"), nil, tr("Open Nexo on it, or use its keyboard or Back Tap.")),
+            Tip(tr("Keep something back"), nil, tr("Nexo › Clipboard: text that fits a filter is never sent.")),
         ]),
         Topic(icon: "paperplane", title: tr("Send files"),
               intro: tr("Straight over your own Wi-Fi, at full speed, no size limit."), tips: [
             Tip(tr("Drag them over"), nil, tr("Drag files through the side of the screen and let go on the other device.")),
-            Tip(tr("Drop dock"), nil, tr("Drag files up to AirBridge in the menu bar.")),
-            Tip(tr("From Finder"), nil, tr("Right-click › Services › Send with AirBridge.")),
-            Tip(tr("To a device without AirBridge"), nil, tr("AirWeb shows a code. Any phone or computer opens it in its browser.")),
+            Tip(tr("Drop dock"), nil, tr("Drag files up to Nexo in the menu bar.")),
+            Tip(tr("From Finder"), nil, tr("Right-click › Services › Send with Nexo.")),
+            Tip(tr("To a device without Nexo"), nil, tr("Nexo Web shows a code. Any phone or computer opens it in its browser.")),
         ]),
         Topic(icon: "rectangle.on.rectangle", title: tr("See a screen, take a call"),
               intro: tr("Other devices in a window on this Mac."), tips: [

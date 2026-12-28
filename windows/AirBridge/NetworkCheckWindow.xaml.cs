@@ -56,10 +56,10 @@ namespace AirBridge
             Line(addrs.Count > 0, addrs.Count > 0 ? Words.T("On a network") : Words.T("Not on a network"),
                 addrs.Count > 0 ? string.Join(", ", addrs.Take(3)) : Words.T("Connect to Wi-Fi or Ethernet. Other devices must be on the same network."));
             Line(peers.Port != 0, peers.Port != 0 ? Words.T("Open for connections (port {0})", peers.Port) : Words.T("Not open for connections"),
-                peers.Port != 0 ? Words.T("Phones and Macs can connect to this PC.") : Words.T("AirBridge couldn't open its port (47632-47641). Something else may be using them."));
+                peers.Port != 0 ? Words.T("Phones and Macs can connect to this PC.") : Words.T("Nexo couldn't open its port (47632-47641). Something else may be using them."));
             var fw = await FirewallHelper.IsConfiguredAsync(force: true);
-            Line(fw, fw == true ? Words.T("Windows Firewall allows AirBridge") : fw == false ? Words.T("Windows Firewall may be blocking other devices") : Words.T("Firewall status unknown"),
-                fw == true ? Words.T("Both rules are in place.") : fw == false ? Words.T("Allow AirBridge below. This is the most common reason a phone can't find this PC.") : Words.T("Couldn't read the firewall rules."));
+            Line(fw, fw == true ? Words.T("Windows Firewall allows Nexo") : fw == false ? Words.T("Windows Firewall may be blocking other devices") : Words.T("Firewall status unknown"),
+                fw == true ? Words.T("Both rules are in place.") : fw == false ? Words.T("Allow Nexo below. This is the most common reason a phone can't find this PC.") : Words.T("Couldn't read the firewall rules."));
             FirewallCard.Visibility = fw == false ? Visibility.Visible : Visibility.Collapsed;
             int hosts = peers.Discovery.Hosts().Count;
             Line(hosts > 0 || peers.Discovery.AnswersSeen > 0, hosts > 0 ? (hosts == 1 ? Words.T("Found 1 device nearby") : Words.T("Found {0} devices nearby", hosts)) : Words.T("No devices announced themselves yet"),
@@ -90,7 +90,7 @@ namespace AirBridge
                 var found = await NetworkScan.ScanAsync(skip, _scan.Token);
                 peers.Discovery.AddSwept(found);
                 ScanResult.Text = found.Count == 0
-                    ? Words.T("Nothing new on {0}. Make sure AirBridge is open on the other device and both are on this network.", string.Join(", ", NetworkScan.Subnets().Select(s => s + ".x")))
+                    ? Words.T("Nothing new on {0}. Make sure Nexo is open on the other device and both are on this network.", string.Join(", ", NetworkScan.Subnets().Select(s => s + ".x")))
                     : Words.T("Found {0}. They are in the connect list now.", string.Join(", ", found.Select(f => f.Name)));
             }
             catch (OperationCanceledException) { ScanResult.Text = ""; }

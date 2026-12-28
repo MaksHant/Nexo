@@ -19,7 +19,7 @@ pub fn data_dir() -> PathBuf {
 /// The desktop entry that opens AirBridge (`exec` is the program's path).
 pub fn entry(exec: &str) -> String {
     format!(
-        "[Desktop Entry]\nType=Application\nName=AirBridge\nGenericName=Device bridge\nComment=Clipboard, files, one keyboard and mouse, and screens across your devices\nExec=\"{exec}\"\nIcon=airbridge\nTerminal=false\nCategories=Network;Utility;\nKeywords=phone;clipboard;mirror;share;keyboard;mouse;\nStartupNotify=true\nStartupWMClass=airbridge\nSingleMainWindow=true\n"
+        "[Desktop Entry]\nType=Application\nName=Nexo\nGenericName=Device bridge\nComment=Clipboard, files, one keyboard and mouse, and screens across your devices\nExec=\"{exec}\"\nIcon=airbridge\nTerminal=false\nCategories=Network;Utility;\nKeywords=phone;clipboard;mirror;share;keyboard;mouse;\nStartupNotify=true\nStartupWMClass=airbridge\nSingleMainWindow=true\n"
     )
 }
 
@@ -51,10 +51,10 @@ mod tests {
     #[test]
     fn writes_once_and_again_when_moved() {
         let d = tempfile::tempdir().unwrap();
-        assert!(install(d.path(), "/opt/AirBridge/airbridge", b"png").unwrap());
-        assert!(!install(d.path(), "/opt/AirBridge/airbridge", b"png").unwrap(), "unchanged: not written again");
+        assert!(install(d.path(), "/opt/Nexo/airbridge", b"png").unwrap());
+        assert!(!install(d.path(), "/opt/Nexo/airbridge", b"png").unwrap(), "unchanged: not written again");
         let text = fs::read_to_string(d.path().join("applications/airbridge.desktop")).unwrap();
-        assert!(text.contains("Exec=\"/opt/AirBridge/airbridge\"\n") && text.contains("Icon=airbridge"));
+        assert!(text.contains("Exec=\"/opt/Nexo/airbridge\"\n") && text.contains("Icon=airbridge"));
         assert!(d.path().join("icons/hicolor/256x256/apps/airbridge.png").exists());
         assert!(install(d.path(), "/home/me/airbridge", b"png").unwrap(), "moved: written again");
     }

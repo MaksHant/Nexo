@@ -694,7 +694,7 @@ fn apply_view(w: &ViewerWindow, v: &View) {
                 }
             }
             if !v.control && !w.get_view_only() {
-                flash(w, &tr!("View only: turn on AirBridge Universal Control on the phone to control it"));
+                flash(w, &tr!("View only: turn on Nexo Universal Control on the phone to control it"));
             }
         }
         Phase::Stopped(text) => {

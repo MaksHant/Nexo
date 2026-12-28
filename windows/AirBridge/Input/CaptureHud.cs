@@ -111,7 +111,7 @@ namespace AirBridge.Input
                 Focusable = false;
                 IsHitTestVisible = false;
                 Width = 4; Height = 4; Left = -32000; Top = -32000;
-                Title = "AirBridge control";
+                Title = "Nexo control";
                 _label = new TextBlock
                 {
                     Foreground = Brushes.White,

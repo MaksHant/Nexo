@@ -289,7 +289,7 @@ import SwiftUI
         p.isReleasedWhenClosed = false
         p.isMovable = false
         p.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .stationary, .ignoresCycle]
-        p.setAccessibilityLabel(tr("AirBridge transfers"))
+        p.setAccessibilityLabel(tr("Nexo transfers"))
         panel = p
         monitor = NSEvent.addLocalMonitorForEvents(matching: [.scrollWheel, .rightMouseDown, .leftMouseDown]) { [weak self] e in
             self?.handle(e) ?? e

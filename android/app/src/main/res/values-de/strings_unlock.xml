@@ -2,7 +2,7 @@
 <resources>
     <string name="unlock_section">Mit einem Computer entsperren</string>
     <string name="unlock_switch">Mit Touch ID entsperren</string>
-    <string name="unlock_switch_sub">Ein Computer, der deinen Fingerabdruck prüft (Touch ID), kann dieses Smartphone öffnen. Hinterlege unten deine Sperre, damit AirBridge sie für dich eingeben kann. Sie ist auf diesem Smartphone versiegelt und verlässt es nie.</string>
+    <string name="unlock_switch_sub">Ein Computer, der deinen Fingerabdruck prüft (Touch ID), kann dieses Smartphone öffnen. Hinterlege unten deine Sperre, damit Nexo sie für dich eingeben kann. Sie ist auf diesem Smartphone versiegelt und verlässt es nie.</string>
     <string name="unlock_screen_row">Sperrbildschirm des Smartphones</string>
     <string name="unlock_apps_row">App-Sperren</string>
     <string name="unlock_touchid_row">Auf deinem Computer</string>
@@ -32,12 +32,12 @@
     <string name="unlock_err_invalid">Diese Sperre lässt sich nicht speichern, prüfe die Länge</string>
     <string name="unlock_calib_row">Anlernen</string>
     <string name="unlock_calib_btn">Anlernen</string>
-    <string name="unlock_calib_oneline">Zeig AirBridge deinen Sperrbildschirm und deine App-Sperre, damit das Entsperren auf jedem Smartphone klappt.</string>
+    <string name="unlock_calib_oneline">Zeig Nexo deinen Sperrbildschirm und deine App-Sperre, damit das Entsperren auf jedem Smartphone klappt.</string>
     <string name="unlock_calib_title">Entsperren anlernen</string>
-    <string name="unlock_calib_intro">Wähle, was du AirBridge zeigen willst, und mach es dann einmal von Hand. AirBridge schaut zu und hört von selbst auf, wenn es fertig gelernt hat.</string>
+    <string name="unlock_calib_intro">Wähle, was du Nexo zeigen willst, und mach es dann einmal von Hand. Nexo schaut zu und hört von selbst auf, wenn es fertig gelernt hat.</string>
     <string name="unlock_calib_start_btn">Start</string>
-    <string name="unlock_calib_running">Mach das jetzt auf deinem Smartphone (du kannst AirBridge verlassen, der Countdown läuft in einer Benachrichtigung weiter):</string>
-    <string name="unlock_calib_notif_sub">Mach die Schritte unten von Hand. AirBridge hört von selbst auf, wenn es fertig gelernt hat.</string>
+    <string name="unlock_calib_running">Mach das jetzt auf deinem Smartphone (du kannst Nexo verlassen, der Countdown läuft in einer Benachrichtigung weiter):</string>
+    <string name="unlock_calib_notif_sub">Mach die Schritte unten von Hand. Nexo hört von selbst auf, wenn es fertig gelernt hat.</string>
     <string name="unlock_calib_close">Fertig</string>
     <string name="unlock_calib_step_screen">Sperrbildschirm</string>
     <string name="unlock_calib_step_app">App-Sperre</string>
@@ -47,7 +47,7 @@
     <string name="unlock_calib_g_app1">Öffne eine App, die du gesperrt hast</string>
     <string name="unlock_calib_g_app2">Tippe dich bis zum Passwort oder zur PIN durch, nicht Gesicht oder Fingerabdruck</string>
     <string name="unlock_calib_g_app3">Gib es von Hand ein</string>
-    <string name="unlock_calib_privacy">AirBridge kann deine PIN oder dein Muster nicht sehen, das kann keine App. Es merkt sich nur, welche Tasten du bis zur Sperre antippst, um sie zu wiederholen. Damit das Entsperren mit Touch ID klappt, musst du deine PIN trotzdem oben speichern.</string>
+    <string name="unlock_calib_privacy">Nexo kann deine PIN oder dein Muster nicht sehen, das kann keine App. Es merkt sich nur, welche Tasten du bis zur Sperre antippst, um sie zu wiederholen. Damit das Entsperren mit Touch ID klappt, musst du deine PIN trotzdem oben speichern.</string>
     <string name="unlock_calib_learned">Gelernt</string>
     <string name="unlock_calib_partly">Teilweise gelernt</string>
     <string name="unlock_calib_recalibrate">Neu anlernen</string>

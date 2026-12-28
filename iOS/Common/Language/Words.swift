@@ -41,7 +41,7 @@ final class Language: ObservableObject {
 }
 
 nonisolated enum Words {
-    static let chosenKey = "AirBridge.language"
+    static let chosenKey = "Nexo.language"
     private static let lock = NSLock()
     nonisolated(unsafe) private static var list: [String: String]?
 

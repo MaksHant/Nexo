@@ -32,7 +32,7 @@ import kotlinx.coroutines.launch
  */
 class AirWebService : Service() {
     companion object {
-        private const val TAG = "AirBridge.AirWebSvc"
+        private const val TAG = "Nexo.Nexo WebSvc"
         private const val ACTION_STOP = "com.shazan.airbridge.action.AIRWEB_STOP"
         const val ID_NOTIFICATION = 4
 

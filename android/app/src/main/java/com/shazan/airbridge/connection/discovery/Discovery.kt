@@ -34,7 +34,7 @@ data class DiscoveredHost(
  * resolveService queue because concurrent resolves fail with FAILURE_ALREADY_ACTIVE.
  */
 object Discovery {
-    private const val TAG = "AirBridge.Discovery"
+    private const val TAG = "Nexo.Discovery"
 
     private val _hosts = MutableStateFlow<Map<String, DiscoveredHost>>(emptyMap())
     val hosts: StateFlow<Map<String, DiscoveredHost>> = _hosts

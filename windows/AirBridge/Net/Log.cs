@@ -10,7 +10,7 @@ namespace AirBridge.Net
         private static readonly object Gate = new();
         /// <summary>%LOCALAPPDATA%\AirBridge (override with AIRBRIDGE_DATA_DIR to run a second instance for testing).</summary>
         public static readonly string Dir = Environment.GetEnvironmentVariable("AIRBRIDGE_DATA_DIR") is { Length: > 0 } d
-            ? d : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "AirBridge");
+            ? d : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Nexo");
         private static readonly string FilePath = Path.Combine(Dir, "airbridge.log");
 
         public static void Info(string msg) => Write("INFO", msg);

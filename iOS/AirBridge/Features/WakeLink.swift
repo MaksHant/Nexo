@@ -27,7 +27,7 @@ import UIKit
     /// At every launch (iOS may have started AirBridge just for this), and when the switch changes.
     func refresh() {
         if Self.on, central == nil {
-            central = CBCentralManager(delegate: self, queue: .main, options: [CBCentralManagerOptionRestoreIdentifierKey: "com.shazan.AirBridge.wake",
+            central = CBCentralManager(delegate: self, queue: .main, options: [CBCentralManagerOptionRestoreIdentifierKey: "com.shazan.Nexo.wake",
                                                                               CBCentralManagerOptionShowPowerAlertKey: false])
         } else if !Self.on, let c = central {
             c.stopScan()

@@ -8,7 +8,7 @@
     <string name="aw_join_wifi">Подключитесь к сети Wi-Fi</string>
     <string name="aw_join_wifi_sub">Подключите этот телефон к Wi-Fi или включите на нём точку доступа и подключите к ней другой телефон.</string>
     <string name="aw_wifi_settings">Открыть настройки Wi-Fi</string>
-    <string name="aw_start_failed">Не удалось запустить AirWeb</string>
+    <string name="aw_start_failed">Не удалось запустить Nexo Web</string>
     <string name="aw_start_failed_sub">Возможно, сетевые порты занимает другое приложение. Попробуйте ещё раз.</string>
     <string name="aw_try_again">Попробовать ещё раз</string>
     <string name="aw_files_to_send">С этого телефона</string>
@@ -26,7 +26,7 @@
     <string name="aw_copy_link">Скопировать ссылку</string>
     <string name="aw_instructions">На другом телефоне отсканируйте этот код камерой и откройте ссылку. Оба телефона должны быть в одной сети Wi-Fi, или подключите другой телефон к точке доступа этого.</string>
     <string name="aw_another_address">Использовать другой адрес</string>
-    <string name="aw_qr_desc">QR-код ссылки AirWeb</string>
+    <string name="aw_qr_desc">QR-код ссылки Nexo Web</string>
     <string name="aw_no_app">Нет приложения, которое может открыть этот файл</string>
     <string name="aw_add_files">Добавить файлы</string>
     <string name="aw_connected_none">Пока никто не подключился</string>

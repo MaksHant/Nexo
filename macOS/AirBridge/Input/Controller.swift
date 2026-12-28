@@ -119,7 +119,7 @@ nonisolated final class Controller: @unchecked Sendable {
             ready.signal()
             CFRunLoopRun()
         }
-        t.name = "AirBridge.InputTap"
+        t.name = "Nexo.InputTap"
         t.qualityOfService = .userInteractive
         t.start()
         ready.wait()
@@ -202,7 +202,7 @@ nonisolated final class Controller: @unchecked Sendable {
             KeyboardCapture.shared.accessibilityLost()
         }
         if wasControlling {
-            ControlStatus.shared.showNotice(tr("Accessibility was turned off for AirBridge, so the mouse and keyboard are back on this Mac."), seconds: 8)
+            ControlStatus.shared.showNotice(tr("Accessibility was turned off for Nexo, so the mouse and keyboard are back on this Mac."), seconds: 8)
         }
     }
 
@@ -222,7 +222,7 @@ nonisolated final class Controller: @unchecked Sendable {
         InputLog.shared.log("access: \(now)")
     }
 
-    /// Live answer to "may AirBridge still tap input?": WindowServer decides it each time a tap is created, while
+    /// Live answer to "may Nexo still tap input?": WindowServer decides it each time a tap is created, while
     /// AXIsProcessTrusted() and the preflight checks keep answering yes from a cache after Accessibility is turned off
     /// (measured on macOS 26.5: "ax 1, post 1, listen 1" with the switch off). The probe tap is never added to a run
     /// loop and goes at once. Any thread.
@@ -308,7 +308,7 @@ nonisolated final class Controller: @unchecked Sendable {
         var p = returnPoint(s)
         if reason == "unavailable" {
             refusedUntil[peer] = CFAbsoluteTimeGetCurrent() + 5
-            ControlStatus.shared.showNotice(tr("{0} can't be controlled right now. Turn on the AirBridge accessibility service on it.", peerName(peer)), seconds: 8)
+            ControlStatus.shared.showNotice(tr("{0} can't be controlled right now. Turn on the Nexo accessibility service on it.", peerName(peer)), seconds: 8)
         }
         if let rel {
             let along = s.span.0 + (s.span.1 - s.span.0) * CGFloat(max(0, min(1, rel)))
@@ -352,7 +352,7 @@ nonisolated final class Controller: @unchecked Sendable {
         InputLog.shared.log("\(peerName(s.peer)) didn't answer within \(Self.ackTimeout) s")
         let name = peerName(s.peer)
         end(resumeAt: returnPoint(s), sendLeave: true)
-        ControlStatus.shared.showNotice(tr("{0} isn't ready to be controlled. Turn on the AirBridge accessibility service on it.", name), seconds: 8)
+        ControlStatus.shared.showNotice(tr("{0} isn't ready to be controlled. Turn on the Nexo accessibility service on it.", name), seconds: 8)
     }
 
     /// §8.8 safety net: carrying, but the left button is physically up and we never saw the release (the tap was
@@ -513,7 +513,7 @@ nonisolated final class Controller: @unchecked Sendable {
             for (id, pl) in here { // they share the edge, each has its part
             guard let who = peers.first(where: { $0.id == id }) else { diagnoseEdge(edge, "the device placed on this edge is not connected"); continue }
             guard who.caps.contains("ctl_target") else {
-                diagnoseEdge(edge, "\(peerName(id)) is connected but is not offering control (on Android: AirBridge Universal Control must be on in Accessibility)")
+                diagnoseEdge(edge, "\(peerName(id)) is connected but is not offering control (on Android: Nexo Universal Control must be on in Accessibility)")
                 continue
             }
             guard !drag || DragCarryController.eligible(who.caps) else { diagnoseEdge(edge, tr("{0} can't take dropped files", peerName(id))); continue }

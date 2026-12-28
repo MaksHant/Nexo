@@ -3,7 +3,7 @@
     <string name="files">Files</string>
     <string name="files_received">Received</string>
     <string name="files_empty">No files yet</string>
-    <string name="files_empty_sub">Files sent to this phone land here and in Downloads, in the folder AirBridge Transfers.</string>
+    <string name="files_empty_sub">Files sent to this phone land here and in Downloads, in the folder Nexo Transfers.</string>
     <string name="files_from">From %1$s</string>
     <string name="files_more">More for %1$s</string>
     <string name="files_share">Share</string>

@@ -6,11 +6,11 @@
 import PackageDescription
 
 let package = Package(
-    name: "AirBridgeTests",
+    name: "NexoTests",
     platforms: [.macOS(.v15)],
     targets: [
-        .target(name: "AirBridgeCore", swiftSettings: [.swiftLanguageMode(.v5)]),
-        .testTarget(name: "AirBridgeTests", dependencies: ["AirBridgeCore"], path: "AirBridgeTests",
+        .target(name: "NexoCore", swiftSettings: [.swiftLanguageMode(.v5)]),
+        .testTarget(name: "NexoTests", dependencies: ["NexoCore"], path: "NexoTests",
                     swiftSettings: [.swiftLanguageMode(.v5)]),
     ]
 )

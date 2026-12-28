@@ -8,7 +8,7 @@ import Foundation
 nonisolated enum ScreenTimeShared {
     static let groupId = "group.com.maks.airbridge"
     /// The widget's kind, also what the app reloads when new data arrives.
-    static let widgetKind = "AirBridgeScreenTime"
+    static let widgetKind = "NexoScreenTime"
     /// How many days of history are kept per device.
     static let keepDays = 30
 

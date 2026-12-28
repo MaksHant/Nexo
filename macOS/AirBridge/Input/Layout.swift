@@ -28,8 +28,8 @@ nonisolated struct Placement: Equatable, Sendable {
 /// Per-peer edge assignment, persisted in UserDefaults keyed by peer id. Thread-safe.
 nonisolated final class Layout: @unchecked Sendable {
     static let shared = Layout()
-    static let changed = Notification.Name("AirBridgeLayoutChanged")
-    private static let defaultsKey = "AirBridge.layout.v2"
+    static let changed = Notification.Name("NexoLayoutChanged")
+    private static let defaultsKey = "Nexo.layout.v2"
 
     private let lock = NSLock()
     private var map: [String: Placement] = [:]
@@ -141,8 +141,8 @@ nonisolated final class Layout: @unchecked Sendable {
                                 name: (d["name"] as? String) ?? "")
         }
         // Devices an older version pushed off an edge (only one fits) get a place again, once.
-        if !UserDefaults.standard.bool(forKey: "AirBridge.layout.replaced") {
-            UserDefaults.standard.set(true, forKey: "AirBridge.layout.replaced")
+        if !UserDefaults.standard.bool(forKey: "Nexo.layout.replaced") {
+            UserDefaults.standard.set(true, forKey: "Nexo.layout.replaced")
             map = map.filter { $0.value.edge != nil }
             persistLocked()
         }

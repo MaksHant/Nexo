@@ -60,8 +60,8 @@ fn main() {
         let files: Vec<std::path::PathBuf> = args[i + 1..].iter().map(std::path::PathBuf::from).collect();
         let rt = tokio::runtime::Runtime::new().expect("tokio runtime");
         rt.block_on(async move {
-            let Some(s) = airweb::Session::start("AirBridge test".into(), || {}).await else {
-                eprintln!("airbridge: no free AirWeb port");
+            let Some(s) = airweb::Session::start("Nexo test".into(), || {}).await else {
+                eprintln!("airbridge: no free Nexo Web port");
                 std::process::exit(1);
             };
             s.add(files);
@@ -88,7 +88,7 @@ fn main() {
     if let Some(i) = args.iter().position(|a| a == "--send-to") {
         let (peer, files) = (args.get(i + 1).cloned().unwrap_or_default(), args[i + 2..].to_vec());
         if !instance::send_files(&peer, &files) {
-            eprintln!("airbridge: AirBridge isn't running; start it first");
+            eprintln!("airbridge: Nexo isn't running; start it first");
             std::process::exit(1);
         }
         return;
@@ -113,7 +113,7 @@ fn headless(addr: service::LinkHint) {
     let rt = tokio::runtime::Runtime::new().expect("tokio runtime");
     let (tx, rx) = mpsc::unbounded_channel::<Command>();
     let notify = move |n: Notice| match n {
-        Notice::Started { name, port, link, .. } => println!("AirBridge for Linux · {name} · port {port}\nPair: {link}"),
+        Notice::Started { name, port, link, .. } => println!("Nexo for Linux · {name} · port {port}\nPair: {link}"),
         Notice::Prompt { conn, name, plat, digits } => {
             println!("{name} ({plat}) wants to pair · {digits} · refused in headless mode, use the link");
             let _ = tx.send(Command::Decide { conn, accept: false });

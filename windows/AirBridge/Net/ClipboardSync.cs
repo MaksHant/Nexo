@@ -104,7 +104,7 @@ namespace AirBridge.Net
             }
             if (files.Count == 0)
             {
-                if (folders > 0) App.Notify(Words.T("Clipboard not synced"), Words.T("Folders can't go through the clipboard yet. Send them with AirBridge instead."));
+                if (folders > 0) App.Notify(Words.T("Clipboard not synced"), Words.T("Folders can't go through the clipboard yet. Send them with Nexo instead."));
                 return;
             }
             if (!ClipboardMedia.Allowed(sizes, image: false))

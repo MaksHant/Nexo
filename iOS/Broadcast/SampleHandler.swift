@@ -7,7 +7,7 @@ nonisolated final class SampleHandler: RPBroadcastSampleHandler, @unchecked Send
 
     override func broadcastStarted(withSetupInfo setupInfo: [String: NSObject]?) {
         guard let id = Glance.broadcastTarget, PeerStore.shared.hasKey(id) else {
-            fail(tr("Open AirBridge, press ⋯ next to a computer and choose Show this screen there.")); return
+            fail(tr("Open Nexo, press ⋯ next to a computer and choose Show this screen there.")); return
         }
         let s = ScreenSource { [weak self] why in self?.fail(why) }
         source = s
@@ -15,7 +15,7 @@ nonisolated final class SampleHandler: RPBroadcastSampleHandler, @unchecked Send
     }
 
     private func fail(_ why: String) {
-        finishBroadcastWithError(NSError(domain: "AirBridge", code: 1, userInfo: [NSLocalizedFailureReasonErrorKey: why, NSLocalizedDescriptionKey: why]))
+        finishBroadcastWithError(NSError(domain: "Nexo", code: 1, userInfo: [NSLocalizedFailureReasonErrorKey: why, NSLocalizedDescriptionKey: why]))
     }
 
     override func broadcastFinished() {

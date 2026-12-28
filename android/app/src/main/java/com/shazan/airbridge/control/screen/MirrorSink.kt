@@ -40,7 +40,7 @@ class MirrorSink {
     data class Status(val phase: Phase, val message: String? = null)
 
     companion object {
-        private const val TAG = "AirBridgeMirror"
+        private const val TAG = "NexoMirror"
         const val MAX_W = 1920
         const val MAX_H = 1200
         const val FPS = 60

@@ -231,7 +231,7 @@ namespace AirBridge.Drop
             public HudWindow()
             {
                 DropUi.MakeOverlay(this);
-                Title = Words.T("AirBridge transfers");
+                Title = Words.T("Nexo transfers");
                 Width = CardWidth + 24;
                 SizeToContent = SizeToContent.Height;
                 Content = new Border { Padding = new Thickness(12, 12, 12, 4), Child = _stack };

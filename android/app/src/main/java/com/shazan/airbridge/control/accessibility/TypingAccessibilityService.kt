@@ -9,7 +9,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
 /**
- * Optional accessibility service "AirBridge Typing & Clipboard": the only part of AirBridge that can
+ * Optional accessibility service "Nexo Typing & Clipboard": the only part of AirBridge that can
  * read screen content (res/xml/text_service_config.xml). It hosts no logic of its own:
  *  - [com.shazan.airbridge.control.target.TargetKeys] uses [instance] to find the focused field, type into it
  *    (accessibility input method on API 33+) and run copy/cut/paste/select-all;
@@ -20,7 +20,7 @@ import kotlinx.coroutines.flow.StateFlow
 class TypingAccessibilityService : AccessibilityService() {
 
     companion object {
-        private const val TAG = "AirBridgeText"
+        private const val TAG = "NexoText"
         @Volatile private var running: TypingAccessibilityService? = null
         private val _runningFlow = MutableStateFlow(false)
 
@@ -52,7 +52,7 @@ class TypingAccessibilityService : AccessibilityService() {
         fun turnOff(): Boolean {
             val s = running ?: return false
             android.os.Handler(android.os.Looper.getMainLooper()).post {
-                try { s.disableSelf() } catch (t: Throwable) { Log.w("AirBridgePayPause", "disableSelf", t) }
+                try { s.disableSelf() } catch (t: Throwable) { Log.w("NexoPayPause", "disableSelf", t) }
             }
             return true
         }

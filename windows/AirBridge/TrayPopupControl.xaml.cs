@@ -170,7 +170,7 @@ namespace AirBridge
 
         private ProgressBar? _updateBar;
 
-        /// <summary>"AirBridge 3.5 is ready": a small card above everything else, gone with its ✕ until the next start.</summary>
+        /// <summary>"Nexo 3.5 is ready": a small card above everything else, gone with its ✕ until the next start.</summary>
         private void ShowUpdate()
         {
             var s = Update.Updater.Now;
@@ -189,10 +189,10 @@ namespace AirBridge
                 Style = St("AB.Text"), FontWeight = FontWeights.SemiBold,
                 Text = s.Phase switch
                 {
-                    Update.Updater.Phase.Loading => Words.T("Getting AirBridge {0}", s.Release.Version),
-                    Update.Updater.Phase.Installing => Words.T("Installing AirBridge {0}. It opens again by itself.", s.Release.Version),
+                    Update.Updater.Phase.Loading => Words.T("Getting Nexo {0}", s.Release.Version),
+                    Update.Updater.Phase.Installing => Words.T("Installing Nexo {0}. It opens again by itself.", s.Release.Version),
                     Update.Updater.Phase.Failed => Words.T("The update didn't work"),
-                    _ => Words.T("AirBridge {0} is ready", s.Release.Version),
+                    _ => Words.T("Nexo {0} is ready", s.Release.Version),
                 },
             });
             sp.Children.Add(head);

@@ -25,7 +25,7 @@ import java.util.concurrent.TimeUnit
  * go the usual way).
  */
 object LanSweep {
-    private const val TAG = "AirBridge.LanSweep"
+    private const val TAG = "Nexo.LanSweep"
     private const val PORT = 47632
     private const val CONNECT_MS = 250
 

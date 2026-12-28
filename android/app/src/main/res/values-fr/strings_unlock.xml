@@ -2,7 +2,7 @@
 <resources>
     <string name="unlock_section">Déverrouiller avec un ordinateur</string>
     <string name="unlock_switch">Déverrouiller avec Touch ID</string>
-    <string name="unlock_switch_sub">Un ordinateur qui vérifie votre empreinte (Touch ID) peut ouvrir ce téléphone. Enregistrez votre verrouillage ci-dessous pour qu\'AirBridge puisse le saisir à votre place. Il est chiffré sur ce téléphone et n\'en sort jamais.</string>
+    <string name="unlock_switch_sub">Un ordinateur qui vérifie votre empreinte (Touch ID) peut ouvrir ce téléphone. Enregistrez votre verrouillage ci-dessous pour qu\'Nexo puisse le saisir à votre place. Il est chiffré sur ce téléphone et n\'en sort jamais.</string>
     <string name="unlock_screen_row">Écran de verrouillage du téléphone</string>
     <string name="unlock_apps_row">Verrous d\'applis</string>
     <string name="unlock_touchid_row">Sur votre ordinateur</string>
@@ -32,12 +32,12 @@
     <string name="unlock_err_invalid">Ce verrouillage ne peut pas être enregistré, vérifiez la longueur</string>
     <string name="unlock_calib_row">Calibrer</string>
     <string name="unlock_calib_btn">Calibrer</string>
-    <string name="unlock_calib_oneline">Montrez à AirBridge votre écran de verrouillage et votre verrou d\'applis pour que le déverrouillage marche sur tous les téléphones.</string>
+    <string name="unlock_calib_oneline">Montrez à Nexo votre écran de verrouillage et votre verrou d\'applis pour que le déverrouillage marche sur tous les téléphones.</string>
     <string name="unlock_calib_title">Calibrer le déverrouillage</string>
-    <string name="unlock_calib_intro">Choisissez ce que vous voulez montrer à AirBridge, puis faites-le une fois à la main. AirBridge observe et s\'arrête tout seul quand il a appris.</string>
+    <string name="unlock_calib_intro">Choisissez ce que vous voulez montrer à Nexo, puis faites-le une fois à la main. Nexo observe et s\'arrête tout seul quand il a appris.</string>
     <string name="unlock_calib_start_btn">Commencer</string>
-    <string name="unlock_calib_running">Faites maintenant ceci sur votre téléphone (vous pouvez quitter AirBridge, une notification garde le compte à rebours) :</string>
-    <string name="unlock_calib_notif_sub">Faites les étapes ci-dessous à la main. AirBridge s\'arrête tout seul quand il a appris.</string>
+    <string name="unlock_calib_running">Faites maintenant ceci sur votre téléphone (vous pouvez quitter Nexo, une notification garde le compte à rebours) :</string>
+    <string name="unlock_calib_notif_sub">Faites les étapes ci-dessous à la main. Nexo s\'arrête tout seul quand il a appris.</string>
     <string name="unlock_calib_close">OK</string>
     <string name="unlock_calib_step_screen">Écran de verrouillage</string>
     <string name="unlock_calib_step_app">Verrou d\'applis</string>
@@ -47,7 +47,7 @@
     <string name="unlock_calib_g_app1">Ouvrez une appli que vous avez verrouillée</string>
     <string name="unlock_calib_g_app2">Avancez jusqu\'au mot de passe ou au code PIN, pas au visage ni à l\'empreinte</string>
     <string name="unlock_calib_g_app3">Saisissez-le à la main</string>
-    <string name="unlock_calib_privacy">AirBridge ne peut pas voir votre code PIN ni votre schéma, aucune appli ne le peut. Il note seulement les boutons que vous touchez pour arriver au verrouillage, afin de les refaire. Vous devez quand même enregistrer votre code PIN plus haut pour que le déverrouillage avec Touch ID marche.</string>
+    <string name="unlock_calib_privacy">Nexo ne peut pas voir votre code PIN ni votre schéma, aucune appli ne le peut. Il note seulement les boutons que vous touchez pour arriver au verrouillage, afin de les refaire. Vous devez quand même enregistrer votre code PIN plus haut pour que le déverrouillage avec Touch ID marche.</string>
     <string name="unlock_calib_learned">Appris</string>
     <string name="unlock_calib_partly">Appris en partie</string>
     <string name="unlock_calib_recalibrate">Calibrer à nouveau</string>

@@ -199,7 +199,7 @@ namespace AirBridge.Net
             if (secret.Length != 32) return null;
             IPAddress? addr = q.TryGetValue("addr", out var a) && IPAddress.TryParse(a.Trim('[', ']'), out var ip) ? ip : null;
             int port = q.TryGetValue("port", out var ps) && int.TryParse(ps, out var pn) && pn is > 0 and < 65536 ? pn : Protocol.BasePort;
-            return new PairLink(id.ToLowerInvariant(), q.GetValueOrDefault("name") ?? "AirBridge host", q.GetValueOrDefault("plat") ?? "", addr, port, secret);
+            return new PairLink(id.ToLowerInvariant(), q.GetValueOrDefault("name") ?? "Nexo host", q.GetValueOrDefault("plat") ?? "", addr, port, secret);
         }
     }
 
@@ -226,7 +226,7 @@ namespace AirBridge.Net
     public sealed class PeerStore
     {
         private static readonly string FilePath = System.IO.Path.Combine(Log.Dir, "peers.json");
-        private static readonly byte[] Entropy = Encoding.UTF8.GetBytes("AirBridge.v2.peerkey");
+        private static readonly byte[] Entropy = Encoding.UTF8.GetBytes("Nexo.v2.peerkey");
         private readonly object _gate = new();
         private readonly Dictionary<string, PeerRecord> _peers = new();
 

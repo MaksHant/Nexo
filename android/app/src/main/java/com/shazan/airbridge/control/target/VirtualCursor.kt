@@ -124,7 +124,7 @@ class VirtualCursor(private val ctx: Context) {
             container = c
             dot = d
         } catch (t: Throwable) {
-            android.util.Log.w("AirBridgeCursor", "overlay addView failed", t)
+            android.util.Log.w("NexoCursor", "overlay addView failed", t)
         }
     }
 
@@ -134,7 +134,7 @@ class VirtualCursor(private val ctx: Context) {
     fun toFront() {
         val c = container ?: return
         val lp = window ?: return
-        try { wm.removeViewImmediate(c); wm.addView(c, lp) } catch (t: Throwable) { android.util.Log.w("AirBridgeCursor", "to front", t) }
+        try { wm.removeViewImmediate(c); wm.addView(c, lp) } catch (t: Throwable) { android.util.Log.w("NexoCursor", "to front", t) }
     }
 
     fun detach() {

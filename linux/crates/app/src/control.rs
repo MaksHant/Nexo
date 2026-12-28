@@ -166,10 +166,10 @@ fn carry_out(outs: Vec<Out>, watch: Option<&EdgeWatch>, glow: Option<&Glow>, ses
                     w.keyboard(to.is_some());
                 }
                 if let Some(name) = to {
-                    crate::xfer::desktop_notice("AirBridge", &tr!("Typing on {0}. Move this PC's mouse to type here.", name));
+                    crate::xfer::desktop_notice("Nexo", &tr!("Typing on {0}. Move this PC's mouse to type here.", name));
                 }
             }
-            Out::Notice(text) => crate::xfer::desktop_notice("AirBridge", &text),
+            Out::Notice(text) => crate::xfer::desktop_notice("Nexo", &text),
             Out::Glow { edge, from, to, level } => {
                 if let Some(g) = glow {
                     g.show(side(edge), from, to, level)

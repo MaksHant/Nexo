@@ -133,7 +133,7 @@ internal fun AirBridgeRoot() {
     val notifLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
     fun askNotificationsOnce() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU || granted(ctx, Manifest.permission.POST_NOTIFICATIONS)) return
-        val prefs = ctx.getSharedPreferences("AirBridgePrefs", Context.MODE_PRIVATE)
+        val prefs = ctx.getSharedPreferences("NexoPrefs", Context.MODE_PRIVATE)
         if (prefs.getBoolean("NOTIF_ASKED", false)) return
         prefs.edit().putBoolean("NOTIF_ASKED", true).apply()
         notifLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)

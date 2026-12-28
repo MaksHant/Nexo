@@ -73,7 +73,7 @@ import com.shazan.airbridge.ui.theme.PrimaryButton
 import com.shazan.airbridge.ui.theme.RowDivider
 
 /**
- * What AirBridge can ask Android for, and what each is for. Used by the "Get AirBridge ready" screen: a person who
+ * What AirBridge can ask Android for, and what each is for. Used by the "Get Nexo ready" screen: a person who
  * trusts the app is walked through all of it, each step explained first. Nothing is asked unless they start it:
  * otherwise a permission is requested only where its own feature is turned on, and a permission never turns a feature on.
  */

@@ -43,7 +43,7 @@ object Notifs {
             )
         )
         // Channel ids used by v1 builds.
-        listOf("AirBridgeChannel", "transfer_channel").forEach { nm.deleteNotificationChannel(it) }
+        listOf("NexoChannel", "transfer_channel").forEach { nm.deleteNotificationChannel(it) }
     }
 
     @SuppressLint("MissingPermission")

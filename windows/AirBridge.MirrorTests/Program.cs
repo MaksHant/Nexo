@@ -64,7 +64,7 @@ Frame Deliver(FakePlatform p, FakeHost h, double advance = 0.016) { h.Clock += a
     Check("input: Esc is Back", input.Translate(new JsonObject { ["t"] = "key", ["hid"] = 0x29, ["down"] = true, ["mods"] = 0 }, () => null)[0][5] == 4);
     Check("input: Home is a key press and release", input.Translate(new JsonObject { ["t"] = "action", ["name"] = "home" }, () => null).Count == 2);
     var f = AirBridge.Phone.Scrcpy.AirBridgeFrame(1_000_000, true, new byte[] { 0, 0, 0, 1, 0x65 });
-    Check("the AirBridge frame the mirror window decodes", f[0] == 3 && f[9] == 3 && f.Length == 15 && f[6] == 0x0F && f[7] == 0x42 && f[8] == 0x40);
+    Check("the Nexo frame the mirror window decodes", f[0] == 3 && f[9] == 3 && f.Length == 15 && f[6] == 0x0F && f[7] == 0x42 && f[8] == 0x40);
 }
 { // a request from something that is not a sink is ignored
     var (core, p, h) = Make(); h.Sinks.Clear();

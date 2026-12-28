@@ -25,7 +25,7 @@ import java.util.concurrent.TimeUnit
  * what answered like an mDNS result.
  */
 object EmulatorHost {
-    private const val TAG = "AirBridge.EmulatorHost"
+    private const val TAG = "Nexo.EmulatorHost"
     const val HOST = "10.0.2.2"
 
     val isEmulator: Boolean by lazy {

@@ -23,7 +23,7 @@ import org.json.JSONObject
  * `{"t":"adb_wifi","op":"status"|"open"}` → `{"t":"adb_wifi_state","dev":…,"wifi":…,"sdk":…,"opened":…}`.
  */
 object AdbWifi {
-    private const val TAG = "AirBridgeAdbWifi"
+    private const val TAG = "NexoAdbWifi"
     const val CAP = "adb_wifi"
     private const val NOTIF_ID = 4731
     /** Highlights the Wireless debugging row in AOSP Settings (ignored where unsupported). */

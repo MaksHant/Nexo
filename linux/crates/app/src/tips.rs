@@ -18,7 +18,7 @@ const TOPICS: [Topic; 6] = [
             Tip("Come back", "", "Push back through the side you came in by.", "", ""),
             Tip("Come back from anywhere", "Esc Esc Esc", "Quickly, one after the other.", "", ""),
             Tip("Any keyboard works", "", "Went from another computer through this one to the phone? Both keyboards type on the phone. Move this computer's own mouse and its keyboard is back here.", "", ""),
-            Tip("Choose the sides", "", "AirBridge › Displays. Two devices can share a side; pull the end of a tile to divide it.", "", ""),
+            Tip("Choose the sides", "", "Nexo › Displays. Two devices can share a side; pull the end of a tile to divide it.", "", ""),
             Tip("Hold on to things", "", "With the mouse button held the pointer stays, so a selection can go right up to the edge.", "", ""),
         ],
     ),
@@ -49,9 +49,9 @@ const TOPICS: [Topic; 6] = [
         &[
             Tip("Text, pictures, files", "Ctrl C|Ctrl V", "Up to 25 MB for a picture, 100 MB for files.", "", ""),
             Tip("A part of the screen", "", "Take a screenshot to the clipboard here, paste it on the phone.", "", ""),
-            Tip("From an Android phone by itself", "", "Switch on Typing & Clipboard in AirBridge on the phone.", "", ""),
-            Tip("From an iPhone", "", "Open AirBridge on it, or use its keyboard or Back Tap.", "", ""),
-            Tip("Keep something back", "", "AirBridge › Clipboard: text that fits a filter is never sent.", "", ""),
+            Tip("From an Android phone by itself", "", "Switch on Typing & Clipboard in Nexo on the phone.", "", ""),
+            Tip("From an iPhone", "", "Open Nexo on it, or use its keyboard or Back Tap.", "", ""),
+            Tip("Keep something back", "", "Nexo › Clipboard: text that fits a filter is never sent.", "", ""),
         ],
     ),
     Topic(
@@ -60,15 +60,15 @@ const TOPICS: [Topic; 6] = [
         &[
             Tip("Drag them over", "", "Drag files through the side of the screen and let go on the other device.", "", ""),
             Tip("Drop shelf", "", "Start dragging files and a small target comes out to drop them on.", "", ""),
-            Tip("To a device without AirBridge", "", "AirBridge › AirWeb shows a code. Any phone or computer opens it in its browser.", "", ""),
+            Tip("To a device without Nexo", "", "Nexo › Nexo Web shows a code. Any phone or computer opens it in its browser.", "", ""),
         ],
     ),
     Topic(
         "See a screen, take a call",
         "Other devices in a window on this computer.",
         &[
-            Tip("The phone's screen", "", "AirBridge › Mirror phone. Click, type and scroll in it.", "", ""),
-            Tip("Another computer's screen", "", "Click it in AirBridge, then Show Screen.", "", ""),
+            Tip("The phone's screen", "", "Nexo › Mirror phone. Click, type and scroll in it.", "", ""),
+            Tip("Another computer's screen", "", "Click it in Nexo, then Show Screen.", "", ""),
             Tip("Full screen", "F11", "Esc three times leaves it.", "", ""),
             Tip("Notifications", "", "Answer, reply or clear them here; they go from the phone too.", "", ""),
             Tip("Calls", "", "They ring here. Answer, decline or mute from the call window.", "", ""),

@@ -89,13 +89,13 @@ nonisolated final class MirrorSource: NSObject, SCStreamOutput, SCStreamDelegate
     private func start(_ peer: String, _ m: [String: Any]) {
         let info = PeerBus.shared.peers().first { $0.id == peer }
         guard let info, info.caps.contains("mirror_sink") else {
-            NSLog("[AirBridge] mirror: ignoring mirror_start from non-sink %@", peer)
+            NSLog("[Nexo] mirror: ignoring mirror_start from non-sink %@", peer)
             return
         }
         guard CGPreflightScreenCaptureAccess() else {
             PeerBus.shared.send(to: peer, ["t": "mirror_stop"])
             PeerBus.shared.send(to: peer, ["t": "error", "code": "mirror_permission",
-                                           "msg": "Screen Recording permission is off for AirBridge on this Mac."])
+                                           "msg": "Screen Recording permission is off for Nexo on this Mac."])
             DispatchQueue.main.async { _ = CGRequestScreenCaptureAccess() } // shows the system prompt once
             return
         }
@@ -142,7 +142,7 @@ nonisolated final class MirrorSource: NSObject, SCStreamOutput, SCStreamDelegate
         active?.cursorShapes = info.caps.contains("mirror_cursor")
         setBounds(peer, bounds)
         ControlStatus.shared.setMirroring(info.name)
-        NSLog("[AirBridge] mirror: start → %@ %@ %dx%d@%d %d bps (display %dx%d)",
+        NSLog("[Nexo] mirror: start → %@ %@ %dx%d@%d %d bps (display %dx%d)",
               info.name, encoder.codec.rawValue, w, h, fps, bitrate, nativeW, nativeH)
 
         SCShareableContent.getExcludingDesktopWindows(false, onScreenWindowsOnly: true) { [weak self] content, error in
@@ -150,7 +150,7 @@ nonisolated final class MirrorSource: NSObject, SCStreamOutput, SCStreamDelegate
             self.queue.async {
                 guard self.active?.generation == gen else { return }
                 guard let content, let display = content.displays.first(where: { $0.displayID == displayID }) ?? content.displays.first else {
-                    NSLog("[AirBridge] mirror: no shareable display (%@)", error?.localizedDescription ?? "nil")
+                    NSLog("[Nexo] mirror: no shareable display (%@)", error?.localizedDescription ?? "nil")
                     self.stop(notify: true, reason: "no display")
                     return
                 }
@@ -176,7 +176,7 @@ nonisolated final class MirrorSource: NSObject, SCStreamOutput, SCStreamDelegate
         do {
             try stream.addStreamOutput(self, type: .screen, sampleHandlerQueue: queue)
         } catch {
-            NSLog("[AirBridge] mirror: addStreamOutput failed: %@", error.localizedDescription)
+            NSLog("[Nexo] mirror: addStreamOutput failed: %@", error.localizedDescription)
             stop(notify: true, reason: "capture setup")
             return
         }
@@ -185,7 +185,7 @@ nonisolated final class MirrorSource: NSObject, SCStreamOutput, SCStreamDelegate
             guard let self, let error else { return }
             self.queue.async {
                 guard self.active?.generation == gen else { return }
-                NSLog("[AirBridge] mirror: startCapture failed: %@", error.localizedDescription)
+                NSLog("[Nexo] mirror: startCapture failed: %@", error.localizedDescription)
                 self.stop(notify: true, reason: "capture start")
             }
         }
@@ -227,7 +227,7 @@ nonisolated final class MirrorSource: NSObject, SCStreamOutput, SCStreamDelegate
         if notify { PeerBus.shared.send(to: a.sink, ["t": "mirror_stop"]) }
         setBounds(nil, nil)
         ControlStatus.shared.setMirroring(nil)
-        NSLog("[AirBridge] mirror: stopped (%@)", reason)
+        NSLog("[Nexo] mirror: stopped (%@)", reason)
     }
 
     private func setBounds(_ peer: String?, _ r: CGRect?) {
@@ -253,7 +253,7 @@ nonisolated final class MirrorSource: NSObject, SCStreamOutput, SCStreamDelegate
     func stream(_ stream: SCStream, didStopWithError error: Error) {
         queue.async {
             guard self.active?.stream === stream else { return }
-            NSLog("[AirBridge] mirror: stream stopped: %@", error.localizedDescription)
+            NSLog("[Nexo] mirror: stream stopped: %@", error.localizedDescription)
             self.stop(notify: true, reason: "capture error")
         }
     }
@@ -290,7 +290,7 @@ nonisolated final class MirrorSource: NSObject, SCStreamOutput, SCStreamDelegate
         frame.append((out.keyframe ? 0x01 : 0) | (out.hasParameterSets ? 0x02 : 0))
         frame.append(out.annexB)
         guard frame.count <= 1_048_576 + 17 else {
-            NSLog("[AirBridge] mirror: frame too large (%d bytes), dropping", frame.count)
+            NSLog("[Nexo] mirror: frame too large (%d bytes), dropping", frame.count)
             a.sent.removeAll { $0.pts == out.ptsUs }
             active = a
             a.encoder?.requestKeyframe()
@@ -366,7 +366,7 @@ nonisolated final class MirrorSource: NSObject, SCStreamOutput, SCStreamDelegate
         if now - a.statSince >= 5, let enc = active?.encoder {
             let s = active!
             let n = max(1, s.statFrames)
-            NSLog("[AirBridge] mirror: %@ %.1f fps, enc avg %.1f ms max %.1f ms, capture→send %.1f ms, lag %.0f ms, %d kbps (target %d), dropped %d",
+            NSLog("[Nexo] mirror: %@ %.1f fps, enc avg %.1f ms max %.1f ms, capture→send %.1f ms, lag %.0f ms, %d kbps (target %d), dropped %d",
                   enc.codec.rawValue, Double(s.statFrames) / (now - s.statSince), s.statEncMs / Double(n), s.statEncMax,
                   s.statPipeMs / Double(n), s.lagMs, s.statBytes * 8 / 1000 / max(1, Int(now - s.statSince)),
                   s.bitrate / 1000, s.statDropped)

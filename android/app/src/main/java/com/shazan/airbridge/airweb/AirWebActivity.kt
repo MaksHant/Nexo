@@ -218,7 +218,7 @@ data class ReceivedFile(
 object AirWebSession {
     @Volatile private var model: AirWebModel? = null
     private val _current = MutableStateFlow<AirWebModel?>(null)
-    /** The running session, or null while AirWeb is off: the main screen shows "AirWeb is running" from this. */
+    /** The running session, or null while AirWeb is off: the main screen shows "Nexo Web is running" from this. */
     val current: StateFlow<AirWebModel?> = _current
 
     /** The session, started if there is none yet. Always the same one until it is [end]ed. */
@@ -237,7 +237,7 @@ object AirWebSession {
  */
 class AirWebModel(private val ctx: Context) {
     private companion object {
-        const val TAG = "AirBridge.AirWeb"
+        const val TAG = "Nexo.Nexo Web"
         /** With nobody connected, nothing moving and the screen closed for this long, the session ends. */
         const val IDLE_STOP_MS = 2 * 60 * 60 * 1000L
     }
@@ -604,7 +604,7 @@ private fun AirWebScreen(model: AirWebModel, onClose: () -> Unit, onStop: () -> 
 }
 
 /**
- * "AirWeb is running" on the main screen, above the devices: AirWeb keeps going after its screen closes, so it can be
+ * "Nexo Web is running" on the main screen, above the devices: AirWeb keeps going after its screen closes, so it can be
  * opened or stopped from here as well as from its notification.
  */
 @Composable
@@ -706,7 +706,7 @@ private fun ShortLink(base: String, model: AirWebModel) {
 }
 
 private fun copyLink(ctx: Context, text: String) {
-    ctx.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(ClipData.newPlainText("AirWeb link", text))
+    ctx.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(ClipData.newPlainText("Nexo Web link", text))
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) Toast.makeText(ctx, ctx.getString(R.string.aw_link_copied), Toast.LENGTH_SHORT).show()
 }
 

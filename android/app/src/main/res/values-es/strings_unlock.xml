@@ -2,7 +2,7 @@
 <resources>
     <string name="unlock_section">Desbloquear con una computadora</string>
     <string name="unlock_switch">Desbloquear con Touch ID</string>
-    <string name="unlock_switch_sub">Una computadora que comprueba tu huella (Touch ID) puede abrir este teléfono. Registra tu bloqueo abajo para que AirBridge lo introduzca por ti. Tu bloqueo queda cifrado en este teléfono y nunca sale de él.</string>
+    <string name="unlock_switch_sub">Una computadora que comprueba tu huella (Touch ID) puede abrir este teléfono. Registra tu bloqueo abajo para que Nexo lo introduzca por ti. Tu bloqueo queda cifrado en este teléfono y nunca sale de él.</string>
     <string name="unlock_screen_row">Pantalla de bloqueo del teléfono</string>
     <string name="unlock_apps_row">Bloqueos de apps</string>
     <string name="unlock_touchid_row">En tu computadora</string>
@@ -32,12 +32,12 @@
     <string name="unlock_err_invalid">Ese bloqueo no se puede guardar, revisa la longitud</string>
     <string name="unlock_calib_row">Calibrar</string>
     <string name="unlock_calib_btn">Calibrar</string>
-    <string name="unlock_calib_oneline">Enséñale a AirBridge tu pantalla de bloqueo y tu bloqueo de apps para que el desbloqueo funcione en cualquier teléfono.</string>
+    <string name="unlock_calib_oneline">Enséñale a Nexo tu pantalla de bloqueo y tu bloqueo de apps para que el desbloqueo funcione en cualquier teléfono.</string>
     <string name="unlock_calib_title">Calibrar el desbloqueo</string>
-    <string name="unlock_calib_intro">Elige qué quieres enseñarle a AirBridge y luego hazlo una vez a mano. AirBridge observa y se detiene solo cuando ya lo aprendió.</string>
+    <string name="unlock_calib_intro">Elige qué quieres enseñarle a Nexo y luego hazlo una vez a mano. Nexo observa y se detiene solo cuando ya lo aprendió.</string>
     <string name="unlock_calib_start_btn">Empezar</string>
-    <string name="unlock_calib_running">Ahora haz esto en tu teléfono (puedes salir de AirBridge, una notificación sigue con la cuenta regresiva):</string>
-    <string name="unlock_calib_notif_sub">Haz a mano los pasos de abajo. AirBridge se detiene solo cuando ya lo aprendió.</string>
+    <string name="unlock_calib_running">Ahora haz esto en tu teléfono (puedes salir de Nexo, una notificación sigue con la cuenta regresiva):</string>
+    <string name="unlock_calib_notif_sub">Haz a mano los pasos de abajo. Nexo se detiene solo cuando ya lo aprendió.</string>
     <string name="unlock_calib_close">Listo</string>
     <string name="unlock_calib_step_screen">Pantalla de bloqueo</string>
     <string name="unlock_calib_step_app">Bloqueo de apps</string>
@@ -47,7 +47,7 @@
     <string name="unlock_calib_g_app1">Abre una app que tengas bloqueada</string>
     <string name="unlock_calib_g_app2">Avanza hasta la contraseña o el PIN, no la cara ni la huella</string>
     <string name="unlock_calib_g_app3">Introdúcelo a mano</string>
-    <string name="unlock_calib_privacy">AirBridge no puede ver tu PIN ni tu patrón; ninguna app puede. Solo anota qué botones tocas para llegar al bloqueo, para poder repetirlos. Aun así, debes guardar tu PIN arriba para que funcione el desbloqueo con Touch ID.</string>
+    <string name="unlock_calib_privacy">Nexo no puede ver tu PIN ni tu patrón; ninguna app puede. Solo anota qué botones tocas para llegar al bloqueo, para poder repetirlos. Aun así, debes guardar tu PIN arriba para que funcione el desbloqueo con Touch ID.</string>
     <string name="unlock_calib_learned">Aprendido</string>
     <string name="unlock_calib_partly">Aprendido en parte</string>
     <string name="unlock_calib_recalibrate">Volver a calibrar</string>

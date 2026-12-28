@@ -6,12 +6,12 @@ import UIKit
 /// This device's protocol identity (§2.1). Kept in the Keychain group the app shares with its extensions, so the share
 /// sheet connects as the same paired device as the app.
 nonisolated enum Identity {
-    private static let service = "com.shazan.AirBridge.identity"
+    private static let service = "com.shazan.Nexo.identity"
 
     static let id: String = {
         if let s = SharedKeychain.string(service: service, account: "device-id"), UUID(uuidString: s) != nil { return s }
         // An install from before the Keychain held it kept the id in the app's own defaults.
-        let legacy = UserDefaults.standard.string(forKey: "AirBridgeDeviceId").flatMap { UUID(uuidString: $0) != nil ? $0 : nil }
+        let legacy = UserDefaults.standard.string(forKey: "NexoDeviceId").flatMap { UUID(uuidString: $0) != nil ? $0 : nil }
         let s = legacy ?? UUID().uuidString.lowercased()
         SharedKeychain.set(Data(s.utf8), service: service, account: "device-id")
         return s
@@ -33,7 +33,7 @@ nonisolated enum Identity {
     /// setup guide asks for one.
     static var name: String {
         if let s = SharedKeychain.string(service: service, account: "device-name"), !s.isEmpty { return s }
-        if let s = UserDefaults.standard.string(forKey: "AirBridgeDeviceName"), !s.isEmpty { return s }
+        if let s = UserDefaults.standard.string(forKey: "NexoDeviceName"), !s.isEmpty { return s }
         return defaultName
     }
 

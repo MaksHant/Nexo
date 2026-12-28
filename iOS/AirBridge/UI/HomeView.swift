@@ -13,7 +13,7 @@ struct HomeView: View {
     @State private var fixedTarget: String?
     @State private var remote: RemoteTarget?
     @State private var unlock = FaceUnlock.shared
-    @State private var airWeb = UserDefaults.standard.bool(forKey: "AirBridgeAirWeb") // test hook: -AirBridgeAirWeb YES
+    @State private var airWeb = UserDefaults.standard.bool(forKey: "NexoNexo Web") // test hook: -AirBridgeAirWeb YES
     @State private var web = AirWebSession.shared
 
     private var connected: [PeerInfo] { model.readyPeers }
@@ -37,7 +37,7 @@ struct HomeView: View {
             }
             .scrollIndicators(.hidden)
             .background(PageBackground())
-            .navigationTitle("AirBridge")
+            .navigationTitle("Nexo")
             .toolbarTitleDisplayMode(.inlineLarge)
         }
         .sheet(isPresented: $airWeb) { AirWebView() }
@@ -49,7 +49,7 @@ struct HomeView: View {
         #if DEBUG
         // Test hook: `-AirBridgeRemote <trackpad|screen|slides|media>` opens it for the first computer that connects.
         .onChange(of: model.readyPeers) { _, list in
-            if remote == nil, let m = UserDefaults.standard.string(forKey: "AirBridgeRemote"), let p = list.first(where: \.isComputer) {
+            if remote == nil, let m = UserDefaults.standard.string(forKey: "NexoRemote"), let p = list.first(where: \.isComputer) {
                 remote = RemoteTarget(peer: p, mode: RemoteView.Mode(rawValue: m))
             }
         }
@@ -129,7 +129,7 @@ struct HomeView: View {
             Eyebrow(text: tr("My devices"))
             if model.devices.isEmpty {
                 Card {
-                    Text(tr("Open AirBridge on your computer or Android phone. Scan its pairing code, or pick it from the devices nearby."))
+                    Text(tr("Open Nexo on your computer or Android phone. Scan its pairing code, or pick it from the devices nearby."))
                         .font(.system(size: 14)).foregroundStyle(Ink.secondary)
                 }
             }
@@ -144,7 +144,7 @@ struct HomeView: View {
                 HStack(spacing: 14) {
                     Image(systemName: "qrcode").font(.system(size: 20, weight: .light)).foregroundStyle(Ink.text).frame(width: 34)
                     VStack(alignment: .leading, spacing: 3) {
-                        Text("AirWeb").font(.system(size: 16, weight: .semibold)).foregroundStyle(Ink.text)
+                        Text("Nexo Web").font(.system(size: 16, weight: .semibold)).foregroundStyle(Ink.text)
                         Text(!web.running ? tr("Swap files with any browser on this Wi-Fi") : web.peers.isEmpty ? tr("On, nobody connected yet") : web.peers.count == 1 ? tr("On, 1 device connected") : tr("On, {0} devices connected", web.peers.count))
                             .font(.system(size: 13)).foregroundStyle(Ink.secondary)
                     }

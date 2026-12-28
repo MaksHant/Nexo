@@ -14,7 +14,7 @@ import org.json.JSONObject
  * sealed in [UnlockVault].
  */
 object UnlockProfile {
-    private const val PREFS = "AirBridgeUnlockProfile"
+    private const val PREFS = "NexoUnlockProfile"
 
     /** App-lock hosts seen across common Android skins. Learned packages are added to these. */
     private val DEFAULT_LOCKER_PKGS = setOf(

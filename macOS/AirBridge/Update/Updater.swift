@@ -13,16 +13,16 @@ final class Updater: ObservableObject {
     enum State: Equatable { case none, ready, loading(Double), installing, failed(String) }
     @Published private(set) var state = State.none
     private(set) var release: UpdateRelease?
-    nonisolated static let checkKey = "AirBridge.updateCheck"
+    nonisolated static let checkKey = "Nexo.updateCheck"
     /// This fork's own catalogue: its builds carry changes the upstream app does not have, so an update must come
     /// from here (and `UpdateList.newer` refuses anything that points at the upstream repository).
-    private nonisolated static let home = "https://raw.githubusercontent.com/MaksHant/AirBridge/updates/"
+    private nonisolated static let home = "https://raw.githubusercontent.com/MaksHant/Nexo/updates/"
     private var job: Task<Void, Never>?
     private var daily: Timer?
 
     /// For tests: another place to look. What is there still has to be signed.
     private var from: String? {
-        if let u = UserDefaults.standard.string(forKey: "AirBridge.updateURL"), !u.isEmpty { return u }
+        if let u = UserDefaults.standard.string(forKey: "Nexo.updateURL"), !u.isEmpty { return u }
         #if DEBUG
         return nil // a build from Xcode carries another signature: macOS would take its permissions away
         #else
@@ -47,20 +47,20 @@ final class Updater: ObservableObject {
             // The signature file is optional for this fork's own catalogue: an unsigned list from its repository is
             // fine (the download is still checked: size, sha256, and the code signature of the app).
             let s = await Self.readOptional(sig)
-            guard UpdateList.genuine(l, signature: s.map { String(decoding: $0, as: UTF8.self) } ?? "") else { NSLog("[AirBridge] update: the list of versions is not signed by AirBridge, ignored"); return }
+            guard UpdateList.genuine(l, signature: s.map { String(decoding: $0, as: UTF8.self) } ?? "") else { NSLog("[Nexo] update: the list of versions is not signed by Nexo, ignored"); return }
             guard let r = UpdateList.newer(l, file: "macos", than: mine) else { return }
             release = r
             state = .ready
             let c = UNMutableNotificationContent()
-            c.title = tr("AirBridge {0} is ready", r.version)
-            c.body = tr("Open AirBridge to update. It takes a moment.")
+            c.title = tr("Nexo {0} is ready", r.version)
+            c.body = tr("Open Nexo to update. It takes a moment.")
             try? await UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "airbridge-update", content: c, trigger: nil))
         }
     }
 
     private nonisolated static func read(_ u: URL) async -> Data? {
         var q = URLRequest(url: u, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 20)
-        q.setValue("AirBridge", forHTTPHeaderField: "User-Agent")
+        q.setValue("Nexo", forHTTPHeaderField: "User-Agent")
         guard let (d, a) = try? await URLSession.shared.data(for: q), (a as? HTTPURLResponse)?.statusCode == 200, d.count < 256 * 1024 else { return nil }
         return d
     }
@@ -84,16 +84,16 @@ final class Updater: ObservableObject {
             do {
                 let app = Bundle.main.bundleURL
                 guard !app.path.contains("/AppTranslocation/"), FileManager.default.isWritableFile(atPath: app.deletingLastPathComponent().path) else {
-                    throw Trouble.place(tr("Move AirBridge into Applications first, then try again."))
+                    throw Trouble.place(tr("Move Nexo into Applications first, then try again."))
                 }
                 let dir = FileManager.default.temporaryDirectory.appendingPathComponent("airbridge-update-\(UUID().uuidString)")
                 try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
                 defer { try? FileManager.default.removeItem(at: dir) }
-                let dmg = dir.appendingPathComponent("AirBridge.dmg")
+                let dmg = dir.appendingPathComponent("Nexo.dmg")
                 try await Self.download(r, to: dmg) { p in Task { @MainActor in if case .loading = Updater.shared.state { Updater.shared.state = .loading(p) } } }
                 try Task.checkCancellation()
                 state = .installing
-                let fresh = app.deletingLastPathComponent().appendingPathComponent(".AirBridge-\(r.version).app")
+                let fresh = app.deletingLastPathComponent().appendingPathComponent(".Nexo-\(r.version).app")
                 try await Self.unpack(dmg, in: dir, to: fresh, bundle: Bundle.main.bundleIdentifier ?? "")
                 try Self.swap(app, with: fresh)
                 NSApp.terminate(nil)
@@ -102,13 +102,13 @@ final class Updater: ObservableObject {
             } catch Trouble.wrong { state = .failed(tr("The download was not complete or not genuine, so it was thrown away."))
             } catch Trouble.place(let why) { state = .failed(why)
             } catch let e as CocoaError where e.code == .fileWriteOutOfSpace { state = .failed(tr("There isn't enough room on this Mac."))
-            } catch { NSLog("[AirBridge] update: %@", "\(error)"); state = .failed(error is URLError ? "No connection to the download. Try again in a moment." : "It couldn't be put in place. Your current version keeps working.") }
+            } catch { NSLog("[Nexo] update: %@", "\(error)"); state = .failed(error is URLError ? "No connection to the download. Try again in a moment." : "It couldn't be put in place. Your current version keeps working.") }
         }
     }
 
     private nonisolated static func download(_ r: UpdateRelease, to file: URL, progress: @escaping @Sendable (Double) -> Void) async throws {
         var q = URLRequest(url: r.url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 30)
-        q.setValue("AirBridge", forHTTPHeaderField: "User-Agent")
+        q.setValue("Nexo", forHTTPHeaderField: "User-Agent")
         let watch = Progress(r.size, progress)
         let (temp, a) = try await URLSession.shared.download(for: q, delegate: watch)
         guard (a as? HTTPURLResponse)?.statusCode == 200 else { throw URLError(.badServerResponse) }
@@ -143,7 +143,7 @@ final class Updater: ObservableObject {
         let at = dir.appendingPathComponent("image")
         guard run("/usr/bin/hdiutil", ["attach", dmg.path, "-nobrowse", "-readonly", "-noautoopen", "-mountpoint", at.path]) else { throw Trouble.wrong }
         defer { _ = run("/usr/bin/hdiutil", ["detach", at.path, "-force"]) }
-        let app = at.appendingPathComponent("AirBridge.app")
+        let app = at.appendingPathComponent("Nexo.app")
         guard Bundle(url: app)?.bundleIdentifier == bundle, run("/usr/bin/codesign", ["--verify", "--deep", "--strict", app.path]) else { throw Trouble.wrong }
         try? FileManager.default.removeItem(at: fresh)
         guard run("/usr/bin/ditto", [app.path, fresh.path]) else { try? FileManager.default.removeItem(at: fresh); throw CocoaError(.fileWriteUnknown) }
@@ -173,7 +173,7 @@ final class Updater: ObservableObject {
     }
 }
 
-/// "AirBridge 3.5 is ready": a small card in the panel, gone with its ✕ until the next start.
+/// "Nexo 3.5 is ready": a small card in the panel, gone with its ✕ until the next start.
 struct UpdateCard: View {
     @ObservedObject private var u = Updater.shared
 
@@ -206,10 +206,10 @@ struct UpdateCard: View {
 
     private func title(_ r: UpdateRelease) -> String {
         switch u.state {
-        case .loading: tr("Getting AirBridge {0}", r.version)
-        case .installing: tr("Installing AirBridge {0}. It opens again by itself.", r.version)
+        case .loading: tr("Getting Nexo {0}", r.version)
+        case .installing: tr("Installing Nexo {0}. It opens again by itself.", r.version)
         case .failed: tr("The update didn't work")
-        default: tr("AirBridge {0} is ready", r.version)
+        default: tr("Nexo {0} is ready", r.version)
         }
     }
 }

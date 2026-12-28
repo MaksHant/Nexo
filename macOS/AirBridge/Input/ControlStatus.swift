@@ -5,7 +5,7 @@ import Foundation
 /// The network half renders it in the menu; DisplayArrangementView shows it too. Thread-safe.
 nonisolated final class ControlStatus: @unchecked Sendable {
     static let shared = ControlStatus()
-    static let notification = Notification.Name("AirBridgeControlStatus")
+    static let notification = Notification.Name("NexoControlStatus")
 
     struct Snapshot: Equatable, Sendable {
         var controlling: String?      // Mac is the controller of this peer

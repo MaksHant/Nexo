@@ -26,7 +26,7 @@ class ScreenshotCopyDeviceTest {
     private val ctx: Context = inst.targetContext
 
     @Test fun aScreenshotOnTheClipboardGoesToTheComputer() {
-        ctx.getSharedPreferences("AirBridgePrefs", Context.MODE_PRIVATE).edit().putBoolean("DEBUG_NO_CLIP_PREVIEW", true).commit()
+        ctx.getSharedPreferences("NexoPrefs", Context.MODE_PRIVATE).edit().putBoolean("DEBUG_NO_CLIP_PREVIEW", true).commit()
         ActivityScenario.launch(MainActivity::class.java).use {
             val end = SystemClock.elapsedRealtime() + 40_000
             while (SystemClock.elapsedRealtime() < end && ConnectionHub.readySessions().none { "clip_media" in it.peerCaps }) Thread.sleep(500)

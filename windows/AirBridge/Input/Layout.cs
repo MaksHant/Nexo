@@ -64,7 +64,7 @@ namespace AirBridge.Input
         public static event Action? Changed;
 
         public static string FilePath => Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "AirBridge", "layout.json");
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Nexo", "layout.json");
 
         private static readonly JsonSerializerOptions Json = new()
         {

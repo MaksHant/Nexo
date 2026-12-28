@@ -125,7 +125,7 @@ nonisolated final class WakeLink: NSObject, CBPeripheralManagerDelegate, @unchec
     }
 
     func peripheralManager(_ p: CBPeripheralManager, didAdd service: CBService, error: Error?) {
-        if let error { NSLog("[AirBridge] wake link: %@", error.localizedDescription); return }
+        if let error { NSLog("[Nexo] wake link: %@", error.localizedDescription); return }
         p.startAdvertising([CBAdvertisementDataServiceUUIDsKey: [Self.service]])
     }
 
@@ -138,7 +138,7 @@ nonisolated final class WakeLink: NSObject, CBPeripheralManagerDelegate, @unchec
 
     func peripheralManager(_ p: CBPeripheralManager, central: CBCentral, didSubscribeTo c: CBCharacteristic) {
         listening[central.identifier] = central
-        NSLog("[AirBridge] wake link: an iPhone is listening")
+        NSLog("[Nexo] wake link: an iPhone is listening")
         // Something was copied while it was out of range.
         if let id = phones[central.identifier], clip[id] != nil || files[id] != nil { ring(id) }
     }

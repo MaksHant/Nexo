@@ -13,7 +13,7 @@ import androidx.compose.ui.unit.sp
  */
 private val Sans = FontFamily.Default
 
-// Whole words only (no hyphenation: it split names like "AirBridge" across lines). Paragraph breaking keeps
+// Whole words only (no hyphenation: it split names like "Nexo" across lines). Paragraph breaking keeps
 // lines even; headings balance their lines. Screens never get narrower than 360 dp (see usableDensity),
 // so whole words always fit.
 private fun TextStyle.para() = copy(lineBreak = LineBreak.Paragraph, hyphens = Hyphens.None)

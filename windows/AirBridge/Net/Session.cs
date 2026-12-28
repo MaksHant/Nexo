@@ -649,7 +649,7 @@ namespace AirBridge.Net
             EnqueueJson(ok);
             Log.Info($"Paired with {PeerName} ({PeerId}) by {mode}");
             BecomeReady();
-            App.Notify("AirBridge", Words.T("Paired with {0}.", PeerName));
+            App.Notify("Nexo", Words.T("Paired with {0}.", PeerName));
         }
 
         private void ClientOnHello(string t, JsonObject o)

@@ -37,7 +37,7 @@ class QrCodeAnalyzer(
             val found = try { reader.read(img) } catch (_: RuntimeException) { return }
             if (BuildConfig.DEBUG && (frames % 60 == 1 || found.texts.isNotEmpty())) {
                 val now = SystemClock.elapsedRealtimeNanos()
-                Log.d("AirBridge.Qr", "frame $frames, ${img.width}x${img.height}, read in ${(now - t) / 1_000_000} ms, ${(now - since) / 1_000_000} ms since the first, codes ${found.texts.size}")
+                Log.d("Nexo.Qr", "frame $frames, ${img.width}x${img.height}, read in ${(now - t) / 1_000_000} ms, ${(now - since) / 1_000_000} ms since the first, codes ${found.texts.size}")
             }
             if (found.texts.isNotEmpty()) {
                 small = 0

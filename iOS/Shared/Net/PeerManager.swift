@@ -64,8 +64,8 @@ nonisolated final class PeerManager: @unchecked Sendable {
     private let snapLock = NSLock()
     private var snapshot: [PeerInfo] = []
 
-    private static let outboundKey = "AirBridgeOutboundPeers"
-    private static let lastAddressKey = "AirBridgeLastAddresses"
+    private static let outboundKey = "NexoOutboundPeers"
+    private static let lastAddressKey = "NexoLastAddresses"
     private static let maxPending = 32
     /// At most this many incoming confirm-mode prompts at once; more get `pair_fail locked`.
     static let maxIncomingPrompts = 3
@@ -361,7 +361,7 @@ nonisolated final class PeerManager: @unchecked Sendable {
 
     // MARK: Entries left by reinstalls
 
-    private static let dismissedKey = "AirBridge.staleDismissed"
+    private static let dismissedKey = "Nexo.staleDismissed"
 
     private func entries() -> [StaleDevices.Entry] {
         PeerStore.shared.all().map { StaleDevices.Entry(id: $0.id, name: $0.name, plat: $0.plat, hw: $0.hw) }

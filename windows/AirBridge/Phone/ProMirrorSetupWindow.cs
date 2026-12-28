@@ -100,7 +100,7 @@ namespace AirBridge.Phone
             if (_busy || _done) return;
             if (ProMirror.Adb == null)
             {
-                Show(Words.T("Pro mirroring uses adb (Android's debugging tool). Install Android SDK platform-tools, or let AirBridge download them from Google."), _error.Text);
+                Show(Words.T("Pro mirroring uses adb (Android's debugging tool). Install Android SDK platform-tools, or let Nexo download them from Google."), _error.Text);
                 return;
             }
             if (_pairing != null) return;

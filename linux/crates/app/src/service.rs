@@ -586,7 +586,7 @@ pub async fn run(hint: LinkHint, notify: impl Fn(Notice) + Send + Sync + 'static
                             let name = me.lock().unwrap().name.clone();
                             airweb = crate::airweb::Session::start(name, move || { let _ = tx.send(()); }).await;
                             if airweb.is_none() {
-                                notify(Notice::ConnectFailed { text: tr!("AirWeb couldn't start: ports 47650 to 47659 are all in use").into() });
+                                notify(Notice::ConnectFailed { text: tr!("Nexo Web couldn't start: ports 47650 to 47659 are all in use").into() });
                             }
                         }
                         let _ = aw_tx.send(());
@@ -594,7 +594,7 @@ pub async fn run(hint: LinkHint, notify: impl Fn(Notice) + Send + Sync + 'static
                     Some(Command::AirWebPick) => {
                         if let Some(s) = airweb.clone() {
                             tokio::spawn(async move {
-                                let paths = platform::files::pick(&tr!("Share with AirWeb")).await;
+                                let paths = platform::files::pick(&tr!("Share with Nexo Web")).await;
                                 if !paths.is_empty() {
                                     s.add(paths);
                                 }

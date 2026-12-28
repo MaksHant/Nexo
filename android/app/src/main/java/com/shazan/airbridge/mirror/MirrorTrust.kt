@@ -23,7 +23,7 @@ import org.json.JSONObject
  * AirBridge shows its own Allow / Not now question before every share instead (the system no longer asks).
  */
 object MirrorTrust {
-    private const val TAG = "AirBridgeMirrorTrust"
+    private const val TAG = "NexoMirrorTrust"
     const val CAP = "mirror_trust"
     private const val PREFS = "mirror_trust"
     private const val KEY_ON = "on"

@@ -8,8 +8,8 @@
     <string name="setup_turn_on_long">ॲक्सेसिबिलिटी सेटिंग्जमध्ये “%1$s” चालू करा, म्हणजे कर्सर दिसेल आणि तुमचे क्लिक या टीव्हीपर्यंत पोहोचतील.</string>
     <string name="setup_a11y_why">तुमच्या संगणकाला या टीव्हीवर पॉइंटर हलवू, क्लिक करू आणि टाइप करू देतो.</string>
     <string name="setup_a11y_skip">तुमचा संगणक या टीव्हीवर पॉइंटर हलवू, क्लिक किंवा टाइप करू शकणार नाही, त्यामुळे रिमोट कंट्रोल बंद राहील.</string>
-    <string name="setup_a11y_find">Android कदाचित तुम्हाला थेट तिथे नेणार नाही. दिसले नाही तर अगदी खाली “%1$s” (काही टीव्हीमध्ये “%2$s”) पर्यंत स्क्रोल करा आणि AirBridge शोधा.</string>
-    <string name="adv_sub">AirBridge ला बॅकग्राउंडमध्ये बंद करणाऱ्या टीव्हीसाठी सूचना</string>
+    <string name="setup_a11y_find">Android कदाचित तुम्हाला थेट तिथे नेणार नाही. दिसले नाही तर अगदी खाली “%1$s” (काही टीव्हीमध्ये “%2$s”) पर्यंत स्क्रोल करा आणि Nexo शोधा.</string>
+    <string name="adv_sub">Nexo ला बॅकग्राउंडमध्ये बंद करणाऱ्या टीव्हीसाठी सूचना</string>
     <string name="this_phone_lc">हा टीव्ही</string>
     <string name="accessibility_service_description">पेअर केलेल्या कॉंप्युटरला हा टीव्ही नियंत्रित करू देते: तुमचा माउस टीव्हीवर आल्यावर कर्सर दाखवते, क्लिक, ड्रॅग, स्क्रोल करते आणि सिस्टम क्रिया (होम, मागे, अलीकडील, आवाज, मीडिया) करते. ही सेवा तुमच्या स्क्रीनवरील मजकूर वाचू शकत नाही. कॉंप्युटरवरून टायपिंगसाठी वेगळी, पर्यायी “एअरब्रिज टायपिंग आणि क्लिपबोर्ड” सेवा वापरली जाते.</string>
     <string name="a11y_keepalive">सेवा सतत बंद होते? काही टीव्ही बॅकग्राउंड ॲप्स बंद करतात आणि मग Android त्यांच्या ॲक्सेसिबिलिटी सेवा बंद करते. तुमच्या टीव्हीमध्ये पर्याय असल्यास एअरब्रिजला बॅकग्राउंडमध्ये निर्बंधाशिवाय चालू द्या.</string>
@@ -19,9 +19,9 @@
     <string name="pm_ask_title">या टीव्हीची स्क्रीन %1$s वर दाखवायची?</string>
     <string name="mt_sub_on">तुमचे कॉम्प्युटर Android च्या प्रश्नाशिवाय लगेच या टीव्हीची स्क्रीन दाखवतात. चालू असेपर्यंत सूचना दिसते.</string>
     <string name="hub_turn_on_control">तुमचा कॉंप्युटर हा टीव्ही नियंत्रित करू शकेल यासाठी ॲक्सेसिबिलिटी सेटिंग्जमध्ये “%1$s” चालू करा</string>
-    <string name="files_empty_sub">या टीव्हीवर पाठवलेल्या फाइल्स इथे आणि डाउनलोडमधील AirBridge Transfers फोल्डरमध्ये येतात.</string>
+    <string name="files_empty_sub">या टीव्हीवर पाठवलेल्या फाइल्स इथे आणि डाउनलोडमधील Nexo Transfers फोल्डरमध्ये येतात.</string>
     <string name="files_delete_body">ती या टीव्हीमधून कायमची काढली जाईल.</string>
-    <string name="q_nearby_what">AirBridge ब्लूटूथ आणि Wi-Fi द्वारे तुमच्या जवळचा संगणक आणि फोन शोधते.</string>
+    <string name="q_nearby_what">Nexo ब्लूटूथ आणि Wi-Fi द्वारे तुमच्या जवळचा संगणक आणि फोन शोधते.</string>
     <string name="q_nearby_skip">जवळच्या फोनशी ब्लूटूथने जोडणे चालणार नाही.</string>
     <string name="pair_again">%1$s आता हा टीव्ही ओळखत नाही. पुन्हा पेअर करा.</string>
     <string name="same_code_phones">फोन आणि या टीव्हीवर एकच कोड दिसत असल्याची खात्री करा.</string>
@@ -40,7 +40,7 @@
     <string name="rename_phone">या टीव्हीचे नाव बदला</string>
     <string name="visible_nearby_sub">जवळच्या Android फोनना हा टीव्ही शोधू आणि पेअर करू देते</string>
     <string name="language_system">टीव्ही प्रमाणे</string>
-    <string name="connect_from_other">%1$s या टीव्हीशी जोडतो. तिथे AirBridge उघडून Connect दाबा.</string>
+    <string name="connect_from_other">%1$s या टीव्हीशी जोडतो. तिथे Nexo उघडून Connect दाबा.</string>
     <string name="lk_api">हा टीव्ही Wi-Fi Direct लिंकशी कनेक्ट होऊ शकत नाही (Android 10 किंवा नंतरचे आवश्यक)</string>
     <string name="tk_tap_field">टाइप करण्यासाठी टीव्हीवरील मजकूर फील्ड निवडा</string>
 </resources>

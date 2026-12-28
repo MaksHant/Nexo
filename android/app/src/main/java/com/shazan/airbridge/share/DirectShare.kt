@@ -51,7 +51,7 @@ object DirectShare {
             }
             wanted.forEachIndexed { rank, p -> ShortcutManagerCompat.pushDynamicShortcut(ctx, build(ctx, p, rank)) }
         } catch (e: Exception) {
-            Log.w("AirBridge", "Direct Share shortcuts update failed", e)
+            Log.w("Nexo", "Direct Share shortcuts update failed", e)
         }
     }
 

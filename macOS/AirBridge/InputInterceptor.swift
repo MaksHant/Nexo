@@ -6,7 +6,7 @@ import ApplicationServices
 /// the target-side injector with its control lease (Input/Injector.swift) and the screen-mirror source
 /// (Input/MirrorSource.swift). See docs/protocol.md §8 and §12.
 ///
-/// Status for the menu: `ControlStatus` posts `Notification.Name("AirBridgeControlStatus")` with
+/// Status for the menu: `ControlStatus` posts `Notification.Name("NexoControlStatus")` with
 /// `userInfo["text"]` (String, or NSNull when idle) on the main thread on every change.
 nonisolated final class InputInterceptor: @unchecked Sendable {
     static let shared = InputInterceptor()

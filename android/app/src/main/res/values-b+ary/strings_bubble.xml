@@ -2,7 +2,7 @@
 <!-- Made by tools/i18n/build.py from values-ar and i18n/android/ary.json: change those. -->
 <resources>
     <string name="bubble_locked">تم قفل موضع الفقاعة</string>
-    <string name="bubble_hidden">الفقاعة مخبية. رجعها من الإعدادات ديال AirBridge.</string>
+    <string name="bubble_hidden">الفقاعة مخبية. رجعها من الإعدادات ديال Nexo.</string>
     <string name="bubble_pending">الحافظة مازال ما تصيفطات. دق باش تصيفط.</string>
     <string name="bubble_send">إرسال الحافظة</string>
     <string name="bubble_control">التحكم في جهاز</string>

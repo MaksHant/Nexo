@@ -25,7 +25,7 @@ import android.view.KeyEvent
  * setting it directly.
  */
 object VolumeKeys {
-    private const val TAG = "AirBridgeVolume"
+    private const val TAG = "NexoVolume"
     private var dialog: Dialog? = null
 
     private val streams = intArrayOf(AudioManager.STREAM_MUSIC, AudioManager.STREAM_VOICE_CALL, AudioManager.STREAM_RING, AudioManager.STREAM_NOTIFICATION)

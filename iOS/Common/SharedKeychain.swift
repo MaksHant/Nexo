@@ -58,5 +58,5 @@ nonisolated enum SharedKeychain {
         }
     }
 
-    static let sharedGroupSuffix = "com.shazan.AirBridge.shared"
+    static let sharedGroupSuffix = "com.shazan.Nexo.shared"
 }

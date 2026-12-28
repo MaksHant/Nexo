@@ -22,7 +22,7 @@ namespace AirBridge.Net
     public sealed class FileTransferSession
     {
         public static readonly string SaveDirectory = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads", "AirBridge Transfers");
+            Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads", "Nexo Transfers");
 
         private readonly Session _session;
         private readonly PeerService _svc;

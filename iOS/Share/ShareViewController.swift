@@ -1,7 +1,7 @@
 import SwiftUI
 import UIKit
 
-/// "AirBridge" in the share sheet: pick a device and what you shared goes straight to it, without opening the app.
+/// "Nexo" in the share sheet: pick a device and what you shared goes straight to it, without opening the app.
 final class ShareViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -21,7 +21,7 @@ final class ShareViewController: UIViewController {
         Task {
             let payload = await ShareLoader.load(items)
             model.payload = payload
-            model.phase = payload == nil ? .failed(tr("There's nothing here AirBridge can send.")) : .choose
+            model.phase = payload == nil ? .failed(tr("There's nothing here Nexo can send.")) : .choose
         }
     }
 }
@@ -40,7 +40,7 @@ struct ShareView: View {
             }
             .padding(18)
             .background(PageBackground())
-            .navigationTitle(tr("Send with AirBridge"))
+            .navigationTitle(tr("Send with Nexo"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button(tr("Cancel")) { model.close() } }
@@ -56,7 +56,7 @@ struct ShareView: View {
         case .choose:
             if model.devices.isEmpty {
                 Card {
-                    Text(tr("No devices yet. Open AirBridge and pair your computer or phone first."))
+                    Text(tr("No devices yet. Open Nexo and pair your computer or phone first."))
                         .font(.system(size: 15)).foregroundStyle(Ink.secondary)
                 }
             }

@@ -85,7 +85,7 @@ fun TypingAccessibilityService.inspectBouncer(): Bouncer {
             .filter { it.centerY() in zero.top..zero.bottom && it.left >= zero.right - 4 && it != zero }
             .minByOrNull { it.left - zero.right }
         Bouncer(present, grid, digits, field, pkg, confirm)
-    } catch (t: Throwable) { Log.w("AirBridge.Unlock", "inspectBouncer", t); Bouncer(false) }
+    } catch (t: Throwable) { Log.w("Nexo.Unlock", "inspectBouncer", t); Bouncer(false) }
 }
 
 /** Password/PIN-as-text: put [text] into the editable credential field in front. Main thread. */
@@ -105,7 +105,7 @@ fun TypingAccessibilityService.typeCredential(text: String): Boolean {
             if (done) break
         }
         done
-    } catch (t: Throwable) { Log.w("AirBridge.Unlock", "typeCredential", t); false }
+    } catch (t: Throwable) { Log.w("Nexo.Unlock", "typeCredential", t); false }
 }
 
 /** Is an app-lock verify screen the front window right now? Authoritative live read (not event-timing), so system
@@ -147,7 +147,7 @@ fun TypingAccessibilityService.captureLocker(): String? {
             if (pad >= 8 || field || square) return p
         }
         null
-    } catch (t: Throwable) { Log.w("AirBridge.Unlock", "captureLocker", t); null }
+    } catch (t: Throwable) { Log.w("Nexo.Unlock", "captureLocker", t); null }
 }
 
 /** Click a visible button whose text matches one of [texts] (lower-cased, contains). For the app-lock "Use password"
@@ -167,7 +167,7 @@ fun TypingAccessibilityService.clickByText(texts: List<String>): String? {
             if (hit != null) break
         }
         hit
-    } catch (t: Throwable) { Log.w("AirBridge.Unlock", "clickByText", t); null }
+    } catch (t: Throwable) { Log.w("Nexo.Unlock", "clickByText", t); null }
 }
 
 /** Depth-first walk, giving each node and its on-screen bounds to [visit]. */

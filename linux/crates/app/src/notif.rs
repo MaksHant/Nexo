@@ -248,7 +248,7 @@ pub async fn run(sessions: Sessions, notify: Arc<dyn Fn(Notice) + Send + Sync>, 
                             }
                             Some("call_result") => {
                                 if let Some(text) = call::failure(&msg) {
-                                    crate::xfer::desktop_notice("AirBridge", &text);
+                                    crate::xfer::desktop_notice("Nexo", &text);
                                 }
                                 continue;
                             }
@@ -358,7 +358,7 @@ pub async fn run(sessions: Sessions, notify: Arc<dyn Fn(Notice) + Send + Sync>, 
                                         }
                                     }
                                 }
-                                Change::Failed { op, reason } => crate::xfer::desktop_notice("AirBridge", &notif::failure_text(&op, &reason)),
+                                Change::Failed { op, reason } => crate::xfer::desktop_notice("Nexo", &notif::failure_text(&op, &reason)),
                             }
                         }
                         publish(&phones, &names);

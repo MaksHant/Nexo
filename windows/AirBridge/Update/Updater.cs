@@ -22,7 +22,7 @@ namespace AirBridge.Update
 
         /// <summary>This fork's own catalogue: its builds carry changes the upstream app does not have, so an update must
         /// come from here (and UpdateList.Newer refuses anything that points at the upstream repository).</summary>
-        private const string Home = "https://raw.githubusercontent.com/MaksHant/AirBridge/updates/";
+        private const string Home = "https://raw.githubusercontent.com/MaksHant/Nexo/updates/";
         private static readonly string Folder = Path.Combine(Log.Dir, "Update");
         private static readonly HttpClient Http = new() { Timeout = Timeout.InfiniteTimeSpan };
         private static Timer? _daily;
@@ -38,7 +38,7 @@ namespace AirBridge.Update
 
         public static void Start()
         {
-            Http.DefaultRequestHeaders.UserAgent.ParseAdd("AirBridge");
+            Http.DefaultRequestHeaders.UserAgent.ParseAdd("Nexo");
             try { if (Directory.Exists(Folder)) Directory.Delete(Folder, true); } catch { } // the one that was just installed
             if (!Install.IsInstalled && Environment.GetEnvironmentVariable("AIRBRIDGE_UPDATE_URL") == null) return; // a build from source, the zip: nothing to put in place
             _daily = new Timer(_ => _ = Look(), null, TimeSpan.FromSeconds(8), TimeSpan.FromHours(24));
@@ -56,11 +56,11 @@ namespace AirBridge.Update
                 // taken as it is, one signed with anything but the release key is not.
                 string signature = "";
                 try { signature = await Http.GetStringAsync(From + "updates.json.sig", limit.Token).ConfigureAwait(false); } catch { }
-                if (!UpdateList.Genuine(list, signature)) { Log.Warn("update: the list of versions is not signed by AirBridge, ignored"); return; }
+                if (!UpdateList.Genuine(list, signature)) { Log.Warn("update: the list of versions is not signed by Nexo, ignored"); return; }
                 if (UpdateList.Newer(list, System, Protocol.AppVersion) is not { } r) return;
                 Log.Info($"update: {r.Version} is there");
                 Set(new(Phase.Ready, r));
-                App.Notify(Words.T("AirBridge {0} is ready", r.Version), Words.T("Open AirBridge to update. It takes a moment."));
+                App.Notify(Words.T("Nexo {0} is ready", r.Version), Words.T("Open Nexo to update. It takes a moment."));
             }
             catch (Exception ex) { Log.Info("update: no answer: " + ex.GetType().Name); }
         }
@@ -72,7 +72,7 @@ namespace AirBridge.Update
         {
             if (Now.Release is not { } r || Now.Phase is Phase.Loading or Phase.Installing) return;
             var stop = _stop = new CancellationTokenSource();
-            string file = Path.Combine(Folder, "AirBridge.exe"), part = file + ".part";
+            string file = Path.Combine(Folder, "Nexo.exe"), part = file + ".part";
             try
             {
                 Directory.CreateDirectory(Folder);

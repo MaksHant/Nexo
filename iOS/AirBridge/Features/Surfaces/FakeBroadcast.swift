@@ -13,9 +13,9 @@ enum FakeBroadcast {
     private static var timer: DispatchSourceTimer?
 
     static func runIfAsked() -> Bool {
-        guard let mode = UserDefaults.standard.string(forKey: "AirBridgeFakeBroadcast"),
+        guard let mode = UserDefaults.standard.string(forKey: "NexoFakeBroadcast"),
               let p = PeerStore.shared.all().first(where: { $0.plat != "android" }) else { return false }
-        let s = ScreenSource { NSLog("AirBridge fake broadcast ended: \($0)") }
+        let s = ScreenSource { NSLog("Nexo fake broadcast ended: \($0)") }
         source = s
         // What the other side will see: the sent frames, decoded again, the 60th saved as a picture.
         nonisolated(unsafe) var seen = 0
@@ -24,7 +24,7 @@ enum FakeBroadcast {
             guard seen == 60 else { return }
             let url = FileManager.default.temporaryDirectory.appendingPathComponent("sent-\(mode).png")
             try? CIContext().writePNGRepresentation(of: CIImage(cvPixelBuffer: image), to: url, format: .RGBA8, colorSpace: CGColorSpaceCreateDeviceRGB())
-            NSLog("AirBridge fake broadcast saved \(url.path)")
+            NSLog("Nexo fake broadcast saved \(url.path)")
         }
         nonisolated(unsafe) let d = dec
         ScreenSource.tap = { _ = d.decode($0.annexB, ptsUs: $0.ptsUs, keyframe: $0.keyframe) }

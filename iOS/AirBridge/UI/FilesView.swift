@@ -26,7 +26,7 @@ struct FilesView: View {
                         Eyebrow(text: tr("Received"))
                         if model.received.isEmpty {
                             Card {
-                                Text(tr("Files sent to this iPhone land here and in the Files app under On My iPhone › AirBridge."))
+                                Text(tr("Files sent to this iPhone land here and in the Files app under On My iPhone › Nexo."))
                                     .font(.system(size: 14)).foregroundStyle(Ink.secondary)
                             }
                         }
@@ -93,7 +93,7 @@ struct FilesView: View {
         let video = ["mov", "mp4", "m4v"].contains(url.pathExtension.lowercased())
         PHPhotoLibrary.requestAuthorization(for: .addOnly) { status in
             guard status == .authorized || status == .limited else {
-                Task { @MainActor in AppModel.shared.notice(tr("Allow AirBridge to add photos in Settings")) }
+                Task { @MainActor in AppModel.shared.notice(tr("Allow Nexo to add photos in Settings")) }
                 return
             }
             PHPhotoLibrary.shared().performChanges({

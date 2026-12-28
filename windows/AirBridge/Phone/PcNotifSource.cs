@@ -217,8 +217,8 @@ namespace AirBridge.Phone
         {
             var aumid = n.AppInfo?.AppUserModelId ?? "";
             if (OwnFamily != null && aumid.StartsWith(OwnFamily, StringComparison.OrdinalIgnoreCase)) return true;
-            return aumid.Contains("AirBridge", StringComparison.OrdinalIgnoreCase)
-                || string.Equals(n.AppInfo?.DisplayInfo?.DisplayName, "AirBridge", StringComparison.OrdinalIgnoreCase);
+            return aumid.Contains("Nexo", StringComparison.OrdinalIgnoreCase)
+                || string.Equals(n.AppInfo?.DisplayInfo?.DisplayName, "Nexo", StringComparison.OrdinalIgnoreCase);
         }
 
         private static readonly string? OwnFamily = ((Func<string?>)(() =>

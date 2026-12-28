@@ -46,7 +46,7 @@ object AppLanguage {
     /** A spoken Arabic and the language Android falls back to for what it has nothing in that one for: Modern Standard Arabic. */
     private val fallback = mapOf("arz" to "ar", "apc" to "ar", "ary" to "ar", "afb" to "ar", "acm" to "ar")
 
-    private const val PREFS = "AirBridgePrefs"
+    private const val PREFS = "NexoPrefs"
     private const val KEY = "APP_LANGUAGE"
 
     /** The chosen tag, or "" for the phone's own language. */

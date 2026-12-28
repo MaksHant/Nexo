@@ -266,7 +266,7 @@ import SwiftUI
         p.isReleasedWhenClosed = false
         p.isMovable = false
         p.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .stationary, .ignoresCycle, .transient]
-        p.setAccessibilityLabel("AirBridge drop dock")
+        p.setAccessibilityLabel("Nexo drop dock")
         panel = p
         self.host = host
         return p
@@ -447,7 +447,7 @@ import SwiftUI
             return
         }
         let dir = FileManager.default.temporaryDirectory
-            .appendingPathComponent("AirBridge Drops", isDirectory: true)
+            .appendingPathComponent("Nexo Drops", isDirectory: true)
             .appendingPathComponent(UUID().uuidString, isDirectory: true)
         do { try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true) } catch {
             done([], []); return

@@ -23,7 +23,7 @@ namespace AirBridge.Net
     public sealed class ScreenTimeTracker : IDisposable
     {
         private static readonly TimeSpan IdleLimit = TimeSpan.FromMinutes(5);
-        private static readonly string FilePath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "AirBridge", "screentime.json");
+        private static readonly string FilePath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Nexo", "screentime.json");
 
         private readonly Func<IReadOnlyList<PeerInfo>> _peers;
         private readonly Func<string, JsonObject, bool> _send;

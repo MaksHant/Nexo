@@ -54,7 +54,7 @@ struct PairSheet: View {
             .aspectRatio(1, contentMode: .fit)
             .clipShape(RoundedRectangle(cornerRadius: Ink.radius, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: Ink.radius, style: .continuous).strokeBorder(Ink.hairline, lineWidth: 1))
-            Text(tr("On your computer, open AirBridge and choose Add a device to show its code."))
+            Text(tr("On your computer, open Nexo and choose Add a device to show its code."))
                 .font(.system(size: 14)).foregroundStyle(Ink.secondary).multilineTextAlignment(.center)
             HStack {
                 TextField(tr("or paste the airbridge:// link"), text: $link)
@@ -65,7 +65,7 @@ struct PairSheet: View {
                         PeerManager.shared.pair(link: url)
                         dismiss()
                     } else {
-                        model.notice(tr("That isn't an AirBridge pairing link"))
+                        model.notice(tr("That isn't an Nexo pairing link"))
                     }
                 }
                 .disabled(link.isEmpty)
@@ -75,14 +75,14 @@ struct PairSheet: View {
         }
     }
 
-    /// The camera is asked for only after the user chose to scan and read why: a sudden "AirBridge would like to access
+    /// The camera is asked for only after the user chose to scan and read why: a sudden "Nexo would like to access
     /// the camera" with no context looks alarming.
     private var cameraGate: some View {
         VStack(spacing: 14) {
             Image(systemName: "qrcode.viewfinder").font(.system(size: 40, weight: .ultraLight)).foregroundStyle(Ink.text)
             Text(camera == .denied || camera == .restricted
-                 ? tr("The camera is off for AirBridge. Turn it on in Settings to scan, or pair under Nearby instead.")
-                 : tr("AirBridge uses the camera only to read the pairing code on your computer's screen. Nothing is recorded or saved."))
+                 ? tr("The camera is off for Nexo. Turn it on in Settings to scan, or pair under Nearby instead.")
+                 : tr("Nexo uses the camera only to read the pairing code on your computer's screen. Nothing is recorded or saved."))
                 .font(.system(size: 14)).foregroundStyle(Ink.secondary).multilineTextAlignment(.center)
             if camera == .denied || camera == .restricted {
                 Button(tr("Open Settings")) {
@@ -109,7 +109,7 @@ struct PairSheet: View {
                 Card {
                     HStack(spacing: 12) {
                         ProgressView().tint(Ink.secondary)
-                        Text(tr("Looking for devices running AirBridge on this network…")).font(.system(size: 14)).foregroundStyle(Ink.secondary)
+                        Text(tr("Looking for devices running Nexo on this network…")).font(.system(size: 14)).foregroundStyle(Ink.secondary)
                     }
                 }
             }
@@ -141,7 +141,7 @@ struct PairSheet: View {
                 .textInputAutocapitalization(.never).autocorrectionDisabled()
                 .padding(14)
                 .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-            Text(tr("For networks that hide devices from each other. The other device shows its address in AirBridge's settings."))
+            Text(tr("For networks that hide devices from each other. The other device shows its address in Nexo's settings."))
                 .font(.system(size: 13)).foregroundStyle(Ink.tertiary)
             Button(tr("Connect")) {
                 let parts = address.trimmingCharacters(in: .whitespaces).split(separator: ":")

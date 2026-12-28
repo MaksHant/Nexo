@@ -526,7 +526,7 @@ final class MirrorWindow: NSWindow {
                 self.model.flash(tr("Keyboard given back to this Mac. Click the screen to capture it again."))
             }
             if started { model.flash(tr("Every key goes to {0}. Press esc three times to leave full screen.", peer.name)) }
-            else { model.flash(tr("Allow AirBridge in System Settings › Privacy & Security › Accessibility to capture the keyboard."), seconds: 6) }
+            else { model.flash(tr("Allow Nexo in System Settings › Privacy & Security › Accessibility to capture the keyboard."), seconds: 6) }
         } else if !want, cap.active {
             cap.stop()
             root.screen.releaseComputerKeys()
@@ -987,7 +987,7 @@ struct MirrorOverlay: View {
         if let h = model.hint { return h }
         if model.state.phase == .streaming, model.state.hasPicture, !model.state.control, !model.state.locked {
             // iOS takes no input from other devices, so there is nothing to turn on.
-            return model.viewOnly ? nil : tr("Turn on AirBridge Universal Control on the phone to control it")
+            return model.viewOnly ? nil : tr("Turn on Nexo Universal Control on the phone to control it")
         }
         return nil
     }

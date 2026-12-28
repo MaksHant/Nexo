@@ -44,7 +44,7 @@ object NotifBlocks {
 
     // ---- stored in the app's preferences
 
-    private const val PREFS = "AirBridgePrefs"
+    private const val PREFS = "NexoPrefs"
     private const val KEY = "NOTIF_BLOCKS"
     private val _flow = MutableStateFlow<List<Block>>(emptyList())
     val flow: StateFlow<List<Block>> = _flow

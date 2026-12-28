@@ -20,7 +20,7 @@ import com.shazan.airbridge.phone.notifications.NotifWire
  * while calls are on. Runs on [PhoneRelay.worker].
  */
 object PhonePresence {
-    private const val TAG = "AirBridge.Presence"
+    private const val TAG = "Nexo.Presence"
     private val tracker = PresenceTracker { SystemClock.elapsedRealtime() }
     private var receiver: BroadcastReceiver? = null
     private lateinit var app: Context

@@ -123,7 +123,7 @@ namespace AirBridge.Net
             if (!_server.Start())
             {
                 Log.Error("All ports 47632-47641 are busy; retrying every 30 s");
-                App.Notify("AirBridge", Words.T("Could not open a network port (47632-47641 busy). Retrying…"));
+                App.Notify("Nexo", Words.T("Could not open a network port (47632-47641 busy). Retrying…"));
                 _serverRetry = new Timer(_ => RetryServer(), null, TimeSpan.FromSeconds(30), TimeSpan.FromSeconds(30));
             }
             Discovery.Start(_server.IsListening ? _server.Port : 0);
@@ -309,7 +309,7 @@ namespace AirBridge.Net
                 RemovePairing(e.Id);
                 Log.Info($"Paired entry {e.Id} is an earlier install of {s.PeerName}: removed");
             }
-            if (gone.Count > 0) App.Notify("AirBridge", Words.T("{0} was reinstalled: its old entry was replaced.", s.PeerName));
+            if (gone.Count > 0) App.Notify("Nexo", Words.T("{0} was reinstalled: its old entry was replaced.", s.PeerName));
             var me = new StaleDevices.Entry(id, s.PeerName, s.PeerPlat, hw);
             var maybe = StaleDevices.Candidates(me, StoredEntries(), connected, LoadDismissed());
             _staleOffer = maybe.Count == 0 ? null : new StaleOffer(s.PeerName, maybe.Select(e => e.Id).ToList());
@@ -403,7 +403,7 @@ namespace AirBridge.Net
             if (s.PeerId == null) return;
             _client.StopLoop(s.PeerId);
             RemovePairing(s.PeerId);
-            App.Notify("AirBridge", Words.T("{0} removed this PC from its paired devices.", s.PeerName));
+            App.Notify("Nexo", Words.T("{0} removed this PC from its paired devices.", s.PeerName));
         }
 
         internal void OnPeerRenamed(Session s)
@@ -416,7 +416,7 @@ namespace AirBridge.Net
         {
             _client.StopLoop(peerId);
             RemovePairing(peerId);
-            App.Notify("AirBridge", message);
+            App.Notify("Nexo", message);
         }
 
         /// <summary>Host: a confirm pairing needs the local user's decision (§3.3). Any thread.</summary>
@@ -595,7 +595,7 @@ namespace AirBridge.Net
                     if (await _client.DialOnceAsync(peerId, ResolveEndpoints(peerId, rec)).ConfigureAwait(false)) return;
                     await System.Threading.Tasks.Task.Delay(700).ConfigureAwait(false);
                 }
-                if (!HasReadySession(peerId)) App.Notify("AirBridge", Words.T("Couldn't reach {0}. Open AirBridge on it and tap Connect there.", rec.Name));
+                if (!HasReadySession(peerId)) App.Notify("Nexo", Words.T("Couldn't reach {0}. Open Nexo on it and tap Connect there.", rec.Name));
             });
         }
 
@@ -649,7 +649,7 @@ namespace AirBridge.Net
             "locked" => Words.T("Too many attempts. Wait a minute and try again."),
             "not_pairing" => Words.T("The other device is not accepting pairings right now."),
             "unreachable" => Words.T("Could not reach that device."),
-            "version" => Words.T("The other device runs an incompatible AirBridge version."),
+            "version" => Words.T("The other device runs an incompatible Nexo version."),
             "wrong_peer" => Words.T("A different device answered at that address."),
             "timeout" => Words.T("The other device did not answer in time."),
             "bad_hello" => Words.T("The other device sent an invalid handshake (is it up to date?)."),

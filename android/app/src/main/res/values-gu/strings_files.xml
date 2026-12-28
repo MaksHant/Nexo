@@ -3,7 +3,7 @@
     <string name="files">ફાઇલો</string>
     <string name="files_received">મળેલી</string>
     <string name="files_empty">હજી કોઈ ફાઇલ નથી</string>
-    <string name="files_empty_sub">આ ફોન પર મોકલેલી ફાઇલો અહીં અને ડાઉનલોડના AirBridge Transfers ફોલ્ડરમાં આવે છે.</string>
+    <string name="files_empty_sub">આ ફોન પર મોકલેલી ફાઇલો અહીં અને ડાઉનલોડના Nexo Transfers ફોલ્ડરમાં આવે છે.</string>
     <string name="files_from">%1$s તરફથી</string>
     <string name="files_more">%1$s માટે વધુ વિકલ્પો</string>
     <string name="files_share">શેર કરો</string>

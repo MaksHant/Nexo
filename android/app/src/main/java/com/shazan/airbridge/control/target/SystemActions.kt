@@ -55,7 +55,7 @@ class SystemActions(private val host: TargetController) {
                 "paste" -> host.keys.paste()
             }
         } catch (t: Throwable) {
-            Log.w("AirBridgeActions", "action $name failed", t)
+            Log.w("NexoActions", "action $name failed", t)
         }
     }
 
@@ -82,7 +82,7 @@ class SystemActions(private val host: TargetController) {
                 VolumeKeys.press(svc, key)
                 host.main.postDelayed({
                     if (VolumeKeys.snapshot(am) == before) {
-                        Log.w("AirBridgeVolume", "volume key changed nothing; setting it directly")
+                        Log.w("NexoVolume", "volume key changed nothing; setting it directly")
                         volumeDirect(am, direction, SystemClock.uptimeMillis())
                     }
                 }, 250)

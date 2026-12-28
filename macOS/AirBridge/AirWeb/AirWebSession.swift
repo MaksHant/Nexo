@@ -81,7 +81,7 @@ import UniformTypeIdentifiers
         // The other device loses the page if this Mac sleeps; keep it awake while AirWeb is open.
         if activity == nil {
             activity = ProcessInfo.processInfo.beginActivity(
-                options: [.userInitiated, .idleSystemSleepDisabled], reason: tr("AirWeb is sharing files"))
+                options: [.userInitiated, .idleSystemSleepDisabled], reason: tr("Nexo Web is sharing files"))
         }
         let dest = TransferService.destination
         DispatchQueue.global(qos: .utility).async { AirWebUpload.purgeLeftovers(in: dest) }
@@ -293,7 +293,7 @@ nonisolated final class AirWebBridge: AirWebHost, @unchecked Sendable {
     /// Read once from the app bundle.
     private static let pageText: String = {
         guard let url = Bundle.main.url(forResource: "airweb", withExtension: "html"),
-              let s = try? String(contentsOf: url, encoding: .utf8) else { return "<!doctype html><title>AirWeb</title>" }
+              let s = try? String(contentsOf: url, encoding: .utf8) else { return "<!doctype html><title>Nexo Web</title>" }
         return s
     }()
 

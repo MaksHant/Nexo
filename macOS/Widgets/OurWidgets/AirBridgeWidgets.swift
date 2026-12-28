@@ -389,7 +389,7 @@ private struct EmptyStateView: View {
         VStack(alignment: .leading, spacing: 6) {
             Image(systemName: "hourglass").font(compact ? .title3 : .title2).foregroundStyle(lineColor)
             Text(tr("No screen time yet")).font(compact ? .callout.weight(.semibold) : .headline)
-            Text(tr("Connect your phone or PC with AirBridge and it shows up here."))
+            Text(tr("Connect your phone or PC with Nexo and it shows up here."))
                 .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
         }

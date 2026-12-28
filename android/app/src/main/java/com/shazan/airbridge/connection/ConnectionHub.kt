@@ -98,7 +98,7 @@ data class TransferUi(
  * Discovery/dialing are only active between [start] and [stop] (the foreground service lifetime).
  */
 object ConnectionHub : PeerBus.Transport {
-    private const val TAG = "AirBridge.ConnectionHub"
+    private const val TAG = "Nexo.ConnectionHub"
 
     lateinit var app: Context
         private set

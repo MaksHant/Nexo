@@ -84,7 +84,7 @@ namespace AirBridge.Input
         {
             if (_thread != null) return;
             Layout.Changed += OnLayoutChanged;
-            _thread = new Thread(Run) { IsBackground = true, Name = "AirBridge input target", Priority = ThreadPriority.AboveNormal };
+            _thread = new Thread(Run) { IsBackground = true, Name = "Nexo input target", Priority = ThreadPriority.AboveNormal };
             _thread.Start();
         }
 

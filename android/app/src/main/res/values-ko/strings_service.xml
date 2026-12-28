@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="svc_waiting">기기를 기다리는 중</string>
-    <string name="svc_open_to_pair">페어링하려면 AirBridge를 여세요</string>
+    <string name="svc_open_to_pair">페어링하려면 Nexo를 여세요</string>
     <plurals name="svc_not_connected">
         <item quantity="other">%1$s 연결 안 됨</item>
     </plurals>

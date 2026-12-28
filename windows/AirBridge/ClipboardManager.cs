@@ -45,7 +45,7 @@ namespace AirBridge
 
         public static List<ClipboardFilter> Filters { get; private set; } = new();
         private static readonly string SettingsPath = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "AirBridge", "filters.json");
+            Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Nexo", "filters.json");
 
         public ClipboardManager() => LoadFilters();
 
@@ -121,7 +121,7 @@ namespace AirBridge
 
         /// <summary>The mark on everything AirBridge puts on the clipboard for another device (docs/protocol.md 5 "No relaying").
         /// It stays with the copy, so it doesn't matter how long it sits there or how often it is looked at.</summary>
-        private const string ReceivedFormat = "AirBridge.FromAnotherDevice";
+        private const string ReceivedFormat = "Nexo.FromAnotherDevice";
 
         private static void Put(Action<DataObject> fill)
         {

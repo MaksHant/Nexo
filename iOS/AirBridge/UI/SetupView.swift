@@ -5,7 +5,7 @@ import SwiftUI
 struct SetupView: View {
     @Environment(AppModel.self) private var model
     /// Test hook: `-AirBridgeSetupStep <n>` opens the guide on that page.
-    @State private var step = UserDefaults.standard.integer(forKey: "AirBridgeSetupStep")
+    @State private var step = UserDefaults.standard.integer(forKey: "NexoSetupStep")
     @State private var name = ""
     @State private var pairing = false
 
@@ -41,7 +41,7 @@ struct SetupView: View {
     // MARK: Pages
 
     private var welcome: some View {
-        page(symbol: "point.3.connected.trianglepath.dotted", title: tr("AirBridge on your iPhone"),
+        page(symbol: "point.3.connected.trianglepath.dotted", title: tr("Nexo on your iPhone"),
              text: tr("Send your clipboard, photos and files to your Mac, Windows PC, Linux computer and Android phone, and see their notifications and calls here. Everything stays on your network, encrypted end to end.")) {
             Button(tr("Get started")) { step = 1 }.buttonStyle(PillButtonStyle())
         }
@@ -65,7 +65,7 @@ struct SetupView: View {
 
     private var network: some View {
         page(symbol: "wifi", title: tr("Find your devices"),
-             text: tr("AirBridge talks to your devices directly over this Wi-Fi, never through a server. iOS will ask to let AirBridge find devices on your local network: choose Allow.")) {
+             text: tr("Nexo talks to your devices directly over this Wi-Fi, never through a server. iOS will ask to let Nexo find devices on your local network: choose Allow.")) {
             Button(tr("Continue")) {
                 Start.network()
                 step = 3
@@ -92,7 +92,7 @@ struct SetupView: View {
 
     private var clipboard: some View {
         page(symbol: "doc.on.clipboard", title: tr("Clipboard without questions"),
-             text: tr("AirBridge sends what you copied when you open it. iOS asks \"Allow Paste?\" every time unless you allow it once:\n\n1. Tap Try it below and choose Allow Paste.\n2. Tap Open Settings, then Paste from Other Apps › Allow.")) {
+             text: tr("Nexo sends what you copied when you open it. iOS asks \"Allow Paste?\" every time unless you allow it once:\n\n1. Tap Try it below and choose Allow Paste.\n2. Tap Open Settings, then Paste from Other Apps › Allow.")) {
             VStack(spacing: 10) {
                 Button(tr("Try it")) { _ = UIPasteboard.general.string }.buttonStyle(PillButtonStyle(filled: false))
                 Button(tr("Open Settings")) {
@@ -120,7 +120,7 @@ struct SetupView: View {
 
     private var reach: some View {
         page(symbol: "dot.radiowaves.left.and.right", title: tr("Stay reachable"),
-             text: tr("iOS pauses AirBridge when you leave it. With Bluetooth, your computers can wake it for a few seconds when something is waiting: what you copied, a new notification, a file.\n\nOnly a tiny signal goes over Bluetooth. Everything else stays on your Wi-Fi.")) {
+             text: tr("iOS pauses Nexo when you leave it. With Bluetooth, your computers can wake it for a few seconds when something is waiting: what you copied, a new notification, a file.\n\nOnly a tiny signal goes over Bluetooth. Everything else stays on your Wi-Fi.")) {
             VStack(spacing: 10) {
                 Button(tr("Turn on")) {
                     UserDefaults.standard.set(true, forKey: WakeLink.key)
@@ -135,7 +135,7 @@ struct SetupView: View {
 
     private var pair: some View {
         page(symbol: "qrcode.viewfinder", title: tr("Pair a device"),
-             text: tr("Open AirBridge on your computer or Android phone. Scan its pairing code, or pick it from the devices nearby.")) {
+             text: tr("Open Nexo on your computer or Android phone. Scan its pairing code, or pick it from the devices nearby.")) {
             VStack(spacing: 10) {
                 if !model.devices.isEmpty {
                     Card(padding: 12) {

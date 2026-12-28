@@ -10,7 +10,7 @@ import com.shazan.airbridge.connection.session.Session
 import com.shazan.airbridge.ui.common.toast
 
 /**
- * "Send to AirBridge" in the text selection menu: long-press a text, pick this entry, and the selected
+ * "Send to Nexo" in the text selection menu: long-press a text, pick this entry, and the selected
  * text goes to the connected devices - the same push a tap on the bubble does, without touching the
  * clipboard. The selection is handed back unchanged, so nothing in the app it came from changes.
  *

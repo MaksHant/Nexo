@@ -22,5 +22,5 @@
     <string name="chan_wifi">Wi-Fi</string>
     <string name="chan_relay">சேவையகம் வழியாக</string>
     <string name="chan_nearby">அருகில்</string>
-    <string name="send_to_airbridge">AirBridge-க்கு</string>
+    <string name="send_to_airbridge">Nexo-க்கு</string>
 </resources>

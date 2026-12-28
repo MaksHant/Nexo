@@ -19,7 +19,7 @@ import androidx.core.content.ContextCompat
  */
 class MirrorService : Service() {
     companion object {
-        private const val TAG = "AirBridgeMirrorSvc"
+        private const val TAG = "NexoMirrorSvc"
         private const val EXTRA_CODE = "code"
         private const val EXTRA_DATA = "data"
         private const val EXTRA_NAME = "name"

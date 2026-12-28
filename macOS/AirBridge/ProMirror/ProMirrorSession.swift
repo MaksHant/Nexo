@@ -171,7 +171,7 @@ nonisolated final class ProMirrorSession: PhoneMirrorBackend, @unchecked Sendabl
         let opts = Scrcpy.Options(scid: scid)
         let proc = ADB.spawn(ADB.startServer(serial, opts), onLine: { [weak self] line in
             guard let self else { return }
-            NSLog("[AirBridge] pro mirror server: %@", line)
+            NSLog("[Nexo] pro mirror server: %@", line)
             if let e = ADB.serverFailure(line) { self.queue.async { if self.serverError == nil { self.serverError = e } } }
         }, onExit: { [weak self] status in
             guard let self else { return }
@@ -240,7 +240,7 @@ nonisolated final class ProMirrorSession: PhoneMirrorBackend, @unchecked Sendabl
 
     private func startVideoThread(fd: Int32, gen: Int) {
         let t = Thread { [weak self] in self?.videoLoop(fd: fd, gen: gen) }
-        t.name = "AirBridge Pro mirror video"
+        t.name = "Nexo Pro mirror video"
         t.qualityOfService = .userInteractive
         t.start()
     }
@@ -323,7 +323,7 @@ nonisolated final class ProMirrorSession: PhoneMirrorBackend, @unchecked Sendabl
                 if parser.failed { break }
             }
         }
-        t.name = "AirBridge Pro mirror control"
+        t.name = "Nexo Pro mirror control"
         t.qualityOfService = .userInitiated
         t.start()
     }
@@ -353,7 +353,7 @@ nonisolated final class ProMirrorSession: PhoneMirrorBackend, @unchecked Sendabl
         active = false
         generation += 1
         teardown()
-        NSLog("[AirBridge] pro mirror: %@", e.message(phone: name))
+        NSLog("[Nexo] pro mirror: %@", e.message(phone: name))
         update { $0.phase = .stopped(e.message(phone: name)) }
         onFailure?(e, streamed)
     }

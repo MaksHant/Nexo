@@ -587,7 +587,7 @@ pub async fn run_setup(sessions: net::host::Sessions, notify: Arc<dyn Fn(Notice)
                 }
                 if missing {
                     let want = if v.can_download {
-                        tr!("Pro mirroring uses adb (Android's debugging tool). Install it from your distribution (the adb or android-tools package), or let AirBridge download Google's platform-tools.")
+                        tr!("Pro mirroring uses adb (Android's debugging tool). Install it from your distribution (the adb or android-tools package), or let Nexo download Google's platform-tools.")
                     } else {
                         tr!("Pro mirroring uses adb (Android's debugging tool). Install it from your distribution: the adb or android-tools package.")
                     };
@@ -634,7 +634,7 @@ pub async fn mirror_trust(peer: &str, ip: Option<IpAddr>, m: &Value) -> Value {
         a
     };
     if !(pkg == PKG || pkg.starts_with(&format!("{PKG}."))) || !matches!(op, "grant" | "revoke") {
-        return answer(false, Some("failed"), "Only AirBridge can be allowed.");
+        return answer(false, Some("failed"), "Only Nexo can be allowed.");
     }
     let serial = match connect(peer, ip).await {
         Ok(s) => s,

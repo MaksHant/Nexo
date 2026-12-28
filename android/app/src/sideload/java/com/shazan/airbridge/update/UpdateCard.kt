@@ -33,7 +33,7 @@ import com.shazan.airbridge.ui.theme.Dimens
 import com.shazan.airbridge.ui.theme.PrimaryButton
 import com.shazan.airbridge.ui.theme.SwitchRow
 
-/** "AirBridge 3.5 is ready", on top of the devices; nothing at all when there is nothing new. */
+/** "Nexo 3.5 is ready", on top of the devices; nothing at all when there is nothing new. */
 @Composable
 internal fun UpdateCard() {
     LaunchedEffect(Unit) { Updater.look() }

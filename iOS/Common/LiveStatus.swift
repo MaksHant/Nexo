@@ -17,16 +17,16 @@ nonisolated enum AppLink {
 /// Control Center, the Lock Screen's corner buttons and the Action Button. iOS lets only an app on the screen read the
 /// clipboard, so these open AirBridge, which sends and says so.
 struct OpenAndSendIntent: AppIntent {
-    static let title: LocalizedStringResource = "Send Clipboard with AirBridge"
-    static let description = IntentDescription("Opens AirBridge and sends what you copied to your devices.")
+    static let title: LocalizedStringResource = "Send Clipboard with Nexo"
+    static let description = IntentDescription("Opens Nexo and sends what you copied to your devices.")
     static let openAppWhenRun = true
     static let isDiscoverable = false
     @MainActor func perform() async throws -> some IntentResult { QuickAction.run(.send); return .result() }
 }
 
 struct OpenTrackpadIntent: AppIntent {
-    static let title: LocalizedStringResource = "AirBridge Trackpad"
-    static let description = IntentDescription("Opens AirBridge as a trackpad for your computer.")
+    static let title: LocalizedStringResource = "Nexo Trackpad"
+    static let description = IntentDescription("Opens Nexo as a trackpad for your computer.")
     static let openAppWhenRun = true
     @MainActor func perform() async throws -> some IntentResult { QuickAction.run(.trackpad); return .result() }
 }

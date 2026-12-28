@@ -448,7 +448,7 @@ namespace AirBridge.AirWeb
         }
 
         /// <summary>The page for a link that opens nothing. It says why ("gone", "short", "wait") in the visitor's language, and not whose PC this is.</summary>
-        private string StopPage(string why) => _host.Page().Replace("{{NAME}}", "AirWeb").Replace("data-stop=\"\"", $"data-stop=\"{why}\"");
+        private string StopPage(string why) => _host.Page().Replace("{{NAME}}", "Nexo Web").Replace("data-stop=\"\"", $"data-stop=\"{why}\"");
 
         private static async Task Html(Stream s, int code, string reason, string page, bool headOnly = false)
         {
@@ -470,7 +470,7 @@ namespace AirBridge.AirWeb
             switch (_short.Check(given))
             {
                 case AirWebShortLink.Outcome.Match:
-                    var body = Encoding.ASCII.GetBytes("Opening AirWeb…\n");
+                    var body = Encoding.ASCII.GetBytes("Opening Nexo Web…\n");
                     await Write(s, Http.Head(302, "Found", "text/plain; charset=utf-8", body.Length, $"Location: /?t={Token}\r\n"));
                     if (req.Method != "HEAD") await s.WriteAsync(body);
                     break;

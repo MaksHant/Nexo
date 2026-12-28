@@ -7,7 +7,7 @@
     <string name="aw_join_wifi">Wi-Fi 네트워크에 연결</string>
     <string name="aw_join_wifi_sub">이 휴대폰을 Wi-Fi에 연결하거나, 핫스팟을 켜고 다른 휴대폰을 거기에 연결하세요.</string>
     <string name="aw_wifi_settings">Wi-Fi 설정 열기</string>
-    <string name="aw_start_failed">AirWeb을 시작하지 못했어요</string>
+    <string name="aw_start_failed">Nexo Web을 시작하지 못했어요</string>
     <string name="aw_start_failed_sub">다른 앱이 네트워크 포트를 사용 중일 수 있어요. 다시 시도하세요.</string>
     <string name="aw_try_again">다시 시도</string>
     <string name="aw_files_to_send">이 휴대폰이 공유함</string>
@@ -25,7 +25,7 @@
     <string name="aw_copy_link">링크 복사</string>
     <string name="aw_instructions">다른 휴대폰에서 카메라로 이 코드를 스캔하고 링크를 여세요. 두 휴대폰이 같은 Wi-Fi에 있거나, 다른 휴대폰을 이 휴대폰의 핫스팟에 연결해야 해요.</string>
     <string name="aw_another_address">다른 주소 사용</string>
-    <string name="aw_qr_desc">AirWeb 링크 QR 코드</string>
+    <string name="aw_qr_desc">Nexo Web 링크 QR 코드</string>
     <string name="aw_no_app">이 파일을 열 수 있는 앱이 없어요</string>
     <string name="aw_add_files">파일 추가…</string>
     <string name="aw_connected_none">아직 연결된 사람 없음</string>

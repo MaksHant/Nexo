@@ -7,7 +7,7 @@ namespace AirBridge
     public static class Startup
     {
         private const string KeyPath = @"Software\Microsoft\Windows\CurrentVersion\Run";
-        private const string ValueName = "AirBridge";
+        private const string ValueName = "Nexo";
 
         public static bool Supported => !AirBridge.Net.Win32.IsPackaged && Environment.ProcessPath != null;
 

@@ -77,7 +77,7 @@ import kotlinx.coroutines.launch
 internal fun SettingsScreen(tab: Boolean, onBack: () -> Unit, onOpenLinkDebug: () -> Unit, onOpenSetup: () -> Unit, onOpenGuide: () -> Unit) {
     BackHandler(enabled = com.shazan.airbridge.ui.theme.LocalPageShown.current, onBack = onBack)
     val ctx = LocalContext.current
-    val prefs = remember { ctx.getSharedPreferences("AirBridgePrefs", Context.MODE_PRIVATE) }
+    val prefs = remember { ctx.getSharedPreferences("NexoPrefs", Context.MODE_PRIVATE) }
     val resumeTick = rememberResumeTick()
     val scope = rememberCoroutineScope()
     val myName by Identity.nameFlow.collectAsState()

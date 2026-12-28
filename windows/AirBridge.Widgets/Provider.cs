@@ -14,7 +14,7 @@ namespace AirBridge.Widgets
     {
         /// <summary>The COM class the identity package's widget extension names (tools/make_widgets_package.py).</summary>
         public static readonly Guid Clsid = new("5B1E3C7A-9D2F-4A6E-8B1C-AE4F2D7C9013");
-        public const string Batteries = "AirBridgeBatteries", ScreenTime = "AirBridgeScreenTime";
+        public const string Batteries = "NexoBatteries", ScreenTime = "NexoScreenTime";
 
         /// <summary>Set when no widget is pinned any more (the program can leave).</summary>
         public static readonly ManualResetEvent Done = new(false);
@@ -25,7 +25,7 @@ namespace AirBridge.Widgets
         private static FileSystemWatcher? _watch;
         private static System.Threading.Timer? _debounce;
 
-        public static string DataPath => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "AirBridge", "widgets.json");
+        public static string DataPath => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Nexo", "widgets.json");
 
         public Provider()
         {
@@ -51,15 +51,15 @@ namespace AirBridge.Widgets
 
         public void OnActionInvoked(WidgetActionInvokedArgs actionInvokedArgs)
         {
-            // "Open AirBridge": started again, AirBridge shows its window (or starts, when it isn't running). Through the
+            // "Open Nexo": started again, AirBridge shows its window (or starts, when it isn't running). Through the
             // shell, so it runs as itself and not under the widgets' package identity.
             if (actionInvokedArgs.Verb == "open")
             {
                 try
                 {
                     // Beside it (zip build), or in the package's AirBridge folder (installer build).
-                    string exe = Path.Combine(AppContext.BaseDirectory, "AirBridge.exe");
-                    if (!File.Exists(exe)) exe = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "AirBridge", "AirBridge.exe"));
+                    string exe = Path.Combine(AppContext.BaseDirectory, "Nexo.exe");
+                    if (!File.Exists(exe)) exe = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "Nexo", "Nexo.exe"));
                     if (File.Exists(exe)) System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(exe) { UseShellExecute = true });
                 }
                 catch { }

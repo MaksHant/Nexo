@@ -17,11 +17,11 @@ nonisolated enum CaptureStrength: Int, CaseIterable, Identifiable, Sendable {
 
 /// User-tunable capture settings, stored in UserDefaults (edited in DisplayArrangementView).
 nonisolated struct CaptureSettings: Sendable {
-    static let thresholdKey = "AirBridge.capture.threshold"
-    static let requireOptionKey = "AirBridge.capture.requireOption"
-    static func edgeKey(_ e: ScreenEdge) -> String { "AirBridge.capture.edge.\(e.rawValue)" }
+    static let thresholdKey = "Nexo.capture.threshold"
+    static let requireOptionKey = "Nexo.capture.requireOption"
+    static func edgeKey(_ e: ScreenEdge) -> String { "Nexo.capture.edge.\(e.rawValue)" }
     /// The colour of the glow on an edge ("#RRGGBB"); blue like the phone's accent unless the user picks another.
-    static let edgeColorKey = "AirBridge.capture.edgeColor"
+    static let edgeColorKey = "Nexo.capture.edgeColor"
     static let defaultEdgeColorHex = "#5B9DFF"
 
     static func hex(_ c: NSColor) -> String {

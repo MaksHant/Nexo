@@ -151,7 +151,7 @@ nonisolated final class DevicePowerSources: @unchecked Sendable {
 
     /// The same id for the same phone every time, so a reconnect is the same device to the widget.
     private static func identifier(_ peerId: String) -> String {
-        let b = Array(SHA256.hash(data: Data("AirBridge|\(peerId)".utf8)).prefix(16))
+        let b = Array(SHA256.hash(data: Data("Nexo|\(peerId)".utf8)).prefix(16))
         return UUID(uuid: (b[0], b[1], b[2], b[3], b[4], b[5], b[6], b[7], b[8], b[9], b[10], b[11], b[12], b[13], b[14], b[15])).uuidString
     }
 }

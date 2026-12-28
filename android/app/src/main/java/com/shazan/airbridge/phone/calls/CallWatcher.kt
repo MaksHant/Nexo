@@ -37,7 +37,7 @@ import java.util.concurrent.Executor
  * The caller's name, label and photo come from [CallerInfo]. Runs on [PhoneRelay.worker].
  */
 object CallWatcher {
-    private const val TAG = "AirBridge.Calls"
+    private const val TAG = "Nexo.Calls"
 
     /** The dialer's call notification as the listener saw it. */
     class CallNotif(val sbnKey: String, val notification: Notification, val kind: CallMachine.NotifKind, val title: String, val text: String)

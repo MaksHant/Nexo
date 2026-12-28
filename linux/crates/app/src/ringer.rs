@@ -66,7 +66,7 @@ fn play(p: &Player) -> Option<Child> {
         }
         Player::Canberra => {
             let mut c = Command::new("canberra-gtk-play");
-            c.args(["-i", "phone-incoming-call", "-d", "AirBridge call"]);
+            c.args(["-i", "phone-incoming-call", "-d", "Nexo call"]);
             c
         }
     };

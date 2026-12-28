@@ -36,8 +36,8 @@ import javax.net.SocketFactory
  * what a scanned QR code uses ([pairThroughRelay]) when the two devices are not on one network.
  */
 object Relay {
-    private const val TAG = "AirBridge.Relay"
-    private const val PREFS = "AirBridgePrefs"
+    private const val TAG = "Nexo.Relay"
+    private const val PREFS = "NexoPrefs"
     private const val KEY_ADDRESS = "relay_address"
     private const val DEFAULT_DATA_PORT = 9443
 

@@ -2,7 +2,7 @@
 <!-- Made by tools/i18n/build.py from values-ar and i18n/android/afb.json: change those. -->
 <resources>
     <string name="svc_waiting">في انتظار الأجهزة</string>
-    <string name="svc_open_to_pair">افتح AirBridge للإقران</string>
+    <string name="svc_open_to_pair">افتح Nexo للإقران</string>
     <plurals name="svc_not_connected">
         <item quantity="zero">%1$s غير متصل</item>
         <item quantity="one">%1$s غير متصل</item>

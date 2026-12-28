@@ -12,7 +12,7 @@
     <string name="noun_iphone">iPhone</string>
     <string name="noun_computer">컴퓨터</string>
     <string name="status_desc">상태: %1$s</string>
-    <string name="svc_core_name">AirBridge Universal Control</string>
-    <string name="svc_text_name">AirBridge 입력 및 클립보드</string>
+    <string name="svc_core_name">Nexo Universal Control</string>
+    <string name="svc_text_name">Nexo 입력 및 클립보드</string>
     <string name="tile_sync_clipboard">클립보드 동기화</string>
 </resources>

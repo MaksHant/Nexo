@@ -29,7 +29,7 @@ nonisolated enum ProMirrorError: Error, Equatable, Sendable {
         case .offline: return tr("{0} stopped answering. Toggle Wireless debugging off and on, then try again.", phone)
         case .serverMismatch: return tr("The mirroring helper on {0} is out of date. Try again to replace it.", phone)
         case .serverFailed(let d): return d.isEmpty ? tr("{0} couldn't start screen capture. Try again.", phone) : tr("{0} couldn't start screen capture ({1}). Try again.", phone, d)
-        case .adbMissing: return tr("This copy of AirBridge is missing its Pro mirroring tools. Reinstall AirBridge.")
+        case .adbMissing: return tr("This copy of Nexo is missing its Pro mirroring tools. Reinstall Nexo.")
         case .timeout: return tr("{0} took too long to answer. Check Wi-Fi, then try again.", phone)
         case .streamEnded: return tr("The connection to {0} ended. Try again.", phone)
         case .other(let d): return d
@@ -57,7 +57,7 @@ nonisolated enum ADB {
     static var supportDir: URL {
         let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
             ?? URL(fileURLWithPath: NSHomeDirectory()).appendingPathComponent("Library/Application Support")
-        return base.appendingPathComponent("AirBridge/ProMirror", isDirectory: true)
+        return base.appendingPathComponent("Nexo/ProMirror", isDirectory: true)
     }
 
     /// HOME for the adb subprocess; its key pair lives in `<home>/.android/adbkey{,.pub}`.

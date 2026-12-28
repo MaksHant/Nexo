@@ -39,7 +39,7 @@ struct ScreenTimeView: View {
         Card {
             VStack(alignment: .leading, spacing: 6) {
                 Text(tr("Nothing yet")).font(.system(size: 16, weight: .semibold)).foregroundStyle(Ink.text)
-                Text(tr("Connect a computer, or an Android phone with Screen Time turned on in AirBridge, and its numbers show here."))
+                Text(tr("Connect a computer, or an Android phone with Screen Time turned on in Nexo, and its numbers show here."))
                     .font(.system(size: 14)).foregroundStyle(Ink.secondary)
             }
         }

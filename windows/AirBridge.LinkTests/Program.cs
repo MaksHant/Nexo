@@ -62,8 +62,8 @@ internal static class Program
         // §6.4 log format.
         string line = LinkWire.FormatEvent("7", "go_started", ("peer", "abcdef12"), ("type", "wfd_legacy"), ("ms", 830L), ("ip", "192.168.137.1"),
                                            ("adapter", "Intel AX211"), ("drv", "23.60.1"), ("skip", null));
-        Check(line == "AirBridge.Link lid=7 peer=abcdef12 type=wfd_legacy ev=go_started ms=830 ip=192.168.137.1 adapter=\"Intel AX211\" drv=23.60.1", line);
-        Check(LinkWire.FormatEvent("7", "xfer", ("MBps", 18.4)) == "AirBridge.Link lid=7 ev=xfer MBps=18.4", "MBps format");
+        Check(line == "Nexo.Link lid=7 peer=abcdef12 type=wfd_legacy ev=go_started ms=830 ip=192.168.137.1 adapter=\"Intel AX211\" drv=23.60.1", line);
+        Check(LinkWire.FormatEvent("7", "xfer", ("MBps", 18.4)) == "Nexo.Link lid=7 ev=xfer MBps=18.4", "MBps format");
         Check(LinkWire.ChannelToMhz(36) == 5180 && LinkWire.ChannelToMhz(6) == 2437 && LinkWire.BandOf(5180) == "5", "channel map");
         var netsh = LinkWire.ParseNetshInterfaces("\r\nThere is 1 interface on the system:\r\n\r\n    Name                   : Wi-Fi\r\n    Description            : Intel(R) Wi-Fi 6E AX211 160MHz\r\n    State                  : connected\r\n    Band                   : 5 GHz\r\n    Channel                : 36\r\n");
         Check(netsh.Count == 1 && netsh[0]["channel"] == "36" && netsh[0]["band"] == "5 GHz", "netsh parse");

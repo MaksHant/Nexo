@@ -1,4 +1,4 @@
-//! Files between devices (protocol.md §6). Received files go to "AirBridge Transfers" in the Downloads folder, written
+//! Files between devices (protocol.md §6). Received files go to "Nexo Transfers" in the Downloads folder, written
 //! off the network loop; partial files are removed when a transfer stops. Sending streams each file in 512 KiB chunks,
 //! never more than the receiver's window ahead. The panel lists every transfer with its progress.
 

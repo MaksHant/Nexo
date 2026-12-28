@@ -8,7 +8,7 @@ nonisolated enum DragSend {
         guard !urls.isEmpty else { return }
         DispatchQueue.global(qos: .userInitiated).async {
             let temp = FileManager.default.temporaryDirectory
-                .appendingPathComponent("AirBridge-drag-\(UUID().uuidString)", isDirectory: true)
+                .appendingPathComponent("Nexo-drag-\(UUID().uuidString)", isDirectory: true)
             var out: [URL] = []
             var usedTemp = false
             for u in urls {

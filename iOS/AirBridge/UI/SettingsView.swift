@@ -19,7 +19,7 @@ struct SettingsView: View {
     @ObservedObject private var language = Language.shared
     @State private var clips = 0
     /// Test hook: `-AirBridgeLanguage <search>` opens Settings › Language with that search typed (with `-AirBridgeTab 3`).
-    @State private var testLanguageQuery = UserDefaults.standard.string(forKey: "AirBridgeLanguage")
+    @State private var testLanguageQuery = UserDefaults.standard.string(forKey: "NexoLanguage")
 
     var body: some View {
         NavigationStack {
@@ -39,7 +39,7 @@ struct SettingsView: View {
                 }
 
                 Section {
-                    Toggle(tr("Send when I open AirBridge"), isOn: $sendOnOpen)
+                    Toggle(tr("Send when I open Nexo"), isOn: $sendOnOpen)
                     NavigationLink {
                         ScrollView { BackTapGuide().padding(20) }
                             .background(PageBackground())
@@ -50,26 +50,26 @@ struct SettingsView: View {
                     }
                     Toggle(tr("Send button on the Lock Screen"), isOn: $live)
                     NavigationLink(tr("More ways to send")) { WaysToSend() }
-                    NavigationLink(tr("AirBridge keyboard")) { KeyboardGuide() }
+                    NavigationLink(tr("Nexo keyboard")) { KeyboardGuide() }
                     if clips > 0 { Button(tr("Clear the keyboard's copied texts ({0})", clips)) { Surfaces.clearClips(); clips = 0 }.foregroundStyle(Ink.text) }
                     Button(tr("Stop the “Allow Paste” question")) { openAppSettings() }.foregroundStyle(Ink.text)
                 } header: { Text(tr("Clipboard")) } footer: {
-                    Text(tr("iOS lets apps read the clipboard only while they are open. To send without being asked each time, open Settings › AirBridge › Paste from Other Apps and choose Allow."))
+                    Text(tr("iOS lets apps read the clipboard only while they are open. To send without being asked each time, open Settings › Nexo › Paste from Other Apps and choose Allow."))
                 }
 
                 Section {
-                    Toggle(tr("Reach this iPhone when AirBridge is closed"), isOn: $wake)
+                    Toggle(tr("Reach this iPhone when Nexo is closed"), isOn: $wake)
                 } header: { Text(tr("In the background")) } footer: {
-                    Text(tr("Your computers signal over Bluetooth when something is waiting, and AirBridge wakes for a few seconds to collect it: what you copied, new notifications, files. Needs Bluetooth on both. If you swipe AirBridge away in the app switcher, iOS stops this until you open it again."))
+                    Text(tr("Your computers signal over Bluetooth when something is waiting, and Nexo wakes for a few seconds to collect it: what you copied, new notifications, files. Needs Bluetooth on both. If you swipe Nexo away in the app switcher, iOS stops this until you open it again."))
                 }
                 .onChange(of: wake) { _, _ in WakeLink.shared.refresh() }
 
                 Section {
                     Toggle(tr("Save photos and videos to Photos"), isOn: $savePhotos)
                 } header: { Text(tr("Received files")) } footer: {
-                    Text(tr("Everything you receive is in the Files app, under On My iPhone › AirBridge. This also adds pictures and videos to your library."))
+                    Text(tr("Everything you receive is in the Files app, under On My iPhone › Nexo. This also adds pictures and videos to your library."))
                 }
-                .onChange(of: savePhotos) { _, on in if on { Task { if await !PhotoSaver.allowed() { savePhotos = false; model.notice(tr("Allow AirBridge to add photos in Settings first")) } } } }
+                .onChange(of: savePhotos) { _, on in if on { Task { if await !PhotoSaver.allowed() { savePhotos = false; model.notice(tr("Allow Nexo to add photos in Settings first")) } } } }
                 .onChange(of: live) { _, _ in Surfaces.live() }
 
                 Section {
@@ -77,7 +77,7 @@ struct SettingsView: View {
                     Toggle(tr("Calls on my Android phone"), isOn: $calls)
                     Toggle(tr("Banners on this iPhone"), isOn: $banners)
                 } header: { Text(tr("Alerts")) } footer: {
-                    Text(wake ? tr("Shown while AirBridge is open, and when a computer wakes it.") : tr("Shown while AirBridge is open or was just used."))
+                    Text(wake ? tr("Shown while Nexo is open, and when a computer wakes it.") : tr("Shown while Nexo is open or was just used."))
                 }
                 .onChange(of: notifs) { _, _ in NotifCenter.settingsChanged() }
                 .onChange(of: calls) { _, _ in NotifCenter.settingsChanged() }
@@ -133,7 +133,7 @@ struct SettingsView: View {
                         Text(relayTest).font(.caption).foregroundStyle(Ink.tertiary)
                     }
                 } header: { Text(tr("Remote work through my server")) } footer: {
-                    Text(tr("When the devices are not on the same Wi-Fi. Works while AirBridge is open; the same switch must be on there too."))
+                    Text(tr("When the devices are not on the same Wi-Fi. Works while Nexo is open; the same switch must be on there too."))
                 }
 
                 Section {
@@ -193,13 +193,13 @@ struct KeyboardGuide: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                Text(tr("Paste what your computer copied into any app, and send what you copied here, without opening AirBridge."))
+                Text(tr("Paste what your computer copied into any app, and send what you copied here, without opening Nexo."))
                     .font(.system(size: 16)).foregroundStyle(Ink.text)
                 Card {
                     VStack(alignment: .leading, spacing: 14) {
-                        step(1, tr("Open Settings › General › Keyboard › Keyboards › Add New Keyboard and choose AirBridge."))
-                        step(2, tr("Tap AirBridge in that list and turn on Allow Full Access. Without it iOS keeps the keyboard away from your network and clipboard."))
-                        step(3, tr("In any app, hold the globe key and pick AirBridge. Tap a text to insert it, then tap the globe to go back."))
+                        step(1, tr("Open Settings › General › Keyboard › Keyboards › Add New Keyboard and choose Nexo."))
+                        step(2, tr("Tap Nexo in that list and turn on Allow Full Access. Without it iOS keeps the keyboard away from your network and clipboard."))
+                        step(3, tr("In any app, hold the globe key and pick Nexo. Tap a text to insert it, then tap the globe to go back."))
                     }
                 }
                 Text(tr("iOS warns that a keyboard with full access could send what you type. This one has no letters to type on: the only thing it sends is your clipboard, when you press Send, straight to your own devices."))
@@ -210,7 +210,7 @@ struct KeyboardGuide: View {
             .padding(20)
         }
         .background(PageBackground())
-        .navigationTitle(tr("AirBridge keyboard"))
+        .navigationTitle(tr("Nexo keyboard"))
         .navigationBarTitleDisplayMode(.inline)
     }
 
@@ -226,11 +226,11 @@ struct KeyboardGuide: View {
 struct WaysToSend: View {
     private struct Way: Identifiable { let id: String; let symbol: String; let text: String }
     private let ways = [
-        Way(id: tr("Control Center"), symbol: "switch.2", text: tr("Swipe down from the top right, touch and hold an empty spot, tap Add a Control, search for AirBridge and pick Send Clipboard or Trackpad.")),
-        Way(id: tr("Lock Screen button"), symbol: "lock.iphone", text: tr("Touch and hold the Lock Screen, tap Customise, remove the torch or camera button, then choose Send Clipboard from AirBridge.")),
+        Way(id: tr("Control Center"), symbol: "switch.2", text: tr("Swipe down from the top right, touch and hold an empty spot, tap Add a Control, search for Nexo and pick Send Clipboard or Trackpad.")),
+        Way(id: tr("Lock Screen button"), symbol: "lock.iphone", text: tr("Touch and hold the Lock Screen, tap Customise, remove the torch or camera button, then choose Send Clipboard from Nexo.")),
         Way(id: tr("Action Button"), symbol: "button.vertical.left.press", text: tr("On an iPhone that has one: Settings › Action Button › Controls, then Send Clipboard.")),
-        Way(id: tr("Home Screen widget"), symbol: "rectangle.grid.2x2", text: tr("Touch and hold the Home Screen, tap Edit › Add Widget and search for AirBridge. The wide one has a button for each device.")),
-        Way(id: "Siri", symbol: "mic", text: tr("Say “Send clipboard with AirBridge”.")),
+        Way(id: tr("Home Screen widget"), symbol: "rectangle.grid.2x2", text: tr("Touch and hold the Home Screen, tap Edit › Add Widget and search for Nexo. The wide one has a button for each device.")),
+        Way(id: "Siri", symbol: "mic", text: tr("Say “Send clipboard with Nexo”.")),
         Way(id: tr("An NFC sticker"), symbol: "wave.3.right.circle", text: tr("In Shortcuts, open Automation, tap +, choose NFC and scan a sticker. Pick Run Immediately, then the Send Clipboard shortcut. Tap your iPhone on the sticker by your keyboard and it’s sent.")),
     ]
 

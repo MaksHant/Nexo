@@ -49,8 +49,8 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
                      didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
         UNUserNotificationCenter.current().delegate = self
         // Builds before the share sheet kept these in the app's private Keychain group; the share sheet needs them too.
-        SharedKeychain.moveToSharedGroup(service: "com.shazan.AirBridge.identity")
-        SharedKeychain.moveToSharedGroup(service: "com.shazan.AirBridge.peers")
+        SharedKeychain.moveToSharedGroup(service: "com.shazan.Nexo.identity")
+        SharedKeychain.moveToSharedGroup(service: "com.shazan.Nexo.peers")
         ClipboardInbox.purgeOld()
         Outbox.purge()
         #if DEBUG

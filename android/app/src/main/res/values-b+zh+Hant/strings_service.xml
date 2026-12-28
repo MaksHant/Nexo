@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="svc_waiting">正在等待裝置</string>
-    <string name="svc_open_to_pair">開啟 AirBridge 以配對</string>
+    <string name="svc_open_to_pair">開啟 Nexo 以配對</string>
     <plurals name="svc_not_connected">
         <item quantity="other">%1$s 未連線</item>
     </plurals>

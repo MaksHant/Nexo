@@ -65,7 +65,7 @@ import kotlinx.coroutines.flow.StateFlow
  * mode `confirm` with auto-accept on both sides (§3.3) - no second prompt.
  */
 object NearbyTransport {
-    private const val TAG = "AirBridge.Nearby"
+    private const val TAG = "Nexo.Nearby"
     const val SERVICE_ID = "com.shazan.airbridge.p2p"
     const val PREF_VISIBLE = "P2P_VISIBLE"
     private val STRATEGY = Strategy.P2P_STAR
@@ -94,7 +94,7 @@ object NearbyTransport {
     private var discovering = false
 
     private val visiblePref: Boolean
-        get() = ConnectionHub.app.getSharedPreferences("AirBridgePrefs", Context.MODE_PRIVATE).getBoolean(PREF_VISIBLE, false)
+        get() = ConnectionHub.app.getSharedPreferences("NexoPrefs", Context.MODE_PRIVATE).getBoolean(PREF_VISIBLE, false)
 
     fun requiredPermissions(): Array<String> = buildList {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
@@ -132,7 +132,7 @@ object NearbyTransport {
     @Synchronized fun releaseUi() { if (uiRefs > 0) uiRefs--; refresh() }
 
     @Synchronized fun setVisible(visible: Boolean) {
-        ConnectionHub.app.getSharedPreferences("AirBridgePrefs", Context.MODE_PRIVATE).edit().putBoolean(PREF_VISIBLE, visible).apply()
+        ConnectionHub.app.getSharedPreferences("NexoPrefs", Context.MODE_PRIVATE).edit().putBoolean(PREF_VISIBLE, visible).apply()
         refresh()
     }
 

@@ -75,7 +75,7 @@ namespace AirBridge.AirWeb
         {
             lock (Gate) _session = null;
             StateChanged?.Invoke();
-            App.Notify(Words.T("AirWeb stopped"), Words.T("Nobody was connected for two hours, so AirWeb turned itself off."));
+            App.Notify(Words.T("Nexo Web stopped"), Words.T("Nobody was connected for two hours, so Nexo Web turned itself off."));
         }
 
         /// <summary>Shows the AirWeb window (any thread), offering <paramref name="files"/> if given.</summary>
@@ -91,7 +91,7 @@ namespace AirBridge.AirWeb
                     if (w.WindowState == WindowState.Minimized) w.WindowState = WindowState.Normal;
                     w.Activate();
                 }
-                catch (Exception ex) { Log.Error("AirWeb window failed", ex); }
+                catch (Exception ex) { Log.Error("Nexo Web window failed", ex); }
             }));
         }
     }

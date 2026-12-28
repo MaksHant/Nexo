@@ -269,9 +269,9 @@ final class RelayAuto {
                 let room = try await Relay.here(id: Identity.id)
                 PeerManager.shared.acceptRelay(room)
                 hosting = true
-                NSLog("AirBridge.Relay: on the relay, waiting for my devices")
+                NSLog("Nexo.Relay: on the relay, waiting for my devices")
             } catch {
-                NSLog("AirBridge.Relay: failed: %@", error.localizedDescription)
+                NSLog("Nexo.Relay: failed: %@", error.localizedDescription)
             }
         }
 
@@ -395,14 +395,14 @@ struct SettingsView: View {
                 .onChange(of: autoHideCards) { TransferHUD.shared.settingsChanged() }
             TransferCornerRow()
             SettingToggleRow(icon: "arrow.down.circle", title: tr("Tell me about new versions"),
-                             hint: tr("Looks when AirBridge starts. Nothing about you or this Mac is sent"), isOn: $updateCheck)
+                             hint: tr("Looks when Nexo starts. Nothing about you or this Mac is sent"), isOn: $updateCheck)
                 .onChange(of: updateCheck) { updateCheck ? Updater.shared.look() : Updater.shared.later() }
             SettingToggleRow(icon: "power", title: tr("Open at login"), hint: tr("Phones reconnect and screen time counts from the start"),
                              isOn: Binding(get: { LoginItem.isOn }, set: { LoginItem.set($0) }))
             LanguageRow()
-            SettingActionRow(icon: "keyboard", title: tr("Tips and shortcuts"), hint: tr("What AirBridge can do, and the keys for it"),
+            SettingActionRow(icon: "keyboard", title: tr("Tips and shortcuts"), hint: tr("What Nexo can do, and the keys for it"),
                              action: tr("Open")) { TipsWindow.shared.show() }
-            SettingActionRow(icon: "checklist", title: tr("Set up AirBridge"), hint: tr("Permissions, widgets and pairing, step by step"),
+            SettingActionRow(icon: "checklist", title: tr("Set up Nexo"), hint: tr("Permissions, widgets and pairing, step by step"),
                              action: tr("Open")) { SetupGuideWindow.shared.show() }
         }
         .fixedSize(horizontal: false, vertical: true)
@@ -442,7 +442,7 @@ struct SettingsView: View {
 
     private var screenTimeSettingsSection: some View {
         VStack(alignment: .leading, spacing: Theme.xs) {
-            SettingToggleRow(icon: "hourglass", title: tr("This Mac's screen time"), hint: tr("Count it for the AirBridge widget"),
+            SettingToggleRow(icon: "hourglass", title: tr("This Mac's screen time"), hint: tr("Count it for the Nexo widget"),
                              isOn: $trackScreenTime)
                 .onChange(of: trackScreenTime) { _, _ in LocalScreenTime.shared.settingChanged() }
             SettingActionRow(icon: "clock.arrow.circlepath", title: tr("This Mac's past screen time"),

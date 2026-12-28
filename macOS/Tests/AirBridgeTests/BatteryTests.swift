@@ -95,7 +95,7 @@ final class BatteryTests: XCTestCase {
         check("two phones, two entries", ours().count == 2)
 
         // 9. every platform gets its own picture, through a type that AirBridge declares in its Info.plist
-        let plist = (try? PropertyListSerialization.propertyList(from: Data(contentsOf: URL(fileURLWithPath: "\(repo)/macOS/AirBridge/Info.plist")), format: nil)) as? [String: Any]
+        let plist = (try? PropertyListSerialization.propertyList(from: Data(contentsOf: URL(fileURLWithPath: "\(repo)/macOS/Nexo/Info.plist")), format: nil)) as? [String: Any]
         let declared = (plist?["UTExportedTypeDeclarations"] as? [[String: Any]]) ?? []
         func symbol(forProduct id: Int) -> String? {
             declared.first { (($0["UTTypeTagSpecification"] as? [String: Any])?["public.bluetooth-vendor-product-id"] as? [String])?.contains("76:\(id)") == true }

@@ -77,14 +77,14 @@ nonisolated final class MirrorEncoder: @unchecked Sendable {
                                             outputCallback: nil, refcon: nil, compressionSessionOut: &s)
         }
         guard st == noErr, let s else {
-            NSLog("[AirBridge] mirror: no hardware %@ encoder (%d)", codec.rawValue, st)
+            NSLog("[Nexo] mirror: no hardware %@ encoder (%d)", codec.rawValue, st)
             return nil
         }
         session = s
 
         func set(_ key: CFString, _ value: Any, optional: Bool = false) {
             let r = VTSessionSetProperty(s, key: key, value: value as CFTypeRef)
-            if r != noErr && !optional { NSLog("[AirBridge] mirror: %@ not supported (%d)", key as String, r) }
+            if r != noErr && !optional { NSLog("[Nexo] mirror: %@ not supported (%d)", key as String, r) }
         }
         set(kVTCompressionPropertyKey_RealTime, kCFBooleanTrue!)
         set(kVTCompressionPropertyKey_AllowFrameReordering, kCFBooleanFalse!)
@@ -109,7 +109,7 @@ nonisolated final class MirrorEncoder: @unchecked Sendable {
         // Hard cap: 1.5× the average over any 1 s window keeps keyframe bursts from building a queue.
         let limits = [Double(bps) * 1.5 / 8, 1.0] as CFArray
         let r = VTSessionSetProperty(s, key: kVTCompressionPropertyKey_DataRateLimits, value: limits)
-        if r != noErr { NSLog("[AirBridge] mirror: DataRateLimits not supported (%d)", r) }
+        if r != noErr { NSLog("[Nexo] mirror: DataRateLimits not supported (%d)", r) }
     }
 
     func setBitrate(_ bps: Int) {
@@ -158,7 +158,7 @@ nonisolated final class MirrorEncoder: @unchecked Sendable {
                                  encodeMs: (CACurrentMediaTimeCompat() - started) * 1000))
         }
         if st != noErr {
-            NSLog("[AirBridge] mirror: encode failed (%d)", st)
+            NSLog("[Nexo] mirror: encode failed (%d)", st)
             if key { requestKeyframe() }
         }
     }

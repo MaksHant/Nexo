@@ -95,7 +95,7 @@ namespace AirBridge.Phone
         public static void Flash(string phone, string text)
         {
             if (Open.TryGetValue(phone, out var w)) { w._note.Text = text; w._note.Visibility = Visibility.Visible; }
-            else App.Notify("AirBridge", text);
+            else App.Notify("Nexo", text);
         }
 
         /// <summary>`call_photo` (may arrive just before its call). UI thread.</summary>

@@ -337,7 +337,7 @@ nonisolated final class Injector: @unchecked Sendable {
         // Belt and braces: buttons held by any non-explicit peer with no input for 5 s.
         for (peer, st) in states where !st.buttons.isEmpty && entered?.peer != peer {
             if now - lastInput > Self.buttonWatchdog {
-                NSLog("[AirBridge] inject: releasing buttons held by silent peer %@", name(peer))
+                NSLog("[Nexo] inject: releasing buttons held by silent peer %@", name(peer))
                 releaseButtons(peer)
             }
         }
@@ -395,7 +395,7 @@ nonisolated final class Injector: @unchecked Sendable {
 
     private func move(_ peer: String, _ dx: Double, _ dy: Double) {
         let isEntered = entered?.peer == peer
-        let gain = isEntered ? 1.0 : Self.pref("AirBridge.trackpadGain", 1.8)
+        let gain = isEntered ? 1.0 : Self.pref("Nexo.trackpadGain", 1.8)
         let from = currentCursor()
         var p = CGPoint(x: from.x + dx * gain, y: from.y + dy * gain)
         let g = geometry()
@@ -547,7 +547,7 @@ nonisolated final class Injector: @unchecked Sendable {
     private func scroll(_ peer: String, _ dx: Double, _ dy: Double, px: Bool) {
         // Wire values describe content motion (+dy = content up, +dx = content left); the controller
         // already applied its own natural-scrolling preference. CG: negative axis1 = content moves up.
-        let gain = entered?.peer == peer ? 1.0 : Self.pref("AirBridge.trackpadScrollGain", 1.5)
+        let gain = entered?.peer == peer ? 1.0 : Self.pref("Nexo.trackpadScrollGain", 1.5)
         let a1 = -dy * gain
         let a2 = -dx * gain
         scrollRemainder.y += a1
@@ -927,7 +927,7 @@ nonisolated final class Injector: @unchecked Sendable {
     private static func tellAutomationDenied() {
         DispatchQueue.main.async {
             let n = NSUserNotification()
-            n.title = tr("AirBridge can't use System Events")
+            n.title = tr("Nexo can't use System Events")
             n.informativeText = tr("Allow it in System Settings › Privacy & Security › Automation so phone shortcuts can reach the Dock.")
             NSUserNotificationCenter.default.deliver(n)
         }

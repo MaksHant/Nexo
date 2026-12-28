@@ -38,8 +38,8 @@ enum class RelayState { OFF, CONNECTING, WAITING, ERROR }
  * Nothing here runs while the switch is off, or while the service is not running.
  */
 object RelayAuto {
-    private const val TAG = "AirBridge.RelayAuto"
-    private const val PREFS = "AirBridgePrefs"
+    private const val TAG = "Nexo.RelayAuto"
+    private const val PREFS = "NexoPrefs"
     /** The switch in Settings (`relay_on`), next to `relay_address` and `relay_key`. */
     const val PREF_ON = "relay_on"
     private const val PERIOD_MS = 20_000L

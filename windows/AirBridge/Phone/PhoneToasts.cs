@@ -39,7 +39,7 @@ namespace AirBridge.Phone
             catch (Exception ex) { Log.Warn($"Toasts unavailable: {ex.GetType().Name} 0x{ex.HResult:X8} {ex.Message}"); _notifier = null; return; }
             try
             {
-                if (_notifier.Setting != NotificationSetting.Enabled) Log.Warn($"Windows doesn't show AirBridge's notifications: {_notifier.Setting}");
+                if (_notifier.Setting != NotificationSetting.Enabled) Log.Warn($"Windows doesn't show Nexo's notifications: {_notifier.Setting}");
             }
             catch { } // not known before the first one
         }
@@ -63,12 +63,12 @@ namespace AirBridge.Phone
             }
         }
 
-        private const string AppId = "ShazanZaidii.AirBridge";
+        private const string AppId = "ShazanZaidii.Nexo";
 
         /// <summary>For the uninstaller.</summary>
         public static void Unregister() => Microsoft.Win32.Registry.CurrentUser.DeleteSubKeyTree(@"Software\Classes\AppUserModelId\" + AppId, throwOnMissingSubKey: false);
 
-        /// <summary>Tells Windows who the notifications are from (this user only, nothing outside AirBridge's own key).</summary>
+        /// <summary>Tells Windows who the notifications are from (this user only, nothing outside Nexo's own key).</summary>
         private static void Register()
         {
             string icon = System.IO.Path.Combine(Log.Dir, "notification.png");
@@ -93,7 +93,7 @@ namespace AirBridge.Phone
             if (System.IO.File.Exists(icon)) key.SetValue("IconUri", icon);
         }
 
-        /// <summary>A short message of AirBridge's own. False: Windows can't, use the tray balloon.</summary>
+        /// <summary>A short message of Nexo's own. False: Windows can't, use the tray balloon.</summary>
         public static bool Plain(string title, string text)
         {
             if (_notifier == null) return false;

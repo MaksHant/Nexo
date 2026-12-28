@@ -27,7 +27,7 @@ namespace AirBridge
             ("", Words.T("Your computer and phone, one desk"), Words.T("Copy on one, paste on the other. Drop files across at full Wi-Fi speed. No cables, no accounts.")),
             ("", Words.T("One keyboard and mouse"), Words.T("Push the cursor off the edge of the screen and it carries on on your phone or another computer, typing included.")),
             ("", Words.T("Calls and notifications"), Words.T("Your phone's notifications and calls show up here, to answer, reply or clear.")),
-            ("", Words.T("Screens in a window"), Words.T("See and control your phone or another computer in a window, use AirWeb for any browser, and see batteries and screen time in the desktop widgets.")),
+            ("", Words.T("Screens in a window"), Words.T("See and control your phone or another computer in a window, use Nexo Web for any browser, and see batteries and screen time in the desktop widgets.")),
         };
 
         private readonly List<Step> _steps;
@@ -44,7 +44,7 @@ namespace AirBridge
 
         public SetupWindow()
         {
-            Title = Words.T("Set Up AirBridge");
+            Title = Words.T("Set Up Nexo");
             UiKit.Standard(this);
             ResizeMode = ResizeMode.NoResize;
             Foreground = Res("AB.Foreground");
@@ -94,14 +94,14 @@ namespace AirBridge
                 new("", Words.T("Firewall"),
                     Words.T("Lets your phone and other computers find this PC and connect to it."),
                     Words.T("Other devices may not find this PC"),
-                    Words.T("Allow AirBridge"),
+                    Words.T("Allow Nexo"),
                     async () => await FirewallHelper.IsConfiguredAsync(force: true) == true ? StepState.Done : StepState.Todo,
                     async () => { await FirewallHelper.AddRulesAsync(); }),
             };
             if (Startup.Supported)
                 steps.Add(new("", Words.T("Start with Windows"),
-                    Words.T("AirBridge starts with your computer, so devices reconnect by themselves."),
-                    Words.T("Nothing connects until you open AirBridge."),
+                    Words.T("Nexo starts with your computer, so devices reconnect by themselves."),
+                    Words.T("Nothing connects until you open Nexo."),
                     Words.T("Turn On"),
                     () => Task.FromResult(Startup.Enabled ? StepState.Done : StepState.Todo),
                     () => { Startup.Enabled = true; return Task.CompletedTask; }));
@@ -113,8 +113,8 @@ namespace AirBridge
                 () => { Phone.PhoneSettings.ShowNotifs = true; Phone.PhoneSettings.ShowCalls = true; return Task.CompletedTask; },
                 new[]
                 {
-                    Words.T("On your phone: AirBridge, Settings, Notifications. Allow notification access when it asks."),
-                    Words.T("On a Mac or Linux computer: AirBridge, Settings, and switch on sharing its notifications."),
+                    Words.T("On your phone: Nexo, Settings, Notifications. Allow notification access when it asks."),
+                    Words.T("On a Mac or Linux computer: Nexo, Settings, and switch on sharing its notifications."),
                     Phone.PcNotifSource.Supported ? Words.T("This PC's own notifications can go to your other devices too: press the button below.")
                                                   : Words.T("This PC's own notifications can't go to your other devices yet. Windows allows that only for signed apps."),
                 }));
@@ -136,13 +136,13 @@ namespace AirBridge
             // AirBridge's widgets on the Widgets board: only the signed installer build can show them (WidgetFeed).
             if (Phone.WidgetFeed.Supported)
                 steps.Add(new("\uF0E2", Words.T("Widgets"),
-                    Words.T("AirBridge Batteries and AirBridge Screen Time on the Widgets board: your phone's battery and today's screen time at a glance. Open it with Win+W, then Add widgets."),
-                    Words.T("Nothing breaks; you see batteries and screen time in AirBridge instead."),
+                    Words.T("Nexo Batteries and Nexo Screen Time on the Widgets board: your phone's battery and today's screen time at a glance. Open it with Win+W, then Add widgets."),
+                    Words.T("Nothing breaks; you see batteries and screen time in Nexo instead."),
                     "",
                     () => { Phone.WidgetFeed.Start(); return Task.FromResult(StepState.Done); },
                     () => Task.CompletedTask));
             steps.Add(new("\uE7F4", Words.T("Arrange your devices"),
-                Words.T("Tell AirBridge where your phone and other computers sit. Push the pointer through that side of the screen and it lands on them."),
+                Words.T("Tell Nexo where your phone and other computers sit. Push the pointer through that side of the screen and it lands on them."),
                 Words.T("New devices are put on the right or the left by themselves."),
                 Words.T("Open Displays"),
                 () => Task.FromResult(StepState.Optional),
@@ -276,12 +276,12 @@ namespace AirBridge
                     RenderOptions.SetBitmapScalingMode(qr, BitmapScalingMode.HighQuality);
                     p.Children.Add(new Border { Background = Brushes.White, CornerRadius = new CornerRadius(12), Padding = new Thickness(10), Margin = new Thickness(0, 16, 0, 0), HorizontalAlignment = HorizontalAlignment.Center, Child = qr });
                 }
-                p.Children.Add(new TextBlock { Text = Words.T("Open AirBridge on your phone, tap Add device and scan this code. Both screens then show the same 6 digits to confirm."),
+                p.Children.Add(new TextBlock { Text = Words.T("Open Nexo on your phone, tap Add device and scan this code. Both screens then show the same 6 digits to confirm."),
                     FontSize = 13.5, Foreground = Res("AB.MutedForeground"), TextWrapping = TextWrapping.Wrap, TextAlignment = TextAlignment.Center, MaxWidth = 440, Margin = new Thickness(0, 14, 0, 0) });
             }
             else
             {
-                p.Children.Add(new TextBlock { Text = Words.T("You're all set. Everything here is also in AirBridge's tray menu and its Settings."),
+                p.Children.Add(new TextBlock { Text = Words.T("You're all set. Everything here is also in Nexo's tray menu and its Settings."),
                     FontSize = 14, Foreground = Res("AB.MutedForeground"), Margin = new Thickness(0, 14, 0, 0), HorizontalAlignment = HorizontalAlignment.Center });
             }
             return p;
@@ -305,7 +305,7 @@ namespace AirBridge
             {
                 var skip = QuietButton(Words.T("Skip intro"));
                 skip.Click += async (_, _) => { _index = Slides.Length; await ShowPage(); };
-                var next = PrimaryButton(_index == Slides.Length - 1 ? Words.T("Set up AirBridge") : Words.T("Next"));
+                var next = PrimaryButton(_index == Slides.Length - 1 ? Words.T("Set up Nexo") : Words.T("Next"));
                 next.Margin = new Thickness(8, 0, 0, 0);
                 next.Click += async (_, _) => { _index++; await ShowPage(); };
                 right.Children.Add(skip); right.Children.Add(next);

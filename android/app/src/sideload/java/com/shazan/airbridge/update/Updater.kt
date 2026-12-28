@@ -40,13 +40,13 @@ object Updater {
         data class Failed(val version: String, val why: String) : State
     }
 
-    private const val TAG = "AirBridge.Update"
+    private const val TAG = "Nexo.Update"
     private const val PREF = "UPDATE_CHECK"
     /** This fork's own catalogue: its builds carry changes the upstream app does not have, so an update must come
      *  from here (and [UpdateList.newer] refuses anything that points at the upstream repository). */
-    private const val HOME = "https://raw.githubusercontent.com/MaksHant/AirBridge/updates/"
+    private const val HOME = "https://raw.githubusercontent.com/MaksHant/Nexo/updates/"
     private val ctx get() = ConnectionHub.app
-    private val prefs get() = ctx.getSharedPreferences("AirBridgePrefs", Context.MODE_PRIVATE)
+    private val prefs get() = ctx.getSharedPreferences("NexoPrefs", Context.MODE_PRIVATE)
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val _state = MutableStateFlow<State>(State.None)
     val state: StateFlow<State> = _state
@@ -72,7 +72,7 @@ object Updater {
                 // The signature file is optional for this fork's own catalogue: an unsigned list from its repository
                 // is fine, the download is still checked (size, sha256) and Android checks the APK's signature.
                 val signature = try { String(read(from + "updates.json.sig")) } catch (_: Exception) { "" }
-                if (!UpdateList.genuine(list, signature)) { Log.w(TAG, "the list of versions is not signed by AirBridge: ignored"); return@launch }
+                if (!UpdateList.genuine(list, signature)) { Log.w(TAG, "the list of versions is not signed by Nexo: ignored"); return@launch }
                 found = UpdateList.newer(list, "android", BuildConfig.VERSION_NAME)
                 found?.let { _state.value = State.Ready(it.version, it.notes, it.size) }
             } catch (e: Exception) { looked = false; Log.i(TAG, "no answer: ${e.javaClass.simpleName}") }
@@ -153,7 +153,7 @@ object Updater {
 
     private fun open(url: String): HttpURLConnection = (URL(url).openConnection() as HttpURLConnection).apply {
         connectTimeout = 10_000; readTimeout = 20_000
-        setRequestProperty("User-Agent", "AirBridge")
+        setRequestProperty("User-Agent", "Nexo")
         if (responseCode != 200) throw java.io.IOException("HTTP $responseCode")
     }
 

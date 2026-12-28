@@ -373,22 +373,22 @@
     "zh-Hans": "设备只能在同一个 Wi-Fi 下连接。",
     "zh-Hant": "裝置只能在同一個 Wi-Fi 下連線。"
   },
-  "When the devices are not on the same Wi-Fi. Works while AirBridge is open; the same switch must be on there too.": {
-    "ar": "عندما لا تكون الأجهزة على شبكة Wi-Fi نفسها. يعمل ما دام AirBridge مفتوحًا، ويجب تشغيل المفتاح نفسه هناك أيضًا.",
-    "bn": "যখন ডিভাইসগুলো একই Wi-Fi-তে থাকে না। AirBridge খোলা থাকলেই কাজ করে; ওখানেও একই সুইচ চালু থাকতে হবে।",
-    "de": "Wenn die Geräte nicht im selben WLAN sind. Funktioniert, solange AirBridge geöffnet ist; dort muss derselbe Schalter an sein.",
-    "es": "Cuando los dispositivos no están en la misma Wi-Fi. Funciona mientras AirBridge está abierto; allí también debe estar activado el mismo interruptor.",
-    "fr": "Quand les appareils ne sont pas sur le même Wi-Fi. Fonctionne tant qu'AirBridge est ouvert ; là-bas, le même interrupteur doit aussi être activé.",
-    "gu": "જ્યારે ઉપકરણો એક જ Wi-Fi પર ન હોય. AirBridge ખુલ્લું હોય ત્યાં સુધી કામ કરે છે; ત્યાં પણ આ જ સ્વિચ ચાલુ હોવો જોઈએ.",
-    "hi": "जब डिवाइस एक ही Wi-Fi पर न हों। AirBridge खुला रहने तक काम करता है; वहाँ भी यही स्विच चालू होना चाहिए।",
-    "kn": "ಸಾಧನಗಳು ಒಂದೇ Wi-Fi ನಲ್ಲಿ ಇಲ್ಲದಿದ್ದಾಗ. AirBridge ತೆರೆದಿರುವವರೆಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ; ಅಲ್ಲಿಯೂ ಇದೇ ಸ್ವಿಚ್ ಆನ್ ಆಗಿರಬೇಕು.",
-    "ko": "기기들이 같은 Wi-Fi에 없을 때. AirBridge가 열려 있는 동안 작동하며, 그쪽에서도 같은 스위치가 켜져 있어야 합니다.",
-    "mr": "जेव्हा डिव्हाइस एकाच Wi-Fi वर नसतात. AirBridge उघडे असेपर्यंत काम करते; तिथेही हाच स्विच सुरू असावा.",
-    "ru": "Когда устройства не в одной сети Wi-Fi. Работает, пока AirBridge открыт; там этот же тумблер тоже должен быть включён.",
-    "ta": "சாதனங்கள் ஒரே Wi-Fi-ல் இல்லாதபோது. AirBridge திறந்திருக்கும் வரை வேலை செய்கிறது; அங்கும் இதே சுவிட்ச் இயக்கத்தில் இருக்க வேண்டும்.",
-    "te": "పరికరాలు ఒకే Wi-Fiలో లేనప్పుడు. AirBridge తెరిచి ఉన్నంత సేపు పని చేస్తుంది; అక్కడ కూడా ఇదే స్విచ్ ఆన్‌లో ఉండాలి.",
-    "zh-Hans": "当设备不在同一个 Wi-Fi 时。AirBridge 打开期间有效；那边也要打开同一个开关。",
-    "zh-Hant": "當裝置不在同一個 Wi-Fi 時。AirBridge 開啟期間有效；那邊也要開啟同一個開關。"
+  "When the devices are not on the same Wi-Fi. Works while Nexo is open; the same switch must be on there too.": {
+    "ar": "عندما لا تكون الأجهزة على شبكة Wi-Fi نفسها. يعمل ما دام Nexo مفتوحًا، ويجب تشغيل المفتاح نفسه هناك أيضًا.",
+    "bn": "যখন ডিভাইসগুলো একই Wi-Fi-তে থাকে না। Nexo খোলা থাকলেই কাজ করে; ওখানেও একই সুইচ চালু থাকতে হবে।",
+    "de": "Wenn die Geräte nicht im selben WLAN sind. Funktioniert, solange Nexo geöffnet ist; dort muss derselbe Schalter an sein.",
+    "es": "Cuando los dispositivos no están en la misma Wi-Fi. Funciona mientras Nexo está abierto; allí también debe estar activado el mismo interruptor.",
+    "fr": "Quand les appareils ne sont pas sur le même Wi-Fi. Fonctionne tant qu'Nexo est ouvert ; là-bas, le même interrupteur doit aussi être activé.",
+    "gu": "જ્યારે ઉપકરણો એક જ Wi-Fi પર ન હોય. Nexo ખુલ્લું હોય ત્યાં સુધી કામ કરે છે; ત્યાં પણ આ જ સ્વિચ ચાલુ હોવો જોઈએ.",
+    "hi": "जब डिवाइस एक ही Wi-Fi पर न हों। Nexo खुला रहने तक काम करता है; वहाँ भी यही स्विच चालू होना चाहिए।",
+    "kn": "ಸಾಧನಗಳು ಒಂದೇ Wi-Fi ನಲ್ಲಿ ಇಲ್ಲದಿದ್ದಾಗ. Nexo ತೆರೆದಿರುವವರೆಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ; ಅಲ್ಲಿಯೂ ಇದೇ ಸ್ವಿಚ್ ಆನ್ ಆಗಿರಬೇಕು.",
+    "ko": "기기들이 같은 Wi-Fi에 없을 때. Nexo가 열려 있는 동안 작동하며, 그쪽에서도 같은 스위치가 켜져 있어야 합니다.",
+    "mr": "जेव्हा डिव्हाइस एकाच Wi-Fi वर नसतात. Nexo उघडे असेपर्यंत काम करते; तिथेही हाच स्विच सुरू असावा.",
+    "ru": "Когда устройства не в одной сети Wi-Fi. Работает, пока Nexo открыт; там этот же тумблер тоже должен быть включён.",
+    "ta": "சாதனங்கள் ஒரே Wi-Fi-ல் இல்லாதபோது. Nexo திறந்திருக்கும் வரை வேலை செய்கிறது; அங்கும் இதே சுவிட்ச் இயக்கத்தில் இருக்க வேண்டும்.",
+    "te": "పరికరాలు ఒకే Wi-Fiలో లేనప్పుడు. Nexo తెరిచి ఉన్నంత సేపు పని చేస్తుంది; అక్కడ కూడా ఇదే స్విచ్ ఆన్‌లో ఉండాలి.",
+    "zh-Hans": "当设备不在同一个 Wi-Fi 时。Nexo 打开期间有效；那边也要打开同一个开关。",
+    "zh-Hant": "當裝置不在同一個 Wi-Fi 時。Nexo 開啟期間有效；那邊也要開啟同一個開關。"
   },
   "Remote work through my server": {
     "ar": "العمل عن بُعد عبر سيرفري",

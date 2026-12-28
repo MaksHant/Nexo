@@ -50,7 +50,7 @@ try
     Check("purge removes data older than a day", !Directory.Exists(Path.Combine(root, "in", "old")));
     Check("purge keeps recent data", File.Exists(Path.Combine(root, "in", "new", "b.png")));
     Check("purging with no cache folder is harmless", Run(() => ClipboardInbox.PurgeOld(root: Path.Combine(dir, "nothing"))));
-    Check("the inbox is under the local app data folder, not Downloads", ClipboardInbox.In.Contains("AirBridge") && !ClipboardInbox.In.Contains("Downloads"));
+    Check("the inbox is under the local app data folder, not Downloads", ClipboardInbox.In.Contains("Nexo") && !ClipboardInbox.In.Contains("Downloads"));
 }
 finally { try { Directory.Delete(dir, true); } catch { } }
 

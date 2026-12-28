@@ -20,7 +20,7 @@ import org.json.JSONObject
  * Nothing else about the phone is sent.
  */
 object DeviceBattery {
-    private const val TAG = "AirBridge.Battery"
+    private const val TAG = "Nexo.Battery"
     const val CAP_SINK = "battery_sink"
     const val TYPE = "dev_battery"
 

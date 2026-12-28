@@ -359,8 +359,8 @@ mod tests {
         let o = a.data(&app_answer("com.x", "X"), 5);
         assert_eq!(msg(&o)["alert"], false);
         assert!(matches!(o.last(), Some(Out::Write(w)) if w[1] == 2), "then the next");
-        a.data(&answer(2, ["com.shazan.AirBridge.iOS", "Copied on Mac", "", "hi", "", "", ""]), 5);
-        let o = a.data(&app_answer("com.shazan.AirBridge.iOS", "AirBridge"), 5);
+        a.data(&answer(2, ["com.shazan.Nexo.iOS", "Copied on Mac", "", "hi", "", "", ""]), 5);
+        let o = a.data(&app_answer("com.shazan.Nexo.iOS", "Nexo"), 5);
         assert!(!o.iter().any(|x| matches!(x, Out::Message(_))));
         assert!(a.source(&[2, 0, 0, 0, 2, 0, 0, 0]).is_empty(), "never shown, so nothing to remove");
     }

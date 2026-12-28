@@ -94,7 +94,7 @@ object ReceivedList {
                     out += Entry(uri, name, q.getString(2) ?: Saver.mimeFor(name, null), q.getLong(3), q.getLong(4) * 1000, from(uri.toString(), null))
                 }
             }
-        } catch (e: Exception) { Log.w("AirBridge.Files", "list", e) }
+        } catch (e: Exception) { Log.w("Nexo.Files", "list", e) }
         return out
     }
 
@@ -109,7 +109,7 @@ object ReceivedList {
 
     /** Off the main thread. False = it is still there. */
     fun delete(ctx: Context, e: Entry): Boolean {
-        val gone = try { e.file?.delete() ?: (ctx.contentResolver.delete(e.uri, null, null) > 0) } catch (x: Exception) { Log.w("AirBridge.Files", "delete", x); false }
+        val gone = try { e.file?.delete() ?: (ctx.contentResolver.delete(e.uri, null, null) > 0) } catch (x: Exception) { Log.w("Nexo.Files", "delete", x); false }
         if (gone) { senders(ctx).edit().remove(e.uri.toString()).apply(); _files.value = _files.value?.filter { it.uri != e.uri } }
         return gone
     }

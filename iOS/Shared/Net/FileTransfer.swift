@@ -474,7 +474,7 @@ nonisolated final class OutgoingTransfer: @unchecked Sendable {
         let secs = Date().timeIntervalSince(startedAt)
         let timing = String(format: "tx %d: %.0f MiB in %.2f s = %.1f MiB/s | waiting for acks %.2f s, network queue full %.2f s, reading %.2f s, %d acks",
                             Int(id), Double(acked) / 1048576, secs, Double(acked) / 1048576 / max(secs, 0.001), windowWait, queueWait, readTime, acks)
-        NSLog("AirBridge: %@", timing)
+        NSLog("Nexo: %@", timing)
         if let reason { session?.send(["t": "xfer_cancel", "id": Int(id), "dir": "out", "reason": reason]) }
         if phase == .done { acked = total }
         report(phase)

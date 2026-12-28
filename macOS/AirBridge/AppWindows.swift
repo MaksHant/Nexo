@@ -85,15 +85,15 @@ import SwiftUI
     private static func makeMainMenu() -> NSMenu {
         let main = NSMenu()
 
-        let app = NSMenu(title: "AirBridge")
-        app.addItem(withTitle: tr("About AirBridge"), action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)), keyEquivalent: "")
+        let app = NSMenu(title: "Nexo")
+        app.addItem(withTitle: tr("About Nexo"), action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)), keyEquivalent: "")
         app.addItem(.separator())
-        app.addItem(withTitle: tr("Hide AirBridge"), action: #selector(NSApplication.hide(_:)), keyEquivalent: "h")
+        app.addItem(withTitle: tr("Hide Nexo"), action: #selector(NSApplication.hide(_:)), keyEquivalent: "h")
         let others = app.addItem(withTitle: tr("Hide Others"), action: #selector(NSApplication.hideOtherApplications(_:)), keyEquivalent: "h")
         others.keyEquivalentModifierMask = [.command, .option]
         app.addItem(.separator())
-        app.addItem(withTitle: tr("Quit AirBridge"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
-        main.addItem(submenu: app, title: "AirBridge")
+        app.addItem(withTitle: tr("Quit Nexo"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        main.addItem(submenu: app, title: "Nexo")
 
         let file = NSMenu(title: tr("File"))
         file.addItem(withTitle: tr("Close Window"), action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w")

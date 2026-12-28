@@ -11,7 +11,7 @@ import ServiceManagement
     static func set(_ on: Bool) {
         do {
             if on { try SMAppService.mainApp.register() } else { try SMAppService.mainApp.unregister() }
-        } catch { NSLog("[AirBridge] login item: %@", error.localizedDescription) }
+        } catch { NSLog("[Nexo] login item: %@", error.localizedDescription) }
     }
 
     /// The first time this build runs: turn it on once. Never again after that, so turning it off sticks.

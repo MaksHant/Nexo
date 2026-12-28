@@ -6,8 +6,8 @@ import IOKit
 
 /// This device's protocol identity (§2.1).
 nonisolated enum Identity {
-    private static let idKey = "AirBridgeDeviceId"
-    private static let nameKey = "AirBridgeDeviceName"
+    private static let idKey = "NexoDeviceId"
+    private static let nameKey = "NexoDeviceName"
 
     static let id: String = {
         if let s = UserDefaults.standard.string(forKey: idKey), UUID(uuidString: s) != nil { return s }

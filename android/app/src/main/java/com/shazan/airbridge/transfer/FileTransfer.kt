@@ -53,7 +53,7 @@ import java.util.concurrent.atomic.AtomicLong
  */
 class FileTransfer(private val s: Session) {
     companion object {
-        private const val TAG = "AirBridge.Xfer"
+        private const val TAG = "Nexo.Xfer"
         private val senders = Executors.newCachedThreadPool { r -> Thread(r, "airbridge-xfer-send").apply { isDaemon = true } }
         private val notifIds = AtomicInteger(5000)
         private const val QUEUE_HIGH_WATER = 2L * 1024 * 1024
@@ -617,8 +617,8 @@ fun formatSpeed(bps: Long): String = String.format(Locale.US, "%.1f MB/s", bps /
 
 /** Destination handling for received files (§6.3). */
 internal object Saver {
-    const val SUBDIR = "AirBridge Transfers"
-    private const val TAG = "AirBridge.Saver"
+    const val SUBDIR = "Nexo Transfers"
+    private const val TAG = "Nexo.Saver"
     private val RESERVED = setOf("CON", "PRN", "AUX", "NUL") + (1..9).flatMap { listOf("COM$it", "LPT$it") }
 
     class Target(val out: OutputStream, val uri: Uri?, val file: File?, val name: String)

@@ -63,7 +63,7 @@ nonisolated final class ADBDiscovery: @unchecked Sendable {
                 let b = NWBrowser(for: .bonjour(type: kind.rawValue, domain: "local."), using: .tcp)
                 b.browseResultsChangedHandler = { [weak self] results, _ in self?.update(kind, results) }
                 b.stateUpdateHandler = { state in
-                    if case .failed(let e) = state { NSLog("[AirBridge] pro mirror: mDNS browse failed: %@", "\(e)") }
+                    if case .failed(let e) = state { NSLog("[Nexo] pro mirror: mDNS browse failed: %@", "\(e)") }
                 }
                 b.start(queue: queue)
                 browsers.append(b)

@@ -72,7 +72,7 @@ nonisolated enum DropItems {
 
     /// Where copies of short-lived dropped files are kept until they have been sent.
     static var stagingRoot: URL {
-        FileManager.default.temporaryDirectory.appendingPathComponent("AirBridge Drops", isDirectory: true)
+        FileManager.default.temporaryDirectory.appendingPathComponent("Nexo Drops", isDirectory: true)
     }
 
     /// True for a file that lives in one of the system's temporary areas. Such files are often deleted or moved the

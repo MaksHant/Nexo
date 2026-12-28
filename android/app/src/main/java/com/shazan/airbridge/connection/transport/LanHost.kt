@@ -39,7 +39,7 @@ import java.util.concurrent.atomic.AtomicLong
  * Active while the AirBridge service runs or the app is on screen ([acquire] / [release]).
  */
 object LanHost {
-    private const val TAG = "AirBridge.LanHost"
+    private const val TAG = "Nexo.LanHost"
     const val KIND = "lanhost"
     /** A connection that arrived through the relay ([serveRelay]): the same host, a different road. */
     const val KIND_RELAY = "relay"
@@ -145,7 +145,7 @@ object LanHost {
         if (EmulatorHost.isEmulator) { Log.i(TAG, "emulator: not announcing (unreachable from outside)"); return }
         val nsd = ConnectionHub.app.getSystemService(NsdManager::class.java) ?: return
         val info = NsdServiceInfo().apply {
-            serviceName = Identity.name.take(60).ifBlank { "AirBridge phone" }
+            serviceName = Identity.name.take(60).ifBlank { "Nexo phone" }
             serviceType = Protocol.SERVICE_TYPE
             this.port = port
             setAttribute("v", Protocol.VERSION.toString())

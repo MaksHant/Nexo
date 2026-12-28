@@ -48,7 +48,7 @@ import kotlinx.coroutines.launch
 class AirBridgeService : Service() {
 
     companion object {
-        private const val TAG = "AirBridge.Service"
+        private const val TAG = "Nexo.Service"
         const val ACTION_STOP = "com.shazan.airbridge.action.STOP"
         const val ACTION_CANCEL_XFER = "com.shazan.airbridge.action.CANCEL_XFER"
         const val ACTION_SEND_FILES = "com.shazan.airbridge.action.SEND_FILES"
@@ -76,7 +76,7 @@ class AirBridgeService : Service() {
          */
         fun shouldRun(ctx: Context): Boolean =
             PairStore.anyWanted() || ConnectionHub.isPairing() || ConnectionHub.hasLiveSessions() || NearbyTransport.isBusy() ||
-                ctx.getSharedPreferences("AirBridgePrefs", Context.MODE_PRIVATE).getBoolean(NearbyTransport.PREF_VISIBLE, false) ||
+                ctx.getSharedPreferences("NexoPrefs", Context.MODE_PRIVATE).getBoolean(NearbyTransport.PREF_VISIBLE, false) ||
                 // "Connect through my server" is on: this phone has to stay online on the relay to be reachable at all.
                 RelayAuto.isOn(ctx)
 
@@ -205,7 +205,7 @@ class AirBridgeService : Service() {
     /** The first time ever the bubble hides because nothing is connected, say why, once. Never again, and nothing when it
      *  comes back (seeing it return is enough). */
     private fun explainBubbleHiddenOnce() {
-        val prefs = getSharedPreferences("AirBridgePrefs", Context.MODE_PRIVATE)
+        val prefs = getSharedPreferences("NexoPrefs", Context.MODE_PRIVATE)
         if (prefs.getBoolean(PREF_BUBBLE_OFFLINE_EXPLAINED, false)) return
         prefs.edit().putBoolean(PREF_BUBBLE_OFFLINE_EXPLAINED, true).apply()
         ConnectionHub.toast(getString(R.string.bubble_hidden_offline), long = true)
@@ -215,7 +215,7 @@ class AirBridgeService : Service() {
     private fun refreshBubble() {
         val b = bubble ?: return
         // Never on a TV (#52): the bubble is something to tap on a phone's screen.
-        val enabled = !Tv.isTv(this) && getSharedPreferences("AirBridgePrefs", Context.MODE_PRIVATE).getBoolean(FloatingBubble.PREF_ENABLED, true)
+        val enabled = !Tv.isTv(this) && getSharedPreferences("NexoPrefs", Context.MODE_PRIVATE).getBoolean(FloatingBubble.PREF_ENABLED, true)
         if (enabled && !BubbleController.isSuppressed && Settings.canDrawOverlays(this)) b.show() else b.hide()
     }
 

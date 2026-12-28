@@ -12,7 +12,7 @@ import java.lang.reflect.Modifier
  * is looked up reflectively.
  */
 object NetHooks {
-    private const val TAG = "AirBridgeNetHooks"
+    private const val TAG = "NexoNetHooks"
     private val CANDIDATES = listOf(
         "com.shazan.airbridge.clipboard.ClipboardSync",
         "com.shazan.airbridge.ClipboardSync",

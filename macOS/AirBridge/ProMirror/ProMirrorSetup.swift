@@ -55,7 +55,7 @@ nonisolated enum ProMirrorStore {
 }
 
 extension Notification.Name {
-    nonisolated static let proMirrorRecordsChanged = Notification.Name("AirBridgeProMirrorRecordsChanged")
+    nonisolated static let proMirrorRecordsChanged = Notification.Name("NexoProMirrorRecordsChanged")
 }
 
 /// The setup wizard as a pure state machine (the tests in macOS/Tests drive it). The window feeds it events from

@@ -28,7 +28,7 @@ import java.time.ZoneId
  * The last 7 days, today with hours and the top apps, and the icons of today's top apps once per connection.
  */
 object ScreenTimeReporter {
-    private const val TAG = "AirBridge.ScreenTime"
+    private const val TAG = "Nexo.ScreenTime"
     const val CAP_SINK = "screentime_sink"
     /** We answer `screen_time_request` (§15) with a fresh report at once. */
     const val CAP_SOURCE = "screentime_source"

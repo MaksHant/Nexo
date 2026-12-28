@@ -118,7 +118,7 @@ pub fn run() -> Result<(), Box<dyn std::error::Error>> {
             if let Some((x, y)) = pos {
                 w.window().set_position(slint::PhysicalPosition::new(x, y));
             }
-            platform::window::keep_on_desktop("AirBridge widgets");
+            platform::window::keep_on_desktop("Nexo widgets");
         }
     };
     slint::Timer::single_shot(Duration::from_millis(200), place);

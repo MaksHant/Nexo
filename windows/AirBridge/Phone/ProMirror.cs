@@ -29,7 +29,7 @@ namespace AirBridge.Phone
         private const string PlatformTools = "https://dl.google.com/android/repository/platform-tools-latest-windows.zip";
         public const string Pkg = "com.shazan.airbridge";
 
-        public static string DataDir => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "AirBridge", "ProMirror");
+        public static string DataDir => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Nexo", "ProMirror");
 
         /// <summary>adb.exe: the one AirBridge downloaded, else one already on this PC.</summary>
         public static string? Adb

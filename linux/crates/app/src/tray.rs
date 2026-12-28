@@ -23,7 +23,7 @@ impl ksni::Tray for AirTray {
         "airbridge".into()
     }
     fn title(&self) -> String {
-        "AirBridge".into()
+        "Nexo".into()
     }
     fn icon_pixmap(&self) -> Vec<ksni::Icon> {
         [32, 64, 256].into_iter().map(icon).collect()
@@ -34,10 +34,10 @@ impl ksni::Tray for AirTray {
     }
     fn menu(&self) -> Vec<ksni::MenuItem<Self>> {
         vec![
-            StandardItem { label: crate::tr!("Open AirBridge"), activate: Box::new(|t: &mut Self| show(&t.window)), ..Default::default() }.into(),
+            StandardItem { label: crate::tr!("Open Nexo"), activate: Box::new(|t: &mut Self| show(&t.window)), ..Default::default() }.into(),
             ksni::MenuItem::Separator,
             StandardItem {
-                label: crate::tr!("Quit AirBridge"),
+                label: crate::tr!("Quit Nexo"),
                 activate: Box::new(|_: &mut Self| {
                     let _ = slint::quit_event_loop();
                 }),

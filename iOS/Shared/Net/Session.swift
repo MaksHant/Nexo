@@ -185,7 +185,7 @@ nonisolated final class Session: @unchecked Sendable {
 
     /// Any plaintext or undecryptable frame after ready (§3.6): encrypted `bye error`, then close.
     private func protocolError(_ why: String) {
-        NSLog("AirBridge: protocol error from \(peerName): \(why)")
+        NSLog("Nexo: protocol error from \(peerName): \(why)")
         closeReason = closeReason ?? "error"
         close(bye: "error")
     }

@@ -118,7 +118,7 @@ import SwiftUI
         if ProMirrorHub.shared.openWirelessDebugging(peerId) {
             note = tr("Opening Developer options on {0}…", name)
         } else {
-            note = tr("Open Settings on {0} yourself: AirBridge on the phone is not connected or too old.", name)
+            note = tr("Open Settings on {0} yourself: Nexo on the phone is not connected or too old.", name)
         }
     }
 
@@ -143,7 +143,7 @@ import SwiftUI
 
     func mirrorNow() {
         guard let p = PeerBus.shared.peers().first(where: { $0.id == peerId }) else {
-            note = tr("{0} isn't connected to AirBridge right now.", name)
+            note = tr("{0} isn't connected to Nexo right now.", name)
             return
         }
         close?()
@@ -159,7 +159,7 @@ import SwiftUI
 
     private func status(_ s: PhoneDebugStatus) {
         phoneStatus = s
-        if s.opened == "notification" { note = tr("Tap the AirBridge notification on {0} to open Wireless debugging.", name) }
+        if s.opened == "notification" { note = tr("Tap the Nexo notification on {0} to open Wireless debugging.", name) }
         else if s.opened == "direct" { note = nil }
         send(.phoneStatus(developerOptions: s.developerOptions, wirelessDebugging: s.wirelessDebugging))
     }
@@ -256,7 +256,7 @@ struct ProSetupView: View {
         switch model.step {
         case .intro:
             page(icon: "bolt.horizontal", step: nil, title: tr("Pro Mirroring"),
-                 text: tr("Mirror and control {0} over Android's Wireless debugging. No screen-sharing prompt, no recording chip, quicker response, and control works without AirBridge's accessibility service.", model.name)) {
+                 text: tr("Mirror and control {0} over Android's Wireless debugging. No screen-sharing prompt, no recording chip, quicker response, and control works without Nexo's accessibility service.", model.name)) {
                 bullet(tr("Android 11 or later, on the same Wi-Fi as this Mac"))
                 bullet(tr("A few one-time steps on the phone"))
                 bullet(tr("Normal mirroring stays available as a fallback"))

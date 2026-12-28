@@ -101,7 +101,7 @@ class AirWebBulkTest {
         assertEquals(200, r.code)
         assertEquals("application/zip", r.headers["content-type"])
         assertEquals(r.body.size.toString(), r.headers["content-length"])
-        assertTrue(r.headers["content-disposition"]!!.contains("AirWeb-5-files.zip"))
+        assertTrue(r.headers["content-disposition"]!!.contains("Nexo Web-5-files.zip"))
         val z = unzip(r.body)
         assertEquals(data.keys.toList(), z.keys.toList())
         data.forEach { (n, b) -> assertArrayEquals(n, b, z[n]) }

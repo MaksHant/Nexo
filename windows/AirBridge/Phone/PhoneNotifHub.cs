@@ -184,7 +184,7 @@ namespace AirBridge.Phone
                         if (why == "ongoing") { LastError = Unclearable(cleared); Changed?.Invoke(); return; }
                     }
                     string? text = FailureText(op, why, phone);
-                    if (text != null) { LastError = text; App.Notify("AirBridge", text); Changed?.Invoke(); }
+                    if (text != null) { LastError = text; App.Notify("Nexo", text); Changed?.Invoke(); }
                     break;
                 }
                 case "call_state":
@@ -215,8 +215,8 @@ namespace AirBridge.Phone
                     if (!IsFalse(m, "ok")) return;
                     string reason = Str(m, "reason") switch
                     {
-                        "no_permission" => Words.T("Allow the Phone permission for AirBridge on {0} to answer or end calls from here.", PhoneName(phone)),
-                        "off" => Words.T("Calls are turned off in AirBridge on {0}.", PhoneName(phone)),
+                        "no_permission" => Words.T("Allow the Phone permission for Nexo on {0} to answer or end calls from here.", PhoneName(phone)),
+                        "off" => Words.T("Calls are turned off in Nexo on {0}.", PhoneName(phone)),
                         "no_call" => Words.T("That call has already ended."),
                         _ => Words.T("{0} couldn't do that. Use the phone instead.", PhoneName(phone)),
                     };
@@ -264,7 +264,7 @@ namespace AirBridge.Phone
             {
                 "gone" => op == "dismiss" ? null : Words.T("That notification is no longer on {0}.", p),
                 "no_reply" => Words.T("That notification can't be answered from here."),
-                "off" => Words.T("Notifications are turned off in AirBridge on {0}.", p),
+                "off" => Words.T("Notifications are turned off in Nexo on {0}.", p),
                 _ => op switch
                 {
                     "reply" => Words.T("Couldn't send the reply. Open it on {0} instead.", p),
@@ -388,7 +388,7 @@ namespace AirBridge.Phone
         {
             text = text.Trim();
             if (text.Length == 0) return;
-            if (!IsConnected(n.PhoneId)) { App.Notify("AirBridge", Words.T("{0} isn't connected.", PhoneName(n.PhoneId))); return; }
+            if (!IsConnected(n.PhoneId)) { App.Notify("Nexo", Words.T("{0} isn't connected.", PhoneName(n.PhoneId))); return; }
             PeerBus.Send(n.PhoneId, PhoneWire.Reply(n.Key, text));
         }
 

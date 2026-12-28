@@ -22,7 +22,7 @@ namespace AirBridge
                 new Tip(Words.T("Come back"), null, Words.T("Push back through the side you came in by.")),
                 new Tip(Words.T("Come back from anywhere"), "Esc Esc Esc", Words.T("Quickly, one after the other.")),
                 new Tip(Words.T("Any keyboard works"), null, Words.T("Went from another computer through this one to the phone? Both keyboards type on the phone. Move this computer's own mouse and its keyboard is back here.")),
-                new Tip(Words.T("Choose the sides"), null, Words.T("AirBridge › Displays. Two devices can share a side; pull the end of a tile to divide it.")),
+                new Tip(Words.T("Choose the sides"), null, Words.T("Nexo › Displays. Two devices can share a side; pull the end of a tile to divide it.")),
                 new Tip(Words.T("Hold on to things"), null, Words.T("With the mouse button held the pointer stays, so a selection can go right up to the edge.")),
             }),
             new("", Words.T("Your phone from this keyboard"), Words.T("With the pointer on the phone, the keyboard is the phone's too. Tap a text field and just type."), new[]
@@ -47,21 +47,21 @@ namespace AirBridge
             {
                 new Tip(Words.T("Text, pictures, files"), "Ctrl C|Ctrl V", Words.T("Up to 25 MB for a picture, 100 MB for files.")),
                 new Tip(Words.T("A part of the screen"), "Win Shift S", Words.T("Snip it here, paste it on the phone.")),
-                new Tip(Words.T("From an Android phone by itself"), null, Words.T("Switch on Typing & Clipboard in AirBridge on the phone.")),
-                new Tip(Words.T("From an iPhone"), null, Words.T("Open AirBridge on it, or use its keyboard or Back Tap.")),
-                new Tip(Words.T("Keep something back"), null, Words.T("AirBridge › Clipboard: text that fits a filter is never sent.")),
+                new Tip(Words.T("From an Android phone by itself"), null, Words.T("Switch on Typing & Clipboard in Nexo on the phone.")),
+                new Tip(Words.T("From an iPhone"), null, Words.T("Open Nexo on it, or use its keyboard or Back Tap.")),
+                new Tip(Words.T("Keep something back"), null, Words.T("Nexo › Clipboard: text that fits a filter is never sent.")),
             }),
             new("", Words.T("Send files"), Words.T("Straight over your own Wi-Fi, at full speed, no size limit."), new[]
             {
                 new Tip(Words.T("Drag them over"), null, Words.T("Drag files through the side of the screen and let go on the other device.")),
                 new Tip(Words.T("Drop shelf"), null, Words.T("Drag files to the small target above the tray.")),
-                new Tip(Words.T("From Explorer"), null, Words.T("Right-click › Show more options › Send via AirBridge.")),
-                new Tip(Words.T("To a device without AirBridge"), null, Words.T("AirBridge › AirWeb shows a code. Any phone or computer opens it in its browser.")),
+                new Tip(Words.T("From Explorer"), null, Words.T("Right-click › Show more options › Send via Nexo.")),
+                new Tip(Words.T("To a device without Nexo"), null, Words.T("Nexo › Nexo Web shows a code. Any phone or computer opens it in its browser.")),
             }),
             new("", Words.T("See a screen, take a call"), Words.T("Other devices in a window on this PC."), new[]
             {
-                new Tip(Words.T("The phone's screen"), null, Words.T("AirBridge › Mirror phone. Click, type and scroll in it.")),
-                new Tip(Words.T("Another computer's screen"), null, Words.T("AirBridge › the … next to it › Show its screen.")),
+                new Tip(Words.T("The phone's screen"), null, Words.T("Nexo › Mirror phone. Click, type and scroll in it.")),
+                new Tip(Words.T("Another computer's screen"), null, Words.T("Nexo › the … next to it › Show its screen.")),
                 new Tip(Words.T("Notifications"), null, Words.T("Answer, reply or clear them here; they go from the phone too.")),
                 new Tip(Words.T("Calls"), null, Words.T("They ring here. Answer, decline or mute from the call window.")),
             }),

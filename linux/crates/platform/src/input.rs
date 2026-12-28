@@ -26,7 +26,7 @@ impl Injector {
     pub async fn open_quiet() -> Result<Injector, String> {
         if std::env::var_os("WAYLAND_DISPLAY").is_some() {
             if !token_path().is_file() {
-                return Err("not allowed yet (Set up AirBridge › Control)".into());
+                return Err("not allowed yet (Set up Nexo › Control)".into());
             }
             return Portal::open().await.map(|p| Injector::Portal(Box::new(p)));
         }

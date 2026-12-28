@@ -65,7 +65,7 @@ namespace AirBridge.Phone
             return places.FirstOrDefault(p => { try { return File.Exists(p); } catch { return false; } });
         }
 
-        /// <summary>Only AirBridge itself: this must never become a way to hand out app-ops to anything else.</summary>
+        /// <summary>Only Nexo itself: this must never become a way to hand out app-ops to anything else.</summary>
         public static bool ValidPackage(string p) =>
             (p == "com.shazan.airbridge" || p.StartsWith("com.shazan.airbridge.", StringComparison.Ordinal)) && p.Length <= 80
             && p.All(c => char.IsLetterOrDigit(c) || c == '.' || c == '_');

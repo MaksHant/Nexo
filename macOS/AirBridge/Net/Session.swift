@@ -192,7 +192,7 @@ nonisolated final class Session: @unchecked Sendable {
 
     /// Any plaintext or undecryptable frame after ready (§3.6): encrypted `bye error`, then close.
     private func protocolError(_ why: String) {
-        NSLog("AirBridge: protocol error from \(peerName): \(why)")
+        NSLog("Nexo: protocol error from \(peerName): \(why)")
         closeReason = closeReason ?? "error"
         close(bye: "error")
     }
@@ -542,7 +542,7 @@ nonisolated final class Session: @unchecked Sendable {
         state = .confirming
         confirmStarted = ProcessInfo.processInfo.systemUptime
         if Pairing.debugAutoAccept {
-            NSLog("AirBridge: AIRBRIDGE_DEBUG_AUTO_ACCEPT - accepting \(peerName) (\(digits))")
+            NSLog("Nexo: AIRBRIDGE_DEBUG_AUTO_ACCEPT - accepting \(peerName) (\(digits))")
             userAccepted = true
         } else {
             showPrompt(PairPrompt(id: UUID().uuidString, incoming: true, peerName: peerName, peerPlat: peerPlat,

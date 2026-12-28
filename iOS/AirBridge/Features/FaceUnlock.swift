@@ -31,7 +31,7 @@ import Observation
 
     func unlock(_ id: String, name: String) {
         guard !busy.contains(id) else { return }
-        guard phones[id]?.allowed == true else { AppModel.shared.notice(tr("Turn on unlocking in AirBridge on {0} first", name)); return }
+        guard phones[id]?.allowed == true else { AppModel.shared.notice(tr("Turn on unlocking in Nexo on {0} first", name)); return }
         busy.insert(id)
         let ctx = LAContext()
         ctx.localizedFallbackTitle = ""
@@ -64,10 +64,10 @@ import Observation
         } else if t == "unlock_result", let w = waiting[id], m.str("id") == w.id {
             if m.bool("ok") == true { end(id, tr("{0} unlocked", w.name)); return }
             switch m.str("reason") {
-            case "not_allowed": end(id, tr("Turn on unlocking in AirBridge on {0} first", w.name))
-            case "needs_enroll", "needs_enroll_app": end(id, tr("Set up {0}'s lock in AirBridge there, under Settings › Unlock with a computer", w.name))
-            case "rejected": end(id, tr("{0} didn't accept the lock. If you changed it, set it up again in AirBridge there.", w.name))
-            case "service_off": end(id, tr("AirBridge's accessibility service is off on {0}", w.name))
+            case "not_allowed": end(id, tr("Turn on unlocking in Nexo on {0} first", w.name))
+            case "needs_enroll", "needs_enroll_app": end(id, tr("Set up {0}'s lock in Nexo there, under Settings › Unlock with a computer", w.name))
+            case "rejected": end(id, tr("{0} didn't accept the lock. If you changed it, set it up again in Nexo there.", w.name))
+            case "service_off": end(id, tr("Nexo's accessibility service is off on {0}", w.name))
             case "already_open": end(id, tr("{0} is already open", w.name))
             default: end(id, tr("{0} didn't open. Try again.", w.name))
             }

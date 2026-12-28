@@ -54,7 +54,7 @@ namespace AirBridge.Net
     /// <summary>Where clipboard transfers live: a private cache folder, never Downloads.</summary>
     public static class ClipboardInbox
     {
-        public static string Root => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "AirBridge", "Clipboard");
+        public static string Root => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Nexo", "Clipboard");
         /// <summary>Clipboard data that came in from another device.</summary>
         public static string In => Path.Combine(Root, "in");
         /// <summary>Clipboard data waiting to be sent (an image is written here first).</summary>

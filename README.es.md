@@ -14,8 +14,8 @@ ordenador, manejas el móvil desde el escritorio.
 
 Todo va por tu propia red. Sin cuenta, sin nube, no se recoge nada.
 
-**Versiones:** [github.com/MaksHant/AirBridge/releases](https://github.com/MaksHant/AirBridge/releases) ·
-**Errores:** [github.com/MaksHant/AirBridge/issues](https://github.com/MaksHant/AirBridge/issues) ·
+**Versiones:** [github.com/MaksHant/Nexo/releases](https://github.com/MaksHant/Nexo/releases) ·
+**Errores:** [github.com/MaksHant/Nexo/issues](https://github.com/MaksHant/Nexo/issues) ·
 **Compilarlo tú:** [docs/building.md](docs/building.md) ·
 **Protocolo:** [docs/protocol.md](docs/protocol.md)
 
@@ -26,7 +26,7 @@ Todo va por tu propia red. Sin cuenta, sin nube, no se recoge nada.
   [`relay/`](relay/) y se levanta con un `docker compose`.
 - **Las actualizaciones vienen de este repositorio.** Las apps buscan aquí la versión nueva.
 - Todo lo de la app base: portapapeles, archivos de cualquier tamaño, un solo ratón y teclado, llamadas y
-  notificaciones, pantallas en una ventana, desbloqueo de Android con Touch ID, AirWeb para quien no tiene la app.
+  notificaciones, pantallas en una ventana, desbloqueo de Android con Touch ID, Nexo Web para quien no tiene la app.
 
 Qué funciona dónde: [docs/what-works-where.md](docs/what-works-where.md).
 

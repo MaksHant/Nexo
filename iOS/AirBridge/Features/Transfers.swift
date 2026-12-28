@@ -113,6 +113,6 @@ nonisolated enum PhotoSaver {
             for (u, video) in media {
                 _ = video ? PHAssetChangeRequest.creationRequestForAssetFromVideo(atFileURL: u) : PHAssetChangeRequest.creationRequestForAssetFromImage(atFileURL: u)
             }
-        } completionHandler: { ok, e in if !ok { NSLog("AirBridge: couldn't save to Photos: \(e?.localizedDescription ?? "unknown")") } }
+        } completionHandler: { ok, e in if !ok { NSLog("Nexo: couldn't save to Photos: \(e?.localizedDescription ?? "unknown")") } }
     }
 }

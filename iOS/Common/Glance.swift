@@ -22,7 +22,7 @@ nonisolated struct Glance: Codable, Equatable {
     var clips: [Clip] = []
     var updated = Date.distantPast
 
-    private static let service = "com.shazan.AirBridge.glance"
+    private static let service = "com.shazan.Nexo.glance"
     static let maxClips = 8
     static let maxClipLength = 4000
 

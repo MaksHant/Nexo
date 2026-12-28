@@ -7,14 +7,14 @@ import UniformTypeIdentifiers
 /// in the background may not) and hands it in as `content`; run on its own, the action reads the clipboard itself.
 struct SendClipboardIntent: AppIntent {
     static let title: LocalizedStringResource = "Send Clipboard"
-    static let description = IntentDescription("Sends what you copied to the computers and phones AirBridge is connected to.")
+    static let description = IntentDescription("Sends what you copied to the computers and phones Nexo is connected to.")
     static let openAppWhenRun = false
 
     @Parameter(title: "Content", supportedContentTypes: [.item])
     var content: IntentFile?
 
     static var parameterSummary: some ParameterSummary {
-        Summary("Send \(\.$content) with AirBridge")
+        Summary("Send \(\.$content) with Nexo")
     }
 
     func perform() async throws -> some IntentResult & ProvidesDialog {
@@ -63,7 +63,7 @@ struct AirBridgeShortcuts: AppShortcutsProvider {
         if pb.hasImages, let png = pb.image?.pngData() {
             return await sendImage(png, names: names) ? (tr("Picture sent to {0}", names), true) : (tr("Couldn't send that picture"), false)
         }
-        return (tr("Couldn't read the clipboard. Use the Send Clipboard shortcut from AirBridge's settings."), false)
+        return (tr("Couldn't read the clipboard. Use the Send Clipboard shortcut from Nexo's settings."), false)
     }
 
     private static func sendText(_ text: String, names: String) async -> (String, Bool) {

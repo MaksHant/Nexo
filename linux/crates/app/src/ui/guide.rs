@@ -213,7 +213,7 @@ impl GuideWindow {
         match g.page() {
             Page::Slide(i) => {
                 w.set_kind(0);
-                w.set_eyebrow(tr!("Welcome to AirBridge").into());
+                w.set_eyebrow(tr!("Welcome to Nexo").into());
                 w.set_heading(tr!(SLIDES[i].0).into());
                 w.set_body(tr!(SLIDES[i].1).into());
             }
@@ -234,14 +234,14 @@ impl GuideWindow {
                 w.set_eyebrow(tr!("Last step").into());
                 if phones.is_empty() {
                     w.set_heading(tr!("Pair your phone").into());
-                    w.set_body(tr!("Open AirBridge on your phone, tap Add device and scan this code. On a Mac or PC, open the link from AirBridge's main window, or pick this computer from its list and compare the six digits.").into());
+                    w.set_body(tr!("Open Nexo on your phone, tap Add device and scan this code. On a Mac or PC, open the link from Nexo's main window, or pick this computer from its list and compare the six digits.").into());
                     if let Some(img) = qr::image(&st.link) {
                         w.set_qr(img);
                         w.set_show_qr(true);
                     }
                 } else {
                     w.set_heading(tr!("Paired with {0}", phones.join(", ")).into());
-                    w.set_body(tr!("You're all set. Everything here is also in AirBridge's main window.").into());
+                    w.set_body(tr!("You're all set. Everything here is also in Nexo's main window.").into());
                 }
             }
         }

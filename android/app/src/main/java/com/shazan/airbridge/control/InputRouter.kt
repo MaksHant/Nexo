@@ -25,7 +25,7 @@ data class CapsReport(val on: Boolean, val seq: Long)
  * Never throws back into the network thread.
  */
 object InputRouter {
-    private const val TAG = "AirBridgeInput"
+    private const val TAG = "NexoInput"
 
     @Volatile private var appContext: Context? = null
     @Volatile var target: TargetController? = null

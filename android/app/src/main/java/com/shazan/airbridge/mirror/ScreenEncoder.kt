@@ -35,7 +35,7 @@ class ScreenEncoder private constructor(
     private var suspended = false
 
     companion object {
-        private const val TAG = "AirBridgeMirrorEnc"
+        private const val TAG = "NexoMirrorEnc"
 
         fun mime(codec: String): String = if (codec == "hevc") MediaFormat.MIMETYPE_VIDEO_HEVC else MediaFormat.MIMETYPE_VIDEO_AVC
 

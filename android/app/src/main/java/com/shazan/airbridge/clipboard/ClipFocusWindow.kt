@@ -56,7 +56,7 @@ internal class ClipFocusWindow(private val ctx: Context) {
             gravity = Gravity.TOP or Gravity.LEFT
             // Not alpha = 0: input treats fully transparent layers as invisible and never delivers focus.
             softInputMode = WindowManager.LayoutParams.SOFT_INPUT_STATE_UNCHANGED
-            title = "AirBridge clipboard"
+            title = "Nexo clipboard"
         }
         return try {
             val m = owner.getSystemService(WindowManager::class.java)
@@ -65,7 +65,7 @@ internal class ClipFocusWindow(private val ctx: Context) {
             view = v
             true
         } catch (e: Exception) {
-            Log.w("AirBridge.Clip", "focus window refused: ${e.javaClass.simpleName}")
+            Log.w("Nexo.Clip", "focus window refused: ${e.javaClass.simpleName}")
             false
         }
     }

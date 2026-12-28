@@ -219,7 +219,7 @@ mod tests {
 
     #[test]
     fn own_and_passing_ones_are_left_out() {
-        assert!(skip("AirBridge", "", false));
+        assert!(skip("Nexo", "", false));
         assert!(skip("Phone", "airbridge", false));
         assert!(skip("Volume", "gnome-settings", true));
         assert!(!skip("Thunderbird", "org.mozilla.Thunderbird", false));

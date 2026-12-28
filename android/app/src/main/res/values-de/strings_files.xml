@@ -3,7 +3,7 @@
     <string name="files">Dateien</string>
     <string name="files_received">Empfangen</string>
     <string name="files_empty">Noch keine Dateien</string>
-    <string name="files_empty_sub">Dateien, die an dieses Handy gesendet werden, landen hier und unter Downloads im Ordner AirBridge Transfers.</string>
+    <string name="files_empty_sub">Dateien, die an dieses Handy gesendet werden, landen hier und unter Downloads im Ordner Nexo Transfers.</string>
     <string name="files_from">Von %1$s</string>
     <string name="files_more">Mehr zu %1$s</string>
     <string name="files_share">Teilen</string>

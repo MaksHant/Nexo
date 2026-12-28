@@ -101,7 +101,7 @@ namespace AirBridge.Net.Link
         /// </summary>
         public static string FormatEvent(string lid, string ev, params (string Key, object? Value)[] fields)
         {
-            var sb = new StringBuilder("AirBridge.Link lid=").Append(lid);
+            var sb = new StringBuilder("Nexo.Link lid=").Append(lid);
             // peer/type (if given) go before ev, as in the reference lines.
             foreach (var (k, v) in fields) if (k is "peer" or "type") Append(sb, k, v);
             sb.Append(" ev=").Append(ev);

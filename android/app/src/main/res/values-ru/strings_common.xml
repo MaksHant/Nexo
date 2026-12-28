@@ -12,7 +12,7 @@
     <string name="noun_iphone">iPhone</string>
     <string name="noun_computer">компьютер</string>
     <string name="status_desc">Статус: %1$s</string>
-    <string name="svc_core_name">AirBridge Universal Control</string>
-    <string name="svc_text_name">AirBridge: ввод и буфер обмена</string>
+    <string name="svc_core_name">Nexo Universal Control</string>
+    <string name="svc_text_name">Nexo: ввод и буфер обмена</string>
     <string name="tile_sync_clipboard">Синхронизировать буфер обмена</string>
 </resources>

@@ -143,7 +143,7 @@ const SAID: &[&str] = &[
     "Couldn't unmute the call",
     "Couldn't change the call",
     "the call is over",
-    "AirBridge on the phone isn't allowed to handle calls",
+    "Nexo on the phone isn't allowed to handle calls",
     "calls are off on the phone",
     "The device on that side isn't connected to this computer",
     "Bluetooth (BlueZ) isn't running",
