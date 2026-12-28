@@ -901,9 +901,10 @@ struct MenuView: View {
     // MARK: Header & status
 
     private var header: some View {
-        HStack(alignment: .firstTextBaseline) {
+        HStack(alignment: .center, spacing: 10) {
+            PanelTitleTile()
             Text("Nexo")
-                .font(.system(size: 17, weight: .bold))
+                .font(.system(size: 20, weight: .bold))
                 .foregroundStyle(.primary)
             Spacer()
             if let ip = model.localIP, let port = model.port {
