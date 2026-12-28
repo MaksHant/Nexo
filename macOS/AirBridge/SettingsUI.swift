@@ -371,6 +371,10 @@ struct SettingsView: View {
 
     var body: some View {
         let tab = SettingsTab(rawValue: settingsTab) ?? .general
+        VStack(spacing: 0) {
+        // The traffic lights' own strip: the sky shows through it, and rows stop below it instead of
+        // scrolling under the buttons.
+        Color.clear.frame(height: 28).allowsHitTesting(false)
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 SettingsTabs(selection: $settingsTab)
