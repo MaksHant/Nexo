@@ -13,19 +13,6 @@ struct PanelBackdrop: View {
         return Double(x % 10_000) / 10_000.0
     }
 
-    /// A four-pointed star (the same shape as the app icon): a diamond with concave sides.
-    private func star(at c: CGPoint, radius r: CGFloat) -> Path {
-        var p = Path()
-        let k = r * 0.18
-        p.move(to: CGPoint(x: c.x, y: c.y - r))
-        p.addQuadCurve(to: CGPoint(x: c.x + r, y: c.y), control: CGPoint(x: c.x + k, y: c.y - k))
-        p.addQuadCurve(to: CGPoint(x: c.x, y: c.y + r), control: CGPoint(x: c.x + k, y: c.y + k))
-        p.addQuadCurve(to: CGPoint(x: c.x - r, y: c.y), control: CGPoint(x: c.x - k, y: c.y + k))
-        p.addQuadCurve(to: CGPoint(x: c.x, y: c.y - r), control: CGPoint(x: c.x - k, y: c.y - k))
-        p.closeSubpath()
-        return p
-    }
-
     var body: some View {
         ZStack {
             LinearGradient(
