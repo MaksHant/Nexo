@@ -546,9 +546,19 @@ func formatBytes(_ n: Int64) -> String {
 /// Design tokens: neutral graphite with one calm blue accent (same as the phone app), 4/8/16 spacing, 8–12 pt radii.
 /// Surfaces use system materials so the menu follows light/dark mode with native contrast.
 enum Theme {
-    static let accent = Color(red: 0x5B / 255, green: 0x9D / 255, blue: 0xFF / 255)
-    static let destructive = Color(red: 0xEF / 255, green: 0x44 / 255, blue: 0x44 / 255)
-    static let radius: CGFloat = 10
+    /// Nexo's neon: the green of the icon on one side, its blue on the other.
+    static let accent = Color(red: 0x3E / 255, green: 0xE7 / 255, blue: 0xC8 / 255)
+    static let accentAlt = Color(red: 0x2E / 255, green: 0x9B / 255, blue: 0xFF / 255)
+    /// The green-to-blue sweep used for the switches, the picked tabs and the primary buttons.
+    static let gradient = LinearGradient(colors: [accent, accentAlt], startPoint: .topLeading, endPoint: .bottomTrailing)
+    /// A soft light in the accent colour: what makes a thing look switched on.
+    static let glow = Color(red: 0x3E / 255, green: 0xE7 / 255, blue: 0xC8 / 255).opacity(0.45)
+    static let destructive = Color(red: 0xFF / 255, green: 0x4B / 255, blue: 0x5E / 255)
+    /// The page behind everything and the card on top of it (dark, with a hint of blue-green).
+    static let page = Color(red: 0x06 / 255, green: 0x09 / 255, blue: 0x0D / 255)
+    static let surface = Color(red: 0x0C / 255, green: 0x12 / 255, blue: 0x18 / 255)
+    static let hairline = Color(red: 0x3E / 255, green: 0xE7 / 255, blue: 0xC8 / 255).opacity(0.18)
+    static let radius: CGFloat = 12
     static let xs: CGFloat = 4, sm: CGFloat = 8, md: CGFloat = 16
     static let motion = Animation.easeOut(duration: 0.18)
 }
