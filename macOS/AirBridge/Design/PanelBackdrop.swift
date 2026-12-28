@@ -50,12 +50,12 @@ struct PanelTitleTile: View {
     var body: some View {
         ZStack {
             RoundedRectangle(cornerRadius: 10, style: .continuous)
-                .fill(Color.white.opacity(0.14))
+                .fill(Color.primary.opacity(0.12))
                 .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous)
-                    .strokeBorder(Color.white.opacity(0.20), lineWidth: 1))
+                    .strokeBorder(Color.primary.opacity(0.18), lineWidth: 1))
             Image(systemName: "sparkles")
                 .font(.system(size: 15, weight: .semibold))
-                .foregroundStyle(.white)
+                .foregroundStyle(.primary)
         }
         .frame(width: 34, height: 34)
     }
