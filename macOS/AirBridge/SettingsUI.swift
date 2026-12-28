@@ -175,9 +175,9 @@ struct SettingsTabs: View {
                 .accessibilityAddTraits(on ? .isSelected : [])
             }
         }
-        .padding(2)
-        .background(Rectangle().fill(Color.primary.opacity(0.04)))
-        .overlay(Rectangle().strokeBorder(Theme.hairline, lineWidth: 1))
+        .padding(3)
+        .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(Color.primary.opacity(0.08)))
+        .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(Color.primary.opacity(0.12), lineWidth: 1))
     }
 }
 
