@@ -163,7 +163,11 @@ struct SettingsTabs: View {
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 5)
                         .background {
-                            if on { Capsule().fill(Color.primary.opacity(0.85)).matchedGeometryEffect(id: "tab", in: pill) }
+                            if on {
+                                Capsule().fill(Theme.gradient)
+                                    .matchedGeometryEffect(id: "tab", in: pill)
+                                    .shadow(color: Theme.glow, radius: 8)
+                            }
                         }
                         .contentShape(Capsule())
                 }
