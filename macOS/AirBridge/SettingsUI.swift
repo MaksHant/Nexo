@@ -118,7 +118,7 @@ struct SettingActionRow: View {
                 Spacer(minLength: 8)
                 Text(action).font(.caption.weight(.medium))
                     .padding(.horizontal, 9).padding(.vertical, 3)
-                    .background(Capsule().fill(Color.primary.opacity(0.1)))
+                    .background(Capsule().fill(Theme.gradient.opacity(0.25)))
             }
             .padding(.horizontal, 8)
             .padding(.vertical, 6)
