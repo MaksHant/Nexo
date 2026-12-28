@@ -660,8 +660,10 @@ struct ExpandRowStyle: ButtonStyle {
 struct ActionTile: View {
     let title: String
     let icon: String
+    @Environment(\.colorScheme) private var scheme
     @State private var hovering = false
     var body: some View {
+        let dark = scheme == .dark
         VStack(spacing: 5) {
             Image(systemName: icon).font(.system(size: 17, weight: .regular)).frame(height: 20).foregroundStyle(.primary)
             Text(title).font(.caption).lineLimit(1).minimumScaleFactor(0.8)
@@ -669,9 +671,9 @@ struct ActionTile: View {
         .frame(maxWidth: .infinity)
         .padding(.vertical, 9)
         .background(RoundedRectangle(cornerRadius: 12, style: .continuous)
-            .fill(Color.white.opacity(hovering ? 0.16 : 0.08)))
+            .fill(Color.white.opacity(dark ? (hovering ? 0.16 : 0.08) : (hovering ? 0.62 : 0.44))))
         .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous)
-            .strokeBorder(Color.white.opacity(hovering ? 0.45 : 0.18), lineWidth: 1))
+            .strokeBorder(Color.white.opacity(dark ? (hovering ? 0.45 : 0.18) : (hovering ? 0.85 : 0.6)), lineWidth: 1))
         .contentShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
         .onHover { hovering = $0 }
     }
