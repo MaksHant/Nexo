@@ -58,7 +58,7 @@
 			<array>
 				<string>public.plain-text</string>
 				<string>public.tiff</string>
-			<key>public.png</key>
+				<string>public.png</string>
 			</array>
 		</dict>
 	</array>
