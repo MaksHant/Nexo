@@ -1,9 +1,7 @@
 #!/usr/bin/env python3
-"""Draws the Nexo icon and writes every size the apps need. Only the standard library: no PIL, no cairo.
+"""Draws the Nexo Astra icon and writes every size the apps need. Only the standard library: no PIL, no cairo.
 
     python3 tools/icon/make_icons.py
-
-The shapes and colours live in tools/icon/design.py - change them there and run this again.
 
 Writes into tools/icon/out/:
     icon_1024.png            master (1024×1024)
@@ -11,6 +9,8 @@ Writes into tools/icon/out/:
     icon.ico                 Windows (16…256)
     android/ic_launcher-<density>.png and ic_launcher_round-<density>.png
     linux/nexo-<size>.png
+
+The design: three bright stars on a dark sky, joined by two neon beams that make the letter A (Astra).
 """
 import math
 import os
@@ -18,25 +18,27 @@ import struct
 import subprocess
 import zlib
 
-from design import (ACCENT_A, ACCENT_B, BG_BOTTOM, BG_TOP, C1, C2, CORNER, DOT_R, LINE_HW)
-
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "out")
 
-# How much of the line the eye can see between the two dots: the gradient is stretched over exactly that, so the
-# colour really travels from one end to the other instead of hiding under the dots.
-SPAN = math.hypot(C2[0] - C1[0], C2[1] - C1[1])
-VISIBLE_FROM = DOT_R / SPAN
-VISIBLE_TO = 1.0 - VISIBLE_FROM
+# ---- the design ----
+BG_TOP = (0x0B, 0x12, 0x1E)
+BG_BOTTOM = (0x04, 0x06, 0x0A)
+STAR = (0xFF, 0xFF, 0xFF)          # stars are white-hot
+BEAM_A = (0x5F, 0xF3, 0xFF)        # the left beam: cyan
+BEAM_B = (0x3E, 0x8B, 0xFF)        # the right beam: blue
+
+CORNER = 0.225                     # squircle radius, in a 0..1 square
+# Three stars: two at the bottom, one up top — the corners of an A.
+STARS = [(0.27, 0.72, 0.105), (0.73, 0.72, 0.090), (0.50, 0.27, 0.125)]
+# The beams between them.
+BEAMS = [((0.27, 0.72), (0.50, 0.27)), ((0.50, 0.27), (0.73, 0.72))]
+BEAM_CORE = 0.011                  # half thickness of the bright core of a beam
+BEAM_GLOW = 0.055                  # how far the light of a beam reaches
 
 
 def mix(a, b, t):
     return (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t)
-
-
-def smooth(t):
-    """Smoothstep: 0 at one end, 1 at the other, no jolt in the middle."""
-    return t * t * (3.0 - 2.0 * t)
 
 
 def sd_round_rect(x, y, hw, hh, r):
@@ -55,20 +57,42 @@ def sd_segment(x, y, a, b):
 
 
 def sample(u, v):
-    """Colour and alpha (0 or 255) of one point, in 0..1 coordinates."""
+    """Colour and alpha (0 or 255) of one point, in 0..1 coordinates. Light adds up like light does."""
     if sd_round_rect(u, v, 0.5, 0.5, CORNER) > 0:
         return (0, 0, 0, 0)
-    col = mix(BG_TOP, BG_BOTTOM, v)                    # background: a soft vertical gradient
-    d, h = sd_segment(u, v, C1, C2)
-    if d < LINE_HW:
-        # The visible part of the line, start to end: smooth from one colour into the other.
-        t = (h - VISIBLE_FROM) / (VISIBLE_TO - VISIBLE_FROM)
-        t = 0.0 if t < 0 else 1.0 if t > 1 else t
-        col = mix(ACCENT_A, ACCENT_B, smooth(t))
-    for cx, cy, t in ((C1[0], C1[1], 0.0), (C2[0], C2[1], 1.0)):
-        if math.hypot(u - cx, v - cy) < DOT_R:
-            col = mix(ACCENT_A, ACCENT_B, t)
-    return (col[0], col[1], col[2], 255)
+    base = mix(BG_TOP, BG_BOTTOM, v)
+
+    # Light is collected in floats and added to the sky at the end.
+    light = [0.0, 0.0, 0.0]
+
+    for a, b in BEAMS:
+        d, h = sd_segment(u, v, a, b)
+        c = mix(BEAM_A, BEAM_B, h)
+        if d < BEAM_CORE:                       # the hot core of the beam
+            k = 1.0 - d / BEAM_CORE * 0.35
+            for i in range(3):
+                light[i] += c[i] * k * 1.15
+        g = math.exp(-(d / BEAM_GLOW) ** 2)      # and the neon halo around it
+        for i in range(3):
+            light[i] += c[i] * g * 0.55
+
+    for sx, sy, r in STARS:
+        dx = (u - sx) / r
+        dy = (v - sy) / r
+        # A four-pointed star: the astroid |x|^½ + |y|^½ = 1, which is a diamond with concave sides.
+        s = math.sqrt(abs(dx)) + math.sqrt(abs(dy))
+        if s < 1.0:
+            k = 1.0 - 0.35 * s
+            for i in range(3):
+                light[i] += STAR[i] * k * 1.2
+        g = math.exp(-(dx * dx + dy * dy) / 1.1) * 0.75
+        for i in range(3):
+            light[i] += STAR[i] * g
+
+    r8 = min(255, int(base[0] + light[0] + 0.5))
+    g8 = min(255, int(base[1] + light[1] + 0.5))
+    b8 = min(255, int(base[2] + light[2] + 0.5))
+    return (r8, g8, b8, 255)
 
 
 def render(size, ss=2):
@@ -213,7 +237,7 @@ def main():
     try:
         subprocess.run(["iconutil", "-c", "icns", iconset, "-o", icns], check=True)
         print("wrote AppIcon.icns")
-    except Exception as e:                              # not a Mac, or no iconutil
+    except Exception as e:
         print("no iconutil, skipped AppIcon.icns:", e)
 
     ico_parts = []
