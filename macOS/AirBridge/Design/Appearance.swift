@@ -38,15 +38,22 @@ enum Appearance {
     }
 }
 
-extension View {
-    /// Applies the appearance picked in Settings (or leaves the Mac's own).
-    @ViewBuilder func nexoAppearance() -> some View {
-        switch Appearance.mode {
-        case .light: preferredColorScheme(.light)
-        case .dark: preferredColorScheme(.dark)
-        case .system: self
+/// Watches the setting, so switching it in Settings takes effect at once.
+private struct NexoAppearance: ViewModifier {
+    @AppStorage(Appearance.key) private var mode = AppearanceMode.system.rawValue
+
+    func body(content: Content) -> some View {
+        switch AppearanceMode(rawValue: mode) ?? .system {
+        case .light: content.preferredColorScheme(.light)
+        case .dark: content.preferredColorScheme(.dark)
+        case .system: content.preferredColorScheme(nil)
         }
     }
+}
+
+extension View {
+    /// Applies the appearance picked in Settings (or leaves the Mac's own).
+    func nexoAppearance() -> some View { modifier(NexoAppearance()) }
 }
 
 /// The settings row: an icon, a name and a three-way picker.
