@@ -415,6 +415,9 @@ struct SettingsView: View {
             SettingActionRow(icon: "checklist", title: tr("Set up Nexo"), hint: tr("Permissions, widgets and pairing, step by step"),
                              action: tr("Open")) { SetupGuideWindow.shared.show() }
         }
+        .padding(.vertical, 6)
+        .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Color.primary.opacity(0.09)))
+        .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(Color.primary.opacity(0.10), lineWidth: 1))
         .fixedSize(horizontal: false, vertical: true)
         .padding(.top, Theme.xs)
     }
@@ -427,6 +430,9 @@ struct SettingsView: View {
                              hint: tr("⌘C copies on Windows and Linux too; off: keys as printed"),
                              isOn: Binding(get: { castKeyStyle == "home" }, set: { castKeyStyle = $0 ? "home" : "printed" }))
         }
+        .padding(.vertical, 6)
+        .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Color.primary.opacity(0.09)))
+        .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(Color.primary.opacity(0.10), lineWidth: 1))
         .fixedSize(horizontal: false, vertical: true)
         .padding(.top, Theme.xs)
     }
@@ -446,6 +452,9 @@ struct SettingsView: View {
                              isOn: $showPhoneBattery)
                 .onChange(of: showPhoneBattery) { _, _ in DevicePowerSources.shared.refresh() }
         }
+        .padding(.vertical, 6)
+        .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Color.primary.opacity(0.09)))
+        .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(Color.primary.opacity(0.10), lineWidth: 1))
         .fixedSize(horizontal: false, vertical: true)
         .padding(.top, Theme.xs)
     }
@@ -468,6 +477,9 @@ struct SettingsView: View {
                 ScreenTimeWindow.shared.show()
             }
         }
+        .padding(.vertical, 6)
+        .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Color.primary.opacity(0.09)))
+        .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(Color.primary.opacity(0.10), lineWidth: 1))
         .fixedSize(horizontal: false, vertical: true)
         .padding(.top, Theme.xs)
     }
