@@ -25,8 +25,8 @@ OUT = os.path.join(HERE, "out")
 BG_TOP = (0x0B, 0x12, 0x1E)
 BG_BOTTOM = (0x04, 0x06, 0x0A)
 STAR = (0xFF, 0xFF, 0xFF)          # stars are white-hot
-BEAM_A = (0x3E, 0xE7, 0xC8)        # the left beam: green (the icon's colour)
-BEAM_B = (0x2E, 0x9B, 0xFF)        # the right beam: blue
+BEAM_A = (0x18, 0xE6, 0xA6)        # the left beam: green
+BEAM_B = (0x2A, 0x78, 0xFF)        # the right beam: blue
 
 CORNER = 0.225                     # squircle radius, in a 0..1 square
 # Three stars: two at the bottom, one up top — the corners of an A.
