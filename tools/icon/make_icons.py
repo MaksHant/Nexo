@@ -88,7 +88,7 @@ def sample(u, v):
         if s < 1.0:
             k = 1.0 - 0.35 * s
             for i in range(3):
-                light[i] += STAR[i] * k * 0.92
+                light[i] += STAR[i] * k * 0.86
         # A tighter, weaker halo: a wide white glow on top of a blue beam turns it turquoise.
         g = math.exp(-(dx * dx + dy * dy) / 0.5) * 0.16
         for i in range(3):
