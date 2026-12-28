@@ -321,9 +321,10 @@ extension View {
         self
             .textFieldStyle(.plain)
             .font(.caption)
+            .controlSize(.small)
             .padding(.horizontal, 8)
-            .padding(.vertical, 6)
-            .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(Theme.card))
+            .padding(.vertical, 2)
+            .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(Theme.card))
             .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous)
                 .strokeBorder(Color.primary.opacity(0.12), lineWidth: 1))
     }
