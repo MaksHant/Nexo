@@ -802,7 +802,7 @@ struct MenuView: View {
                 .padding(.horizontal, -Theme.sm)
             }
 
-            Rectangle().fill(Theme.gradient.opacity(0.35)).frame(height: 1)
+            Rectangle().fill(Theme.hairline).frame(height: 1)
 
             VStack(alignment: .leading, spacing: 0) {
                 Button { SettingsWindow.shared.show() } label: {
