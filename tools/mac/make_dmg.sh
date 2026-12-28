@@ -10,7 +10,9 @@ APP="$OUT/Build/Products/Release/AirBridge.app"
 
 echo "== собираю Nexo (Release)…"
 xcodebuild -project macOS/AirBridge.xcodeproj -scheme AirBridge -configuration Release \
-    -destination 'platform=macOS' -derivedDataPath "$OUT" build 2>&1 | tail -15
+    -destination 'platform=macOS' -derivedDataPath "$OUT" \
+    -allowProvisioningUpdates -allowProvisioningDeviceRegistration \
+    build 2>&1 | tail -15
 
 if [ ! -d "$APP" ]; then
     echo "!! сборка не дала приложения ($APP)"
