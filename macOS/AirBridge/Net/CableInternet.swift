@@ -16,10 +16,9 @@ nonisolated enum CableNet {
     static let port: UInt16 = 47652
 
     /// The address this Mac gives its own Thunderbolt Bridge while the cable is the only way out, and its "router".
-    /// A private address with itself as the gateway on purpose: macOS counts a service as a connection (and only
-    /// then applies its proxy settings) when the interface really has an address - without the gateway it stayed
-    /// unconfigured and Safari kept saying the Mac was offline. Nothing is routed anywhere: every request goes to
-    /// the proxy on 127.0.0.1.
+    /// A private address with itself as the gateway: macOS counts a service as a connection (and only then applies
+    /// its proxy settings) when the interface really has an address with a router. Nothing is routed anywhere:
+    /// every request goes to the proxy on 127.0.0.1.
     static let carrierAddress = "10.99.99.1"
     static let carrierMask = "255.255.255.0"
     /// The service made for the purpose on machines that have no Thunderbolt Bridge service yet.
@@ -36,6 +35,14 @@ nonisolated enum CableNet {
         let name: String
         let port: String
         let device: String
+    }
+
+    /// What this Mac really has after everything was set up: the proxy macOS applied, and an answer that came back
+    /// through the phone. The status line says this instead of assuming it worked.
+    enum Verdict: Sendable {
+        case ok
+        case notApplied      // macOS did not take the proxy settings
+        case noAnswer        // the proxy is set, but nothing came back through the phone
     }
 
     /// Runs a short tool (networksetup, route) and waits for it: they all answer at once.
@@ -146,7 +153,7 @@ nonisolated enum CableNet {
     }
 
     /// Gives the service an address (so macOS counts it as a connection) or puts it back on DHCP. The address comes
-    /// with a gateway - itself - or macOS leaves the interface unconfigured.
+    /// with a gateway - itself - or macOS may leave the interface unconfigured.
     static func setCarrierAddress(_ service: String, on: Bool) {
         if on {
             run("/usr/sbin/networksetup", ["-setmanual", service, carrierAddress, carrierMask, carrierAddress])
@@ -179,6 +186,34 @@ nonisolated enum CableNet {
         var answer = [UInt8](repeating: 0, count: 2)
         guard read(fd, &answer, 2) == 2 else { return false }
         return answer[0] == 0x05 && answer[1] == 0x00
+    }
+
+    /// Did it work? Looks at what macOS actually applied, then asks the phone for a page through the proxy.
+    static func verify() -> Verdict {
+        let state = run("/usr/sbin/scutil", ["--proxy"]).text
+        guard state.contains("HTTPEnable : 1"), state.contains("HTTPPort : \(port)") else { return .notApplied }
+        let fd = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP)
+        guard fd >= 0 else { return .noAnswer }
+        defer { close(fd) }
+        var addr = sockaddr_in()
+        addr.sin_len = UInt8(MemoryLayout<sockaddr_in>.size)
+        addr.sin_family = sa_family_t(AF_INET)
+        addr.sin_port = port.bigEndian
+        addr.sin_addr.s_addr = inet_addr("127.0.0.1")
+        let connected = withUnsafePointer(to: &addr) {
+            $0.withMemoryRebound(to: sockaddr.self, capacity: 1) {
+                Darwin.connect(fd, $0, socklen_t(MemoryLayout<sockaddr_in>.size))
+            }
+        } == 0
+        guard connected else { return .noAnswer }
+        let request = Array("GET http://example.com/ HTTP/1.1\r\nHost: example.com\r\nConnection: close\r\n\r\n".utf8)
+        guard write(fd, request, request.count) == request.count else { return .noAnswer }
+        var p = pollfd(fd: fd, events: Int16(POLLIN), revents: 0)
+        guard poll(&p, 1, 8000) > 0 else { return .noAnswer }
+        var buf = [UInt8](repeating: 0, count: 64)
+        let n = read(fd, &buf, buf.count)
+        guard n > 0 else { return .noAnswer }
+        return String(decoding: buf[0..<n], as: UTF8.self).contains(" 200") ? .ok : .noAnswer
     }
 
     /// Does this Mac reach the internet by itself (its own Wi-Fi or Ethernet)? Plain TCP connects, no proxy and no
@@ -325,7 +360,14 @@ final class CableInternet {
             return
         }
         services = targets
-        CableLink.shared.setStatus(tr("The Mac is online through the phone"))
+
+        // Say what actually happened instead of assuming: the settings may not have been applied, or the phone may
+        // not answer through them.
+        switch await CableNet.detached({ CableNet.verify() }) {
+        case .ok: CableLink.shared.setStatus(tr("The Mac is online through the phone"))
+        case .notApplied: CableLink.shared.setStatus(tr("Could not turn the proxy on: {0}", "macOS did not apply it"))
+        case .noAnswer: CableLink.shared.setStatus(tr("The phone did not answer: open AirBridge on it"))
+        }
     }
 
     /// Turns the proxy off and takes the pipe down: the Mac goes back to its own internet.
