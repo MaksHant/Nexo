@@ -3,7 +3,7 @@ import Network
 import Darwin
 import dnssd
 
-/// TCP listener on 47632 (falling back through 47641), advertising `_airbridge._tcp` (§2.2, §2.3).
+/// TCP listener on 47632 (falling back through 47641), advertising `_nexo._tcp` (§2.2, §2.3).
 /// Plain sockets, not NWListener: see [ByteTransport]. The WebSocket upgrade and `/v2` path check happen in `WebSocket`. Runs on `queue`.
 nonisolated final class Server: @unchecked Sendable {
     private let queue: DispatchQueue
@@ -94,7 +94,7 @@ nonisolated final class Server: @unchecked Sendable {
         }
     }
 
-    /// `_airbridge._tcp` with the TXT record of §2.3. mDNSResponder renames on a clash, like the old listener did.
+    /// `_nexo._tcp` with the TXT record of §2.3. mDNSResponder renames on a clash, like the old listener did.
     private func advertise(port: UInt16) {
         if let old = service { DNSServiceRefDeallocate(old); service = nil }
         let txt = Discovery.advertisedTXT()
