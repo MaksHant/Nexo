@@ -15,10 +15,24 @@ nonisolated enum CableNet {
     /// another proxy on either side cannot already be sitting on it.
     static let port: UInt16 = 47652
 
+    /// The address this Mac gives its own Thunderbolt Bridge while the cable is the only way out (link-local, the
+    /// same range macOS picks for itself when a network has no DHCP).
+    static let carrierAddress = "169.254.99.1"
+    static let carrierMask = "255.255.0.0"
+    /// The service made for the purpose on machines that have no Thunderbolt Bridge service yet.
+    static let carrierName = "AirBridge Cable"
+
     /// The status of a short command: did it work, and what did it say.
     struct Answer: Sendable {
         let ok: Bool
         let text: String
+    }
+
+    /// One network service and the hardware port behind it ("Wi-Fi" → en0).
+    struct Service: Sendable {
+        let name: String
+        let port: String
+        let device: String
     }
 
     /// Runs a short tool (networksetup, route) and waits for it: they all answer at once.
@@ -50,16 +64,29 @@ nonisolated enum CableNet {
         p.waitUntilExit()
     }
 
-    /// The network services macOS knows, in its own order: "Wi-Fi", "Ethernet", "Thunderbolt Bridge"…
-    static func services() -> [String] {
+    /// Every network service macOS knows, with the hardware port behind it, in the system's own order.
+    static func serviceList() -> [Service] {
         let order = run("/usr/sbin/networksetup", ["-listnetworkserviceorder"]).text
-        var list: [String] = []
+        var list: [Service] = []
+        var name: String?
         for line in order.split(whereSeparator: \.isNewline).map(String.init) {
-            guard line.hasPrefix("("), !line.contains("Hardware Port"), let r = line.range(of: ") ") else { continue }
-            list.append(String(line[r.upperBound...]))
+            guard line.hasPrefix("("), let r = line.range(of: ") ") else { continue }
+            let body = String(line[r.upperBound...]).trimmingCharacters(in: CharacterSet(charactersIn: ")"))
+            if body.hasPrefix("Hardware Port: ") {
+                let parts = body.components(separatedBy: ", Device: ")
+                if let name, parts.count == 2 {
+                    list.append(Service(name: name,
+                                        port: String(parts[0].dropFirst("Hardware Port: ".count)),
+                                        device: parts[1]))
+                }
+            } else {
+                name = body
+            }
         }
         return list
     }
+
+    static func services() -> [String] { serviceList().map(\.name) }
 
     /// The network service this Mac goes out through right now ("Wi-Fi", "Ethernet"…), if any.
     static func activeService() -> String? {
@@ -67,25 +94,23 @@ nonisolated enum CableNet {
         guard let line = route.split(whereSeparator: \.isNewline).first(where: { $0.contains("interface:") }),
               let device = line.split(separator: ":").last.map({ $0.trimmingCharacters(in: .whitespaces) }),
               !device.isEmpty else { return nil }
-        let order = run("/usr/sbin/networksetup", ["-listnetworkserviceorder"]).text
-        var name: String?
-        for line in order.split(whereSeparator: \.isNewline).map(String.init) {
-            if line.hasPrefix("("), let r = line.range(of: ") ") {
-                if line.contains("Hardware Port") { continue }
-                name = String(line[r.upperBound...])
-            } else if line.contains("Device: \(device)") {
-                return name
-            }
-        }
-        return nil
+        return serviceList().first { $0.device == device }?.name
     }
 
-    /// Where the proxy goes: on the service this Mac goes out through, or - when there is no network at all, which
-    /// is exactly the case this is for - on every service there is, so whichever of them macOS keeps in mind
-    /// carries it.
+    /// Where the proxy goes: on the service this Mac goes out through, or - when there is no network at all - on
+    /// the one that can be brought up without a network behind it (see `carrierService`).
     static func proxyServices() -> [String] {
         if let active = activeService() { return [active] }
         return services()
+    }
+
+    /// macOS takes proxy settings only from a service that has an address, and with no Wi-Fi in reach there is
+    /// none. This Mac's Thunderbolt Bridge is up even with nothing plugged into it, so it gets a link-local address
+    /// for the time the cable is in use; on a machine without one, a service for the cable is made.
+    static func carrierService() -> String? {
+        if let bridge = serviceList().first(where: { $0.port.contains("Thunderbolt Bridge") }) { return bridge.name }
+        let made = run("/usr/sbin/networksetup", ["-createnetworkservice", carrierName, "Thunderbolt Bridge"])
+        return made.status == 0 ? carrierName : nil
     }
 
     /// Points this Mac's traffic at the forwarded port, or stops doing that.
@@ -107,6 +132,15 @@ nonisolated enum CableNet {
         let r = run("/usr/sbin/networksetup", ["-setsecurewebproxystate", service, "off"])
         run("/usr/sbin/networksetup", ["-setsocksfirewallproxystate", service, "off"])
         return Answer(ok: r.status == 0, text: r.text)
+    }
+
+    /// Gives the service an address (so macOS counts it as a connection) or puts it back on DHCP.
+    static func setCarrierAddress(_ service: String, on: Bool) {
+        if on {
+            run("/usr/sbin/networksetup", ["-setmanual", service, carrierAddress, carrierMask])
+        } else {
+            run("/usr/sbin/networksetup", ["-setdhcp", service])
+        }
     }
 
     /// The greeting only: does the phone's proxy answer on the forwarded port? Nothing is sent to the internet, so
@@ -182,6 +216,8 @@ final class CableInternet {
     /// What we turned on, so it can be turned off again: the adb pipe and the services whose proxy we set.
     private var pipe: (serial: String, port: UInt16)?
     private var services: [String] = []
+    /// The service that was given an address to make macOS apply the proxy (no network around), if we did that.
+    private var carrier: String?
     /// The Mac had internet of its own, so the phone's was not taken (said once, not every four seconds).
     private var idleBecauseOwnInternet = false
 
@@ -251,7 +287,16 @@ final class CableInternet {
             CableLink.shared.setStatus(tr("The phone did not answer: open AirBridge on it"))
             return
         }
-        let targets = await CableNet.detached { CableNet.proxyServices() }
+
+        // No network at all: macOS takes proxies only from a service that has an address, so the Thunderbolt Bridge
+        // gets one (it is up even with nothing plugged in), and the proxy goes on it.
+        var targets = await CableNet.detached { CableNet.proxyServices() }
+        if await CableNet.detached({ CableNet.activeService() }) == nil,
+           let bridge = await CableNet.detached({ CableNet.carrierService() }) {
+            await CableNet.detached { CableNet.setCarrierAddress(bridge, on: true) }
+            carrier = bridge
+            targets = [bridge]
+        }
         guard !targets.isEmpty else {
             await off()
             CableLink.shared.setStatus(tr("Could not turn the proxy on: {0}", "no network service"))
@@ -292,10 +337,15 @@ final class CableInternet {
     }
 
     private func turnProxyOff() {
-        guard !services.isEmpty else { return }
-        let list = services
-        services = []
-        for svc in list { CableNet.setProxy(svc, on: false) }
+        if !services.isEmpty {
+            let list = services
+            services = []
+            for svc in list { CableNet.setProxy(svc, on: false) }
+        }
+        if let bridge = carrier {
+            carrier = nil
+            CableNet.setCarrierAddress(bridge, on: false)   // back on DHCP, as it was
+        }
     }
 }
 
