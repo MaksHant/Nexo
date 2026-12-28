@@ -818,7 +818,7 @@ struct MenuView: View {
         }
         .padding(Theme.md)
         .frame(width: 320)
-        .background(Theme.page)
+        .background(PanelBackdrop())
         .animation(reduceMotion ? nil : Theme.motion, value: model.controlStatus)
         .animation(reduceMotion ? nil : Theme.motion, value: model.pairPrompts)
         .onAppear {
