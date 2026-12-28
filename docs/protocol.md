@@ -72,7 +72,7 @@ multicast, an emulator behind NAT) can still be paired by entering its address o
 
 ### 2.3 mDNS / Bonjour
 
-Service type **`_airbridge._tcp`**, domain `local.`. Instance name = the device `name` (the OS may append
+Service type **`_nexo._tcp`**, domain `local.`. Instance name = the device `name` (the OS may append
 ` (2)` on collision - that is fine, clients use the TXT record).
 
 TXT record (all keys required, except `form`):
