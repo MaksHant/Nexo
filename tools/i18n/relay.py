@@ -16,7 +16,7 @@ sys.path.insert(0, HERE)
 import collect
 collect.main()
 
-# 2. The new lines, for every language that has none yet. One file per feature so two of them never fight over a text.
+# 2. The new lines, for every language that has none yet. One file per feature, so two of them never fight over a text.
 new = {}
 for extra in ('i18n/relay.json', 'i18n/cable.json'):
     if not os.path.exists(extra): continue
@@ -37,7 +37,7 @@ for f in files:
     print(lang, len(added), 'added')
 
 # 3. What no language has yet (older texts of the author's, or ones not put in i18n/relay.json): the English keys, so
-they can be translated. Until then the apps show them in English.
+# they can be translated. Until then the apps show them in English.
 keys = json.load(io.open('i18n/keys.json', encoding='utf-8'))
 missing = [k for k in keys if all(k not in own for own in loaded.values())]
 print('no translation yet:', len(missing))
