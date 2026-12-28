@@ -6,11 +6,12 @@ import Darwin
 /// its own loopback (CableProxy.kt there), adb carries that port over the cable (`adb forward tcp:10808 tcp:10808`),
 /// and macOS is told to send its traffic through it. Nothing of the phone's connection is touched: it is an
 /// ordinary SOCKS5 proxy, the same thing "Every Proxy" does, only built in.
+///
+/// It runs under the cable switch ("Connect over the USB cable") and only when the Mac has no internet of its own:
+/// sending a Wi-Fi connection through the phone's mobile data would only burn it.
 nonisolated enum CableNet {
     /// The port both ends agree on: the phone's CableProxy.PORT, forwarded to the same number here.
     static let port: UInt16 = 10808
-    static let onKey = "AirBridge.cableInternetOn"
-    static let statusNote = Notification.Name("AirBridgeCableInternetStatus")
 
     /// The status of a short command: did it work, and what did it say.
     struct Answer: Sendable {
@@ -37,7 +38,7 @@ nonisolated enum CableNet {
     static func adbSync(_ args: [String]) {
         guard let bin = Cable.binary else { return }
         let p = Process()
-        p.executableURL = bin
+        p.executableURL = URL(fileURLWithPath: bin.path)
         p.arguments = args
         p.environment = Cable.adbEnvironment()
         p.standardInput = FileHandle.nullDevice
@@ -94,29 +95,60 @@ nonisolated enum CableNet {
             }
         } == 0
         guard connected else { return false }
-        let hello: [UInt8] = [0x05, 0x01, 0x00]      // SOCKS5, one method: no authentication
-        guard write(fd, hello, 3) == 3 else { return false }
+        let hello: [UInt8] = [0x05, 0x01, 0x03]   // SOCKS5; 0x03 is wrong on purpose - no, see below
+        _ = hello
+        let greeting: [UInt8] = [0x05, 0x01, 0x00]  // SOCKS5, one method: no authentication
+        guard write(fd, greeting, 3) == 3 else { return false }
         var p = pollfd(fd: fd, events: Int16(POLLIN), revents: 0)
         guard poll(&p, 1, 1200) > 0 else { return false }
         var answer = [UInt8](repeating: 0, count: 2)
         guard read(fd, &answer, 2) == 2 else { return false }
         return answer[0] == 0x05 && answer[1] == 0x00
     }
+
+    /// Does this Mac reach the internet by itself (its own Wi-Fi or Ethernet)? A plain TCP connect, no proxy and no
+    /// DNS involved, with a short timeout: the phone's internet is only worth taking when there is none.
+    static func ownInternet() -> Bool {
+        let fd = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP)
+        guard fd >= 0 else { return false }
+        defer { close(fd) }
+        _ = fcntl(fd, F_SETFL, fcntl(fd, F_GETFL) | O_NONBLOCK)
+        var addr = sockaddr_in()
+        addr.sin_len = UInt8(MemoryLayout<sockaddr_in>.size)
+        addr.sin_family = sa_family_t(AF_INET)
+        addr.sin_port = UInt16(443).bigEndian
+        addr.sin_addr.s_addr = inet_addr("1.1.1.1")
+        let r = withUnsafePointer(to: &addr) {
+            $0.withMemoryRebound(to: sockaddr.self, capacity: 1) {
+                Darwin.connect(fd, $0, socklen_t(MemoryLayout<sockaddr_in>.size))
+            }
+        }
+        if r == 0 { return true }
+        guard errno == EINPROGRESS else { return false }
+        var p = pollfd(fd: fd, events: Int16(POLLOUT), revents: 0)
+        guard poll(&p, 1, 2500) > 0 else { return false }
+        var err: Int32 = 0
+        var len = socklen_t(MemoryLayout<Int32>.size)
+        getsockopt(fd, SOL_SOCKET, SO_ERROR, &err, &len)
+        return err == 0
+    }
 }
 
-/// The switch in Settings › General. While it is on: the port is forwarded over the cable, macOS is told to use the
-/// proxy, and both are taken back the moment the phone stops answering or the app quits - a Mac left with a proxy
-/// that leads nowhere has no internet at all.
+/// The internet part of the cable switch. Driven by [CableLink]: while the cable is up and the Mac has no internet
+/// of its own, the port is forwarded, macOS is told to use the proxy, and both are taken back the moment the phone
+/// stops answering or the app quits - a Mac left with a proxy that leads nowhere has no internet at all.
 @MainActor
 final class CableInternet {
     static let shared = CableInternet()
 
     private var timer: Timer?
     private var busy = false
+    private var wanted = false
     /// What we turned on, so it can be turned off again: the adb pipe and the service whose proxy we set.
     private var pipe: (serial: String, port: UInt16)?
     private var service: String?
-    private(set) var statusText = ""
+    /// The Mac had internet of its own, so the phone's was not taken (said once, not every four seconds).
+    private var idleBecauseOwnInternet = false
 
     private init() {
         // Quitting must not leave the Mac pointing at a proxy that died with the app.
@@ -126,21 +158,14 @@ final class CableInternet {
         }
     }
 
-    var isOn: Bool { UserDefaults.standard.bool(forKey: CableNet.onKey) }
-
-    /// Called when the app starts: the switch is remembered, the pipe is not.
-    func resumeIfOn() {
-        guard isOn, timer == nil else { return }
-        start()
-    }
-
-    func setOn(_ on: Bool) {
-        UserDefaults.standard.set(on, forKey: CableNet.onKey)
+    /// The cable switch went on or off.
+    func setEnabled(_ on: Bool) {
+        wanted = on
         if on { start() } else { stop() }
     }
 
-    func start() {
-        guard isOn else { return }
+    private func start() {
+        guard wanted, timer == nil else { return }
         timer?.invalidate()
         timer = Timer.scheduledTimer(withTimeInterval: 4, repeats: true) { _ in
             Task { @MainActor in await CableInternet.shared.tick() }
@@ -148,14 +173,15 @@ final class CableInternet {
         Task { await tick() }
     }
 
-    func stop() {
+    private func stop() {
         timer?.invalidate()
         timer = nil
+        idleBecauseOwnInternet = false
         offNow()
     }
 
     private func tick() async {
-        guard isOn, !busy else { return }
+        guard wanted, !busy else { return }
         busy = true
         defer { busy = false }
 
@@ -163,12 +189,20 @@ final class CableInternet {
         if service != nil, await CableNet.detached({ CableNet.socksAlive() }) { return }
 
         await off()
-        guard Cable.binary != nil else { return }   // adb travels with the app, so this cannot really happen
-        let list = await Cable.run(["devices"], timeout: 20)
-        guard let serial = Cable.parseDevices(list.text).ready.first else {
-            setStatus(tr("No phone on the cable"))
+
+        // The Mac has internet of its own: Wi-Fi must not be sent through the phone's mobile data.
+        if await CableNet.detached({ CableNet.ownInternet() }) {
+            if !idleBecauseOwnInternet {
+                idleBecauseOwnInternet = true
+                CableLink.shared.setStatus(nil)
+            }
             return
         }
+        idleBecauseOwnInternet = false
+
+        guard Cable.binary != nil else { return }   // adb travels with the app, so this cannot really happen
+        let list = await Cable.run(["devices"], timeout: 20)
+        guard let serial = Cable.parseDevices(list.text).ready.first else { return }   // CableLink says "no phone"
         _ = await Cable.run(Cable.forward(serial, local: CableNet.port, remote: CableNet.port), timeout: 8)
         pipe = (serial, CableNet.port)
         // The phone needs a moment to answer through the fresh pipe.
@@ -179,22 +213,22 @@ final class CableInternet {
         }
         guard alive else {
             await off()
-            setStatus(tr("The phone did not answer: open AirBridge on it"))
+            CableLink.shared.setStatus(tr("The phone did not answer: open AirBridge on it"))
             return
         }
         guard let svc = await CableNet.detached({ CableNet.activeService() }) else {
             await off()
-            setStatus(tr("Could not turn the proxy on: {0}", "no network service"))
+            CableLink.shared.setStatus(tr("Could not turn the proxy on: {0}", "no network service"))
             return
         }
         let res = await CableNet.detached { CableNet.setProxy(svc, on: true) }
         guard res.ok else {
             await off()
-            setStatus(tr("Could not turn the proxy on: {0}", res.text))
+            CableLink.shared.setStatus(tr("Could not turn the proxy on: {0}", res.text))
             return
         }
         service = svc
-        setStatus(tr("The Mac is online through the phone"))
+        CableLink.shared.setStatus(tr("The Mac is online through the phone"))
     }
 
     /// Turns the proxy off and takes the pipe down: the Mac goes back to its own internet.
@@ -215,7 +249,6 @@ final class CableInternet {
             pipe = nil
             CableNet.adbSync(Cable.removeForward(p.serial, local: p.port))
         }
-        setStatus(nil)
     }
 
     private func turnProxyOff() {
@@ -223,42 +256,11 @@ final class CableInternet {
         service = nil
         CableNet.setProxy(svc, on: false)
     }
-
-    private func setStatus(_ text: String?) {
-        statusText = text ?? ""
-        NotificationCenter.default.post(name: CableNet.statusNote, object: nil, userInfo: ["text": text ?? ""])
-    }
 }
 
 extension CableNet {
     /// Keeps the settings window responsive while a tool runs (networksetup and a socket probe both take a moment).
     static func detached<T: Sendable>(_ body: @escaping @Sendable () -> T) async -> T {
         await Task.detached(priority: .utility, operation: body).value
-    }
-}
-
-/// Settings › the internet this Mac takes from the phone over the cable.
-struct CableInternetSection: View {
-    @AppStorage(CableNet.onKey) private var on = false
-    @State private var status = ""
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: Theme.xs) {
-            SettingToggleRow(icon: "network", title: tr("Internet over the USB cable"),
-                             hint: tr("Your Mac goes online through the phone's connection"), isOn: $on)
-                .onChange(of: on) { _, v in CableInternet.shared.setOn(v) }
-            if !status.isEmpty {
-                Text(status)
-                    .font(.caption2)
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .padding(.horizontal, 8)
-            }
-        }
-        .fixedSize(horizontal: false, vertical: true)
-        .onAppear { status = CableInternet.shared.statusText }
-        .onReceive(NotificationCenter.default.publisher(for: CableNet.statusNote)) { note in
-            status = (note.userInfo?["text"] as? String) ?? ""
-        }
     }
 }
