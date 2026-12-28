@@ -952,7 +952,7 @@ struct MenuView: View {
                 .padding(.horizontal, 8)
                 .padding(.vertical, 6)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .background(RoundedRectangle(cornerRadius: Theme.radius).fill(Theme.gradient.opacity(0.12)))
+                .background(RoundedRectangle(cornerRadius: Theme.radius).fill(Color.primary.opacity(0.05)))
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
@@ -1017,7 +1017,7 @@ struct MenuView: View {
         }
         .padding(8)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(RoundedRectangle(cornerRadius: Theme.radius).fill(Theme.gradient.opacity(0.12)))
+        .background(RoundedRectangle(cornerRadius: Theme.radius).fill(Color.primary.opacity(0.05)))
         .accessibilityElement(children: .contain)
     }
 
@@ -1506,7 +1506,7 @@ struct AirWebRunningRow: View {
         }
         .padding(.horizontal, 8)
         .padding(.vertical, 6)
-        .background(RoundedRectangle(cornerRadius: Theme.radius).fill(Theme.gradient.opacity(0.12)))
+        .background(RoundedRectangle(cornerRadius: Theme.radius).fill(Color.primary.opacity(0.05)))
         .accessibilityElement(children: .contain)
     }
 }
