@@ -69,7 +69,7 @@ struct Eyebrow: View {
 }
 
 /// A card: lifted surface, a hairline that glows a little in the dark, and a soft shadow in the accent colour.
-struct Panel<Content: View> {
+struct Panel<Content: View>: View {
     var padding: CGFloat = 24
     @ViewBuilder var content: Content
     var body: some View {
