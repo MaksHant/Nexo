@@ -78,10 +78,7 @@ struct Panel<Content: View>: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(RoundedRectangle(cornerRadius: Ink.radius, style: .continuous).fill(Ink.surface))
             .overlay(RoundedRectangle(cornerRadius: Ink.radius, style: .continuous)
-                .strokeBorder(Ink.gradient.opacity(Ink.dark ? 0.45 : 0.0), lineWidth: 1))
-            .overlay(RoundedRectangle(cornerRadius: Ink.radius, style: .continuous)
-                .strokeBorder(Ink.hairline, lineWidth: Ink.dark ? 0 : 1))
-            .shadow(color: Ink.glow, radius: 16, y: 4)
+                .strokeBorder(Ink.hairline, lineWidth: 1))
     }
 }
 
