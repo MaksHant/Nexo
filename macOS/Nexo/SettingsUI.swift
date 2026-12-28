@@ -328,6 +328,7 @@ extension View {
             .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(Theme.card))
             .overlay(RoundedRectangle(cornerRadius: 7, style: .continuous)
                 .strokeBorder(Color.primary.opacity(0.12), lineWidth: 1))
+            .frame(maxWidth: .infinity, alignment: .center)
     }
 }
 
