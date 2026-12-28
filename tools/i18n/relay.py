@@ -18,7 +18,7 @@ collect.main()
 
 # 2. The new lines, for every language that has none yet. One file per feature, so two of them never fight over a text.
 new = {}
-for extra in ('i18n/relay.json', 'i18n/cable.json'):
+for extra in ('i18n/relay.json', 'i18n/cable.json', 'i18n/astra.json'):
     if not os.path.exists(extra): continue
     for k, v in json.load(io.open(extra, encoding='utf-8')).items():
         new.setdefault(k, {}).update(v)
