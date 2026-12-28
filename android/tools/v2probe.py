@@ -599,7 +599,7 @@ async def run_host(args):
     dnssd = None
     if sys.platform == "darwin" and args.bonjour:
         import atexit, signal
-        dnssd = subprocess.Popen(["dns-sd", "-R", args.name, "_airbridge._tcp", "local.", str(port),
+        dnssd = subprocess.Popen(["dns-sd", "-R", args.name, "_nexo._tcp", "local.", str(port),
                                   "v=2", f"id={st['id']}", f"name={args.name}", "plat=linux"],
                                  stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         atexit.register(dnssd.terminate)
