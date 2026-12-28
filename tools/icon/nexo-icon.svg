@@ -22,8 +22,8 @@
 
   <!-- the two beams, first the halo then the hot core -->
   <g filter="url(#glow)" opacity="0.75">
-    <line x1="276" y1="737" x2="512" y2="276" stroke="#5FF3FF" stroke-width="54" stroke-linecap="round"/>
-    <line x1="512" y1="276" x2="748" y2="737" stroke="#3E8BFF" stroke-width="54" stroke-linecap="round"/>
+    <line x1="276" y1="737" x2="512" y2="276" stroke="#3EE7C8" stroke-width="54" stroke-linecap="round"/>
+    <line x1="512" y1="276" x2="748" y2="737" stroke="#2E9BFF" stroke-width="54" stroke-linecap="round"/>
   </g>
   <line x1="276" y1="737" x2="512" y2="276" stroke="url(#beamL)" stroke-width="23" stroke-linecap="round"/>
   <line x1="512" y1="276" x2="748" y2="737" stroke="url(#beamR)" stroke-width="23" stroke-linecap="round"/>
