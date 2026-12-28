@@ -10,8 +10,8 @@ Writes into tools/icon/out/:
     android/ic_launcher-<density>.png and ic_launcher_round-<density>.png
     linux/nexo-<size>.png
 
-The design (variant bridge): a dark rounded square with an arch — the bridge — and a dot at each end: the two
-devices it joins. Red on the left, blue on the right.
+The design (variant knot): a dark rounded square, two dots — two devices, red on the left, blue on the right —
+joined by one line that fades from one colour into the other.
 """
 import math
 import os
@@ -25,16 +25,14 @@ OUT = os.path.join(HERE, "out")
 # ---- the design ----
 BG_TOP = (0x1B, 0x1F, 0x2A)
 BG_BOTTOM = (0x09, 0x0A, 0x0E)
-ACCENT_A = (0xFF, 0x4B, 0x5E)      # red: the left device
-ACCENT_B = (0x2E, 0x9B, 0xFF)      # blue: the right device
+ACCENT_A = (0xFF, 0x4B, 0x5E)      # red: the bottom-left device
+ACCENT_B = (0x2E, 0x9B, 0xFF)      # blue: the top-right device
 
 CORNER = 0.225                     # squircle radius, in a 0..1 square
-ARC_C = (0.5, 0.655)               # centre of the bridge arch
-ARC_R = 0.255                      # its radius
-ARC_HW = 0.036                     # half thickness of the arch
-DOT_R = 0.098                      # the two devices at its ends
-LEFT_DOT = (ARC_C[0] - ARC_R, ARC_C[1])
-RIGHT_DOT = (ARC_C[0] + ARC_R, ARC_C[1])
+DOT_R = 0.115                      # the two devices
+LINE_HW = 0.024                    # half thickness of the line between them
+C1 = (0.335, 0.675)                # bottom-left dot
+C2 = (0.665, 0.325)                # top-right dot
 
 
 def mix(a, b, t):
@@ -48,30 +46,25 @@ def sd_round_rect(x, y, hw, hh, r):
     return math.hypot(ax, ay) + min(max(dx, dy), 0.0) - r
 
 
-def sd_arch(x, y):
-    """Distance to the upper half of the circle (the bridge), y measured downwards."""
-    px, py = x - ARC_C[0], y - ARC_C[1]          # py < 0 is above the centre
-    ang = math.atan2(-py, px)                     # 0 = right, π/2 = up, π = left
-    if ang < 0:
-        ang += 2 * math.pi
-    if ang <= math.pi:                            # the upper half only
-        return abs(math.hypot(px, py) - ARC_R)
-    return min(math.hypot(x - LEFT_DOT[0], y - LEFT_DOT[1]),
-               math.hypot(x - RIGHT_DOT[0], y - RIGHT_DOT[1]))
+def sd_segment(x, y, a, b):
+    px, py = x - a[0], y - a[1]
+    bx, by = b[0] - a[0], b[1] - a[1]
+    h = (px * bx + py * by) / (bx * bx + by * by)
+    h = 0.0 if h < 0 else 1.0 if h > 1 else h
+    return math.hypot(px - bx * h, py - by * h), h
 
 
 def sample(u, v):
     """Colour and alpha (0 or 255) of one point, in 0..1 coordinates."""
     if sd_round_rect(u, v, 0.5, 0.5, CORNER) > 0:
         return (0, 0, 0, 0)
-    col = mix(BG_TOP, BG_BOTTOM, v)                # background: a soft vertical gradient
-    if sd_arch(u, v) < ARC_HW:                     # the bridge itself, red on the left into blue on the right
-        t = (u - LEFT_DOT[0]) / (RIGHT_DOT[0] - LEFT_DOT[0])
-        col = mix(ACCENT_A, ACCENT_B, 0.0 if t < 0 else 1.0 if t > 1 else t)
-    if math.hypot(u - LEFT_DOT[0], v - LEFT_DOT[1]) < DOT_R:
-        col = ACCENT_A
-    if math.hypot(u - RIGHT_DOT[0], v - RIGHT_DOT[1]) < DOT_R:
-        col = ACCENT_B
+    col = mix(BG_TOP, BG_BOTTOM, v)                    # background: a soft vertical gradient
+    d, h = sd_segment(u, v, C1, C2)
+    if d < LINE_HW:
+        col = mix(ACCENT_A, ACCENT_B, h)               # the line between the two devices
+    for cx, cy, t in ((C1[0], C1[1], 0.0), (C2[0], C2[1], 1.0)):
+        if math.hypot(u - cx, v - cy) < DOT_R:
+            col = mix(ACCENT_A, ACCENT_B, t)
     return (col[0], col[1], col[2], 255)
 
 
