@@ -64,13 +64,16 @@ def skipped(rel: Path) -> bool:
     return any(s in rel.name for s in SKIP_NAMES)
 
 
+def tracked():
+    """Only what git keeps: build output, .class files and other junk are never touched."""
+    out = subprocess.run(["git", "-C", str(ROOT), "ls-files", "-z"], capture_output=True, check=True).stdout
+    return [ROOT / rel.decode("utf-8") for rel in out.split(b"\x00") if rel]
+
+
 def text_files():
-    for dirpath, dirnames, filenames in os.walk(ROOT):
-        dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
-        for name in filenames:
-            p = Path(dirpath) / name
-            if not skipped(p.relative_to(ROOT)):
-                yield p
+    for p in tracked():
+        if p.exists() and not skipped(p.relative_to(ROOT)):
+            yield p
 
 
 def read_text(p: Path):
