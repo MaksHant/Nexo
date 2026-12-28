@@ -505,6 +505,12 @@ struct SettingsView: View {
                              backing: .buffered, defer: false)
             w.title = tr("Settings")
             w.isReleasedWhenClosed = false
+            // No grey title bar: the sky goes all the way up, the traffic lights float over it.
+            w.titleVisibility = .hidden
+            w.titlebarAppearsTransparent = true
+            w.styleMask.insert(.fullSizeContentView)
+            w.isOpaque = false
+            w.backgroundColor = .clear
             w.contentView = host
             w.delegate = self
             w.center()
