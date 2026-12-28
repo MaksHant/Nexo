@@ -203,6 +203,8 @@ object ConnectionHub : PeerBus.Transport {
 
     fun onReady(s: Session) {
         val id = s.peerId ?: return
+        // Our own server, so a device paired straight over the network (no QR code) learns it as well.
+        com.shazan.airbridge.connection.transport.Relay.announcement(app)?.let { s.send(it) }
         val old = ready.put(id, s)
         if (s.isClosed) { ready.remove(id, s); return } // finished between becomeReady and here
         WsClient.setQuiet(false) // something connected: the phone looks for the rest again (#43)
@@ -365,6 +367,7 @@ object ConnectionHub : PeerBus.Transport {
     fun route(s: Session, t: String, m: JSONObject) {
         val id = s.peerId ?: return
         when {
+            t == "relay_info" -> com.shazan.airbridge.connection.transport.Relay.adopt(app, m)
             t == "clip" -> ClipboardSync.onRemote(s, m)
             t.startsWith("xfer_") -> s.xfer.onControl(t, m)
             // §10.1 link upgrades are network-half business, never routed to the input half.
