@@ -24,6 +24,7 @@ import com.shazan.airbridge.connection.DeviceOrder
 import com.shazan.airbridge.connection.PeerStatus
 import com.shazan.airbridge.connection.pairing.PairStore
 import com.shazan.airbridge.connection.pairing.PairedPeer
+import com.shazan.airbridge.connection.transport.CableProxy
 import com.shazan.airbridge.connection.transport.NearbyTransport
 import com.shazan.airbridge.connection.transport.RelayAuto
 import com.shazan.airbridge.connection.transport.WsClient
@@ -107,6 +108,9 @@ class AirBridgeService : Service() {
         }
         isRunning = true
         ConnectionHub.start()
+        // The phone's own SOCKS5 proxy for the cable: a computer that forwards this port over USB uses the phone's
+        // internet. Idle unless something connects, and only on 127.0.0.1 (nothing on the Wi-Fi can reach it).
+        CableProxy.acquire()
         ClipboardSync.startListening()
         bubble = FloatingBubble(this)
         BubbleController.onChange = { refreshBubble() }
@@ -275,6 +279,7 @@ class AirBridgeService : Service() {
         bubble = null
         if (isRunning) {
             ClipboardSync.stopListening()
+            CableProxy.release()
             ConnectionHub.stop()
         }
         isRunning = false
