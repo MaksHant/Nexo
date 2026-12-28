@@ -650,7 +650,7 @@ struct ActionTile: View {
     @State private var hovering = false
     var body: some View {
         VStack(spacing: 5) {
-            Image(systemName: icon).font(.system(size: 17, weight: .regular)).frame(height: 20)
+            Image(systemName: icon).font(.system(size: 17, weight: .semibold)).frame(height: 20).foregroundStyle(Theme.accent)
             Text(title).font(.caption).lineLimit(1).minimumScaleFactor(0.8)
         }
         .frame(maxWidth: .infinity)
