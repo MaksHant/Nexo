@@ -109,7 +109,7 @@ nonisolated enum CableNet {
     }
 
     /// Where the proxy goes: on the service this Mac goes out through, or - when there is no network at all - on
-    /// the one that can be brought up without a network behind it (see `carrierService`).
+    /// every service there is, so whichever of them macOS keeps in mind carries it.
     static func proxyServices() -> [String] {
         if let active = activeService() { return [active] }
         return services()
@@ -337,36 +337,25 @@ final class CableInternet {
             return
         }
 
-        // No network at all: macOS takes proxy settings only from a service that has an address, and there is none.
-        // The Thunderbolt Bridge is up even with nothing plugged in, so the proxy goes on it.
+        // First try: the proxy on whatever this Mac goes out through (or on every service, when it goes out through
+        // nothing). Then look at what macOS actually did - and only if it did nothing, give a service an address:
+        // macOS takes proxy settings only from a service that has one, and with no Wi-Fi in reach there is none.
         var targets = await CableNet.detached { CableNet.proxyServices() }
-        var carrierUsed: String?
-        if await CableNet.detached({ CableNet.activeService() }) == nil,
-           let bridge = await CableNet.detached({ CableNet.carrierService() }) {
-            carrierUsed = bridge
-            targets = [bridge]
-        }
         guard !targets.isEmpty else {
             await off()
             CableLink.shared.setStatus(tr("Could not turn the proxy on: {0}", "no network service"))
             return
         }
-        var failure = ""
-        for svc in targets {
-            let res = await CableNet.detached { CableNet.setProxy(svc, on: true) }
-            if !res.ok { failure = res.text }
-        }
-        guard failure.isEmpty else {
-            await off()
-            CableLink.shared.setStatus(tr("Could not turn the proxy on: {0}", failure))
-            return
-        }
+        for svc in targets { _ = await CableNet.detached { CableNet.setProxy(svc, on: true) } }
         services = targets
 
-        // The proxy settings go in BEFORE the address: macOS reads a service's proxies at the moment the service
-        // becomes a connection, so a proxy set afterwards is simply not noticed.
-        if let bridge = carrierUsed {
+        if await CableNet.detached({ CableNet.verify() }) == .notApplied,
+           let bridge = await CableNet.detached({ CableNet.carrierService() }) {
             carrier = bridge
+            if !services.contains(bridge) {
+                _ = await CableNet.detached { CableNet.setProxy(bridge, on: true) }
+                services.append(bridge)
+            }
             await CableNet.detached { CableNet.setCarrierAddress(bridge, on: true) }
             if await CableNet.detached({ CableNet.verify() }) == .notApplied {
                 // Sometimes the manual address is not taken; DHCP makes macOS give the interface an address of its
