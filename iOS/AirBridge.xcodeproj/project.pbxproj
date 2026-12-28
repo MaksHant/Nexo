@@ -598,7 +598,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = AirBridge/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = AirBridge;
+				INFOPLIST_KEY_CFBundleDisplayName = "Nexo Astra";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "So your computers can wake AirBridge for a moment when something is waiting for this iPhone.";
 				INFOPLIST_KEY_NSFaceIDUsageDescription = "To unlock your Android phone from here, after checking it is you.";
@@ -644,7 +644,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = AirBridge/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = AirBridge;
+				INFOPLIST_KEY_CFBundleDisplayName = "Nexo Astra";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "So your computers can wake AirBridge for a moment when something is waiting for this iPhone.";
 				INFOPLIST_KEY_NSFaceIDUsageDescription = "To unlock your Android phone from here, after checking it is you.";
@@ -688,7 +688,7 @@
 				DEVELOPMENT_TEAM = 7BTSHV79B5;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Share/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = AirBridge;
+				INFOPLIST_KEY_CFBundleDisplayName = "Nexo Astra";
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "AirBridge finds your computers and phones on this network and talks to them directly.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -720,7 +720,7 @@
 				DEVELOPMENT_TEAM = 7BTSHV79B5;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Share/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = AirBridge;
+				INFOPLIST_KEY_CFBundleDisplayName = "Nexo Astra";
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "AirBridge finds your computers and phones on this network and talks to them directly.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -752,7 +752,7 @@
 				DEVELOPMENT_TEAM = 7BTSHV79B5;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Widgets/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = AirBridge;
+				INFOPLIST_KEY_CFBundleDisplayName = "Nexo Astra";
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "AirBridge finds your computers and phones on this network and talks to them directly.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -784,7 +784,7 @@
 				DEVELOPMENT_TEAM = 7BTSHV79B5;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Widgets/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = AirBridge;
+				INFOPLIST_KEY_CFBundleDisplayName = "Nexo Astra";
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "AirBridge finds your computers and phones on this network and talks to them directly.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -816,7 +816,7 @@
 				DEVELOPMENT_TEAM = 7BTSHV79B5;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Keyboard/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = AirBridge;
+				INFOPLIST_KEY_CFBundleDisplayName = "Nexo Astra";
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "AirBridge finds your computers and phones on this network and talks to them directly.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -848,7 +848,7 @@
 				DEVELOPMENT_TEAM = 7BTSHV79B5;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Keyboard/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = AirBridge;
+				INFOPLIST_KEY_CFBundleDisplayName = "Nexo Astra";
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "AirBridge finds your computers and phones on this network and talks to them directly.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -880,7 +880,7 @@
 				DEVELOPMENT_TEAM = 7BTSHV79B5;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Broadcast/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = AirBridge;
+				INFOPLIST_KEY_CFBundleDisplayName = "Nexo Astra";
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "AirBridge finds your computers and phones on this network and talks to them directly.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -912,7 +912,7 @@
 				DEVELOPMENT_TEAM = 7BTSHV79B5;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Broadcast/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = AirBridge;
+				INFOPLIST_KEY_CFBundleDisplayName = "Nexo Astra";
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "AirBridge finds your computers and phones on this network and talks to them directly.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
