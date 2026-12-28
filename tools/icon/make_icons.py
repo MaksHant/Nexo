@@ -78,7 +78,7 @@ def sample(u, v):
                 light[i] += c[i] * k * 0.85     # not more than 1: a brighter core burns the colour out
         g = math.exp(-(d / BEAM_GLOW) ** 2)      # and the neon halo around it
         for i in range(3):
-            light[i] += c[i] * g * 0.42
+            light[i] += c[i] * g * 0.26
 
     for sx, sy, r in STARS:
         dx = (u - sx) / r
