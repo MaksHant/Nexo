@@ -905,7 +905,7 @@ struct MenuView: View {
     private var header: some View {
         HStack(alignment: .center, spacing: 10) {
             PanelTitleTile()
-            Text("Nexo")
+            Text("Nexo Astra")
                 .font(.system(size: 20, weight: .bold))
                 .foregroundStyle(.primary)
             Spacer()
