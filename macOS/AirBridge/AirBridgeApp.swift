@@ -662,10 +662,9 @@ struct ActionTile: View {
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 9)
-        .background(RoundedRectangle(cornerRadius: 9).fill(Theme.gradient.opacity(hovering ? 0.30 : 0.16)))
-        .overlay(RoundedRectangle(cornerRadius: 9).strokeBorder(Theme.gradient.opacity(hovering ? 0.85 : 0.45), lineWidth: 1))
-        .shadow(color: hovering ? Theme.glow : .clear, radius: 10)
-        .contentShape(RoundedRectangle(cornerRadius: 9))
+        .background(Rectangle().fill(hovering ? Theme.accent.opacity(0.22) : Color.primary.opacity(0.04)))
+        .overlay(Rectangle().strokeBorder(hovering ? Theme.accent : Theme.hairline, lineWidth: 1))
+        .contentShape(Rectangle())
         .onHover { hovering = $0 }
     }
 }
