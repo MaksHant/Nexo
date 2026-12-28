@@ -1,6 +1,8 @@
-# AirBridge
+<p align="center">
+  <img src="docs/nexo-icon.png" width="180" alt="Nexo">
+</p>
 
-![A Mac, a Windows PC, a Linux laptop, an Android phone and an iPhone, all connected](docs/airbridge.jpg)
+<h1 align="center">Nexo</h1>
 
 Cross-platform clipboard, file transfer, screen mirroring and remote control between Android, iPhone, Mac, Windows and
 Linux: copy on one device and paste on another, drag files between screens, answer calls from the computer, control a
@@ -19,8 +21,8 @@ Everything goes over your own network. No account, no cloud, nothing collected.
   each other (bytes go through the relay, the encryption stays end to end). The server lives in [`relay/`](relay/) and
   ships with a `docker compose` file.
 - **Updates come from this repository.** The apps check for a new version here, not anywhere else.
-- Everything the original app does: clipboard, files of any size, one mouse and keyboard, calls and notifications,
-  screens in a window, Touch ID unlock for Android, AirWeb for people without the app.
+- Everything the base app does: clipboard, files of any size, one mouse and keyboard, calls and notifications, screens
+  in a window, Touch ID unlock for Android, AirWeb for people without the app.
 
 Not every system allows everything: [docs/what-works-where.md](docs/what-works-where.md) shows what works where.
 
@@ -47,5 +49,5 @@ a new version, and that can be switched off.
 
 ## Licence
 
-GNU AGPL v3 — see [LICENSE.md](LICENSE.md). This build is based on the open-source AirBridge project and keeps its
-licence and copyright notices.
+GNU AGPL v3 — see [LICENSE.md](LICENSE.md). Nexo is built on an open-source project; the licence and its copyright
+notices stay as the licence requires.
