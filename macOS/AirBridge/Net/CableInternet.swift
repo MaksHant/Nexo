@@ -108,7 +108,15 @@ nonisolated enum CableNet {
     /// none. This Mac's Thunderbolt Bridge is up even with nothing plugged into it, so it gets a link-local address
     /// for the time the cable is in use; on a machine without one, a service for the cable is made.
     static func carrierService() -> String? {
-        if let bridge = serviceList().first(where: { $0.port.contains("Thunderbolt Bridge") }) { return bridge.name }
+        let list = serviceList()
+        if let bridge = list.first(where: { $0.port.contains("Thunderbolt Bridge") }) {
+            // An older build used to make its own service instead of finding the bridge: two services on one port
+            // only fight each other, so the stray one goes.
+            if bridge.name != carrierName, list.contains(where: { $0.name == carrierName }) {
+                run("/usr/sbin/networksetup", ["-deletenetworkservice", carrierName])
+            }
+            return bridge.name
+        }
         let made = run("/usr/sbin/networksetup", ["-createnetworkservice", carrierName, "Thunderbolt Bridge"])
         return made.status == 0 ? carrierName : nil
     }
