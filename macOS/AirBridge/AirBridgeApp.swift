@@ -673,11 +673,11 @@ struct SectionHeader: View {
     let title: String
     var body: some View {
         HStack(spacing: 6) {
-            Rectangle().fill(Theme.accent).frame(width: 6, height: 6)
+            Rectangle().fill(Color.primary.opacity(0.35)).frame(width: 6, height: 6)
             Text(title.uppercased())
-                .font(.system(size: 11, weight: .bold, design: .monospaced))
-                .foregroundStyle(.primary)
-                .tracking(1.8)
+                .font(.system(size: 11, weight: .semibold))
+                .foregroundStyle(.secondary)
+                .tracking(1.2)
         }
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(.isHeader)
