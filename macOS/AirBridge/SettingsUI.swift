@@ -510,8 +510,9 @@ final class CableLink {
 
     var isOn: Bool { UserDefaults.standard.bool(forKey: Cable.onKey) }
 
-    /// Called when the app starts: the switch is remembered, the pipe is not.
+    /// Called when the app starts: the switches are remembered, the pipes are not.
     func resumeIfOn() {
+        CableInternet.shared.resumeIfOn()
         guard isOn, timer == nil else { return }
         start()
     }
@@ -646,6 +647,7 @@ struct SettingsView: View {
                     dropSettingsSection
                     RelaySettingsSection()
                     CableSettingsSection()
+                    CableInternetSection()
                     if !model.screenCaptureAllowed {
                         Button { model.requestScreenCapture() } label: {
                             Label(tr("Let phones show this Mac's screen…"), systemImage: "rectangle.on.rectangle")
