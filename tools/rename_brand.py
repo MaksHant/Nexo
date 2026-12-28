@@ -8,7 +8,7 @@ Where it looks:
   * i18n/*.json                      every language: keys and translations
   * android/…/res/values*/strings*.xml   the app name and the Android texts
   * source files (*.swift, *.kt, *.cs, *.rs, *.slint, airweb.html) - ONLY inside double-quoted string literals,
-    so class and file names (AirBridgeApp, AirBridgeService, AirBridgeTests…) are left alone
+    and never where the name is glued to a letter (AirBridgeApp, AirWebHTTP…), so code is left alone
   * README*.md and the docs (*.md, *.txt)  the whole text, except LICENSE.md - the licence and its copyright
     notices must stay exactly as they are
 
@@ -23,19 +23,24 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 APPLY = "--apply" in sys.argv
 
 # Order matters: "AirWeb" first, so "AirBridge" never eats part of it.
-RULES = [("AirWeb", "Nexo Web"), ("AirBridge", "Nexo")]
+# Only a stand-alone word: not "AirBridgeApp", not "myAirBridge", not "AirWebHTTP" (an identifier glued to the name,
+# which also happens inside Swift string interpolation `\(AirWebHTTP.render(...))`).
+RULES = [
+    (re.compile(r"(?<![A-Za-z0-9_])AirWeb(?![A-Za-z0-9_])"), "Nexo Web"),
+    (re.compile(r"(?<![A-Za-z0-9_])AirBridge(?![A-Za-z0-9_])"), "Nexo"),
+]
 
 # A double-quoted literal, with escapes; Swift/Kotlin/C#/Rust/Slint all agree on this much.
 LITERAL = re.compile(r'"(?:\\.|[^"\\])*"')
 SOURCE_EXT = (".swift", ".kt", ".cs", ".rs", ".slint")
 SKIP_DIRS = {".git", "build", "node_modules", ".idea", "__pycache__", "out"}
 # Files the licence requires to stay as they are.
-KEEP = {"LICENSE.md", "LICENSE", "airbridge.html"}
+KEEP = {"LICENSE.md", "LICENSE"}
 
 
 def rename(text):
-    for old, new in RULES:
-        text = text.replace(old, new)
+    for rx, new in RULES:
+        text = rx.sub(new, text)
     return text
 
 
