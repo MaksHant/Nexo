@@ -12,7 +12,7 @@ import java.net.Socket
 /**
  * A small SOCKS5 server on this phone's own loopback, so a computer on the other end of a USB cable can use the
  * phone's internet without any app on either side: the computer asks adb to carry a port over the cable
- * (`adb forward tcp:10808 tcp:10808`) and tells macOS to send its traffic through that proxy.
+ * (`adb forward tcp:47652 tcp:47652`) and tells macOS to send its traffic through that proxy.
  *
  * Ordinary SOCKS5 (RFC 1928), no authentication, CONNECT only - the same thing "Every Proxy" and friends do, done
  * here so nothing has to be installed. It listens on 127.0.0.1 only: nothing on the Wi-Fi can reach it.
@@ -22,8 +22,12 @@ import java.net.Socket
 object CableProxy {
     private const val TAG = "AirBridge.CableProxy"
 
-    /** The port both ends agree on (the computer forwards the same number). */
-    const val PORT = 10808
+    /**
+     * The port both ends agree on (the computer forwards the same number). Next to the ports AirBridge already uses
+     * (§2.2: 47632-47641) and away from the usual proxy ports (1080, 8080, 10808…), so no other proxy app on the
+     * phone can already be sitting on it.
+     */
+    const val PORT = 47652
 
     @Volatile private var server: ServerSocket? = null
     private var refs = 0
