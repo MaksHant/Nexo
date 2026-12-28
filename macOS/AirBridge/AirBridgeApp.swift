@@ -554,8 +554,8 @@ enum Theme {
             return NSColor(srgbRed: CGFloat((v >> 16) & 0xFF) / 255, green: CGFloat((v >> 8) & 0xFF) / 255, blue: CGFloat(v & 0xFF) / 255, alpha: 1)
         })
     }
-    /// The one bright colour of the app: Nothing's red, not a rainbow.
-    static let accent = dyn(0xE8252E, 0xD71921)
+    /// The one bright colour of the app: the green of the icon's beam, the same on the panel's sky.
+    static let accent = dyn(0x3EE7C8, 0x0E9C84)
     static let accentAlt = accent
     /// For the places that ask for a gradient: flat, no rainbow.
     static let gradient = LinearGradient(colors: [accent, accent], startPoint: .top, endPoint: .bottom)
