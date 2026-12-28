@@ -36,15 +36,10 @@ nonisolated enum CableNet {
     /// Runs `adb <args>` here and now: for the quit path, where nothing can wait.
     static func adbSync(_ args: [String]) {
         guard let bin = Cable.binary else { return }
-        ADB.prepareHome()
-        var env = ADB.environment(home: ADB.homeDir.path, logPath: Cable.supportDir.appendingPathComponent("adb.log").path)
-        env["ANDROID_ADB_SERVER_PORT"] = String(Cable.serverPort)
-        env.removeValue(forKey: "ADB_USB")
-        env.removeValue(forKey: "ADB_EMU")
         let p = Process()
         p.executableURL = bin
         p.arguments = args
-        p.environment = env
+        p.environment = Cable.adbEnvironment()
         p.standardInput = FileHandle.nullDevice
         p.standardOutput = FileHandle.nullDevice
         p.standardError = FileHandle.nullDevice
