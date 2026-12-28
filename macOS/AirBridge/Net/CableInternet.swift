@@ -15,10 +15,13 @@ nonisolated enum CableNet {
     /// another proxy on either side cannot already be sitting on it.
     static let port: UInt16 = 47652
 
-    /// The address this Mac gives its own Thunderbolt Bridge while the cable is the only way out (link-local, the
-    /// same range macOS picks for itself when a network has no DHCP).
-    static let carrierAddress = "169.254.99.1"
-    static let carrierMask = "255.255.0.0"
+    /// The address this Mac gives its own Thunderbolt Bridge while the cable is the only way out, and its "router".
+    /// A private address with itself as the gateway on purpose: macOS counts a service as a connection (and only
+    /// then applies its proxy settings) when the interface really has an address - without the gateway it stayed
+    /// unconfigured and Safari kept saying the Mac was offline. Nothing is routed anywhere: every request goes to
+    /// the proxy on 127.0.0.1.
+    static let carrierAddress = "10.99.99.1"
+    static let carrierMask = "255.255.255.0"
     /// The service made for the purpose on machines that have no Thunderbolt Bridge service yet.
     static let carrierName = "AirBridge Cable"
 
@@ -105,13 +108,13 @@ nonisolated enum CableNet {
     }
 
     /// macOS takes proxy settings only from a service that has an address, and with no Wi-Fi in reach there is
-    /// none. This Mac's Thunderbolt Bridge is up even with nothing plugged into it, so it gets a link-local address
-    /// for the time the cable is in use; on a machine without one, a service for the cable is made.
+    /// none. This Mac's Thunderbolt Bridge is up even with nothing plugged into it, so it gets an address for the
+    /// time the cable is in use; on a machine without one, a service for the cable is made.
     static func carrierService() -> String? {
         let list = serviceList()
         if let bridge = list.first(where: { $0.port.contains("Thunderbolt Bridge") }) {
             // An older build used to make its own service instead of finding the bridge: two services on one port
-            // only fight each other, so the stray one goes (`-removenetworkservice`, not `-delete…`).
+            // only fight each other, so the stray one goes.
             if bridge.name != carrierName, list.contains(where: { $0.name == carrierName }) {
                 run("/usr/sbin/networksetup", ["-removenetworkservice", carrierName])
             }
@@ -142,10 +145,11 @@ nonisolated enum CableNet {
         return Answer(ok: r.status == 0, text: r.text)
     }
 
-    /// Gives the service an address (so macOS counts it as a connection) or puts it back on DHCP.
+    /// Gives the service an address (so macOS counts it as a connection) or puts it back on DHCP. The address comes
+    /// with a gateway - itself - or macOS leaves the interface unconfigured.
     static func setCarrierAddress(_ service: String, on: Bool) {
         if on {
-            run("/usr/sbin/networksetup", ["-setmanual", service, carrierAddress, carrierMask])
+            run("/usr/sbin/networksetup", ["-setmanual", service, carrierAddress, carrierMask, carrierAddress])
         } else {
             run("/usr/sbin/networksetup", ["-setdhcp", service])
         }
