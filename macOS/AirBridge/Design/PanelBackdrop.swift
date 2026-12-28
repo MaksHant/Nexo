@@ -53,14 +53,10 @@ struct PanelTitleTile: View {
                 .fill(Color.primary.opacity(0.12))
                 .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous)
                     .strokeBorder(Color.primary.opacity(0.18), lineWidth: 1))
-            // Nexo's knot: two dots joined by a line — the same shape as the app icon.
-            ZStack {
-                Capsule().fill(Color.primary)
-                    .frame(width: 25, height: 2.5)
-                    .rotationEffect(.degrees(-45))
-                Circle().fill(Color.primary).frame(width: 8, height: 8).offset(x: -8, y: 8)
-                Circle().fill(Color.primary).frame(width: 8, height: 8).offset(x: 8, y: -8)
-            }
+            // The star of the Astra icon (three of them at icon size; one reads best in this little tile).
+            Image(systemName: "sparkle")
+                .font(.system(size: 17, weight: .semibold))
+                .foregroundStyle(.primary)
         }
         .frame(width: 34, height: 34)
     }
