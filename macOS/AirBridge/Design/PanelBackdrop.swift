@@ -31,7 +31,7 @@ struct PanelBackdrop: View {
             LinearGradient(
                 colors: scheme == .dark
                     ? [Color(red: 0.04, green: 0.10, blue: 0.18), Color(red: 0.04, green: 0.20, blue: 0.26)]
-                    : [Color(red: 0.92, green: 1.00, blue: 0.93), Color(red: 0.72, green: 0.95, blue: 0.81)],
+                    : [Color(red: 0.95, green: 0.98, blue: 1.00), Color(red: 0.74, green: 0.92, blue: 0.93)],
                 startPoint: .top, endPoint: .bottom)
 
             TimelineView(.animation(minimumInterval: 1.0 / 20.0)) { timeline in
