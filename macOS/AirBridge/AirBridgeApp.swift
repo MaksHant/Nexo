@@ -480,7 +480,7 @@ struct AirBridgeApp: App {
     @StateObject private var model = AppModel.shared
 
     var body: some Scene {
-        MenuBarExtra("Nexo", image: "MenuBarIcon") {
+        MenuBarExtra("Nexo Astra", image: "MenuBarIcon") {
             LanguageRoot { MenuView(model: model) }.nexoAppearance()
         }
         .menuBarExtraStyle(.window)
