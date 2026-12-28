@@ -903,10 +903,10 @@ struct MenuView: View {
 
     private var header: some View {
         HStack(alignment: .firstTextBaseline) {
-            Text("Nexo")
-                .font(.system(size: 17, weight: .heavy, design: .rounded))
-                .foregroundStyle(Theme.gradient)
-                .shadow(color: Theme.glow, radius: 8)
+            Text("NEXO")
+                .font(.system(size: 17, weight: .heavy, design: .monospaced))
+                .tracking(2.5)
+                .foregroundStyle(.primary)
             Spacer()
             if let ip = model.localIP, let port = model.port {
                 Label("\(ip):\(String(port))", systemImage: "wifi")
