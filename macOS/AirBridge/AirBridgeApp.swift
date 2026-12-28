@@ -546,18 +546,25 @@ func formatBytes(_ n: Int64) -> String {
 /// Design tokens: neutral graphite with one calm blue accent (same as the phone app), 4/8/16 spacing, 8–12 pt radii.
 /// Surfaces use system materials so the menu follows light/dark mode with native contrast.
 enum Theme {
-    /// Nexo's neon: the green of the icon on one side, its blue on the other.
-    static let accent = Color(red: 0x3E / 255, green: 0xE7 / 255, blue: 0xC8 / 255)
-    static let accentAlt = Color(red: 0x2E / 255, green: 0x9B / 255, blue: 0xFF / 255)
-    /// The green-to-blue sweep used for the switches, the picked tabs and the primary buttons.
-    static let gradient = LinearGradient(colors: [accent, accentAlt], startPoint: .topLeading, endPoint: .bottomTrailing)
-    /// A soft light in the accent colour: what makes a thing look switched on.
-    static let glow = Color(red: 0x3E / 255, green: 0xE7 / 255, blue: 0xC8 / 255).opacity(0.45)
-    static let destructive = Color(red: 0xFF / 255, green: 0x4B / 255, blue: 0x5E / 255)
-    /// The page behind everything and the card on top of it (dark, with a hint of blue-green).
-    static let page = Color(red: 0x06 / 255, green: 0x09 / 255, blue: 0x0D / 255)
-    static let surface = Color(red: 0x0C / 255, green: 0x12 / 255, blue: 0x18 / 255)
-    static let hairline = Color(red: 0x3E / 255, green: 0xE7 / 255, blue: 0xC8 / 255).opacity(0.18)
+    /// Black and white with one bright colour — the green of the icon — and no glow. Colours follow the appearance
+    /// (this Mac's, or the one picked in Settings › Appearance).
+    private static func dyn(_ dark: UInt32, _ light: UInt32) -> Color {
+        Color(nsColor: NSColor(name: nil) { a in
+            let v = a.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua ? dark : light
+            return NSColor(srgbRed: CGFloat((v >> 16) & 0xFF) / 255, green: CGFloat((v >> 8) & 0xFF) / 255, blue: CGFloat(v & 0xFF) / 255, alpha: 1)
+        })
+    }
+    /// The one bright colour of the app.
+    static let accent = dyn(0x3EE7C8, 0x0E9C84)
+    static let accentAlt = accent
+    /// For the places that ask for a gradient: flat, no rainbow.
+    static let gradient = LinearGradient(colors: [accent, accent], startPoint: .top, endPoint: .bottom)
+    /// Nothing glows here.
+    static let glow = Color.clear
+    static let destructive = dyn(0xFF4B5E, 0xD71921)
+    static let page = dyn(0x000000, 0xFFFFFF)
+    static let surface = dyn(0x0C0C0C, 0xF6F6F6)
+    static let hairline = dyn(0x2A2A2A, 0xE2E2E2)
     static let radius: CGFloat = 12
     static let xs: CGFloat = 4, sm: CGFloat = 8, md: CGFloat = 16
     static let motion = Animation.easeOut(duration: 0.18)
