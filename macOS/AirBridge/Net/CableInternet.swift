@@ -2,10 +2,10 @@ import SwiftUI
 import AppKit
 import Darwin
 
-/// The internet this Mac takes from the phone over the cable. AirBridge on the phone runs a small SOCKS5 proxy on
-/// its own loopback (CableProxy.kt there), adb carries that port over the cable (`adb forward tcp:47652 tcp:47652`),
-/// and macOS is told to send its traffic through it. Nothing of the phone's connection is touched: it is an
-/// ordinary SOCKS5 proxy, the same thing "Every Proxy" does, only built in.
+/// The internet this Mac takes from the phone over the cable. AirBridge on the phone runs a small proxy on its own
+/// loopback (CableProxy.kt there), adb carries that port over the cable (`adb forward tcp:47652 tcp:47652`), and
+/// macOS is told to send its traffic through it. Nothing of the phone's connection is touched: it is an ordinary
+/// HTTP proxy, the same thing "Every Proxy" does, only built in.
 ///
 /// It runs under the cable switch ("Connect over the USB cable") and only when the Mac has no internet of its own:
 /// sending a Wi-Fi connection through the phone's mobile data would only burn it.
@@ -89,13 +89,23 @@ nonisolated enum CableNet {
     }
 
     /// Points this Mac's traffic at the forwarded port, or stops doing that.
+    ///
+    /// HTTP and HTTPS proxies, not SOCKS: in a SOCKS request the Mac has to look the host name up itself, and over
+    /// a cable with no network of its own there is nobody to ask (that was "no internet" with a working tunnel). An
+    /// HTTP proxy gets the name inside the request and the phone resolves it.
     static func setProxy(_ service: String, on: Bool) -> Answer {
         if on {
-            run("/usr/sbin/networksetup", ["-setsocksfirewallproxy", service, "127.0.0.1", String(port)])
-            let r = run("/usr/sbin/networksetup", ["-setsocksfirewallproxystate", service, "on"])
-            return Answer(ok: r.status == 0, text: r.text)
+            run("/usr/sbin/networksetup", ["-setwebproxy", service, "127.0.0.1", String(port)])
+            run("/usr/sbin/networksetup", ["-setsecurewebproxy", service, "127.0.0.1", String(port)])
+            let web = run("/usr/sbin/networksetup", ["-setwebproxystate", service, "on"])
+            let secure = run("/usr/sbin/networksetup", ["-setsecurewebproxystate", service, "on"])
+            run("/usr/sbin/networksetup", ["-setsocksfirewallproxystate", service, "off"]) // not used: see above
+            return Answer(ok: web.status == 0 && secure.status == 0,
+                          text: web.text.isEmpty ? secure.text : web.text)
         }
-        let r = run("/usr/sbin/networksetup", ["-setsocksfirewallproxystate", service, "off"])
+        run("/usr/sbin/networksetup", ["-setwebproxystate", service, "off"])
+        let r = run("/usr/sbin/networksetup", ["-setsecurewebproxystate", service, "off"])
+        run("/usr/sbin/networksetup", ["-setsocksfirewallproxystate", service, "off"])
         return Answer(ok: r.status == 0, text: r.text)
     }
 
@@ -125,9 +135,15 @@ nonisolated enum CableNet {
         return answer[0] == 0x05 && answer[1] == 0x00
     }
 
-    /// Does this Mac reach the internet by itself (its own Wi-Fi or Ethernet)? A plain TCP connect, no proxy and no
-    /// DNS involved, with a short timeout: the phone's internet is only worth taking when there is none.
+    /// Does this Mac reach the internet by itself (its own Wi-Fi or Ethernet)? Plain TCP connects, no proxy and no
+    /// DNS involved, with a short timeout: the phone's internet is only worth taking when there is none. Several
+    /// public addresses are tried, since one of them may be blocked on a particular network.
     static func ownInternet() -> Bool {
+        for target in ["1.1.1.1", "8.8.8.8", "9.9.9.9", "77.88.8.8"] where reachable(target) { return true }
+        return false
+    }
+
+    private static func reachable(_ ip: String) -> Bool {
         let fd = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP)
         guard fd >= 0 else { return false }
         defer { close(fd) }
@@ -136,7 +152,7 @@ nonisolated enum CableNet {
         addr.sin_len = UInt8(MemoryLayout<sockaddr_in>.size)
         addr.sin_family = sa_family_t(AF_INET)
         addr.sin_port = UInt16(443).bigEndian
-        addr.sin_addr.s_addr = inet_addr("1.1.1.1")
+        addr.sin_addr.s_addr = inet_addr(ip)
         let r = withUnsafePointer(to: &addr) {
             $0.withMemoryRebound(to: sockaddr.self, capacity: 1) {
                 Darwin.connect(fd, $0, socklen_t(MemoryLayout<sockaddr_in>.size))
@@ -145,7 +161,7 @@ nonisolated enum CableNet {
         if r == 0 { return true }
         guard errno == EINPROGRESS else { return false }
         var p = pollfd(fd: fd, events: Int16(POLLOUT), revents: 0)
-        guard poll(&p, 1, 2500) > 0 else { return false }
+        guard poll(&p, 1, 1500) > 0 else { return false }
         var err: Int32 = 0
         var len = socklen_t(MemoryLayout<Int32>.size)
         getsockopt(fd, SOL_SOCKET, SO_ERROR, &err, &len)
