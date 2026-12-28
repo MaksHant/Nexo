@@ -8,7 +8,7 @@ nonisolated enum Proto {
     static let appVersion = "3.4.0"
     static let platform = "ios"
     static let path = "/v2"
-    static let serviceType = "_airbridge._tcp"
+    static let serviceType = "_nexo._tcp"
     static let serviceDomain = "local."
     /// Clipboard images and files (§5.1): what is worth sending without being asked.
     static let clipImageMaxBytes = 25 * 1024 * 1024
