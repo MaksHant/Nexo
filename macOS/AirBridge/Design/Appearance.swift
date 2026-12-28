@@ -71,7 +71,9 @@ struct AppearanceRow: View {
             .frame(width: 26, height: 26)
             VStack(alignment: .leading, spacing: 1) {
                 Text(tr("Appearance")).font(.callout)
-                Text(tr("Light, dark, or the way this Mac is set")).font(.caption2).foregroundStyle(.secondary).lineLimit(2)
+                // The hint says which one is on, not what the three buttons could do.
+                Text(AppearanceMode(rawValue: mode)?.title ?? "")
+                    .font(.caption2).foregroundStyle(.secondary).lineLimit(2)
             }
             Spacer(minLength: 8)
             // Three little buttons instead of a menu: a menu picker with a long item ("Like this Mac") is as wide
