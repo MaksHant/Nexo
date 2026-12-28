@@ -34,7 +34,7 @@ struct SettingToggleRow: View {
             }
             .padding(.horizontal, 8)
             .padding(.vertical, 6)
-            .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(Theme.accent.opacity(hovering ? 0.12 : 0)))
+            .background(RoundedRectangle(cornerRadius: 4, style: .continuous).fill(Theme.accent.opacity(hovering ? 0.12 : 0)))
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -123,7 +123,7 @@ struct SettingActionRow: View {
             }
             .padding(.horizontal, 8)
             .padding(.vertical, 6)
-            .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(Theme.accent.opacity(hovering ? 0.12 : 0)))
+            .background(RoundedRectangle(cornerRadius: 4, style: .continuous).fill(Theme.accent.opacity(hovering ? 0.12 : 0)))
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
