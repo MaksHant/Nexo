@@ -84,8 +84,8 @@ def sample(u, v):
         if s < 1.0:
             k = 1.0 - 0.35 * s
             for i in range(3):
-                light[i] += STAR[i] * k * 1.2
-        g = math.exp(-(dx * dx + dy * dy) / 1.1) * 0.75
+                light[i] += STAR[i] * k * 0.92
+        g = math.exp(-(dx * dx + dy * dy) / 1.1) * 0.5
         for i in range(3):
             light[i] += STAR[i] * g
 
