@@ -1,9 +1,9 @@
-//! AirBridge's desktop widgets on Linux (Batteries, Screen Time), like the Mac's and Windows' widgets.
+//! Nexo's desktop widgets on Linux (Batteries, Screen Time), like the Mac's and Windows' widgets.
 //!
-//! AirBridge writes what they show to ~/.local/share/airbridge/widgets.json whenever it changes ([`write`]); the widgets
-//! are a small second process (`airbridge --desktop-widgets`, [`run`]) that reads it. That process always draws through
+//! Nexo writes what they show to ~/.local/share/nexo/widgets.json whenever it changes ([`write`]); the widgets
+//! are a small second process (`nexo --desktop-widgets`, [`run`]) that reads it. That process always draws through
 //! X11 (XWayland on a Wayland session), where every desktop keeps a window under the others, on every workspace and out
-//! of the taskbar when asked; it leaves when AirBridge does. Settings › General switches them on.
+//! of the taskbar when asked; it leaves when Nexo does. Settings › General switches them on.
 
 use std::path::PathBuf;
 use std::process::Child;
@@ -15,7 +15,7 @@ use slint::{ComponentHandle, ModelRc, VecModel};
 use crate::ui::{DesktopWidgetsWindow, WApp, WBattery};
 
 fn dir() -> PathBuf {
-    std::env::var_os("XDG_DATA_HOME").map(PathBuf::from).or_else(|| std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".local/share"))).unwrap_or_else(std::env::temp_dir).join("airbridge")
+    std::env::var_os("XDG_DATA_HOME").map(PathBuf::from).or_else(|| std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".local/share"))).unwrap_or_else(std::env::temp_dir).join("nexo")
 }
 
 pub fn data_path() -> PathBuf {
@@ -76,7 +76,7 @@ pub fn run() -> Result<(), Box<dyn std::error::Error>> {
     crate::words::choose(&crate::settings::load(&net::store::default_dir()).language);
     let w = DesktopWidgetsWindow::new()?;
     crate::words!(w);
-    let _ = slint::set_xdg_app_id("airbridge");
+    let _ = slint::set_xdg_app_id("nexo");
     let saved: Option<(i32, i32)> = std::fs::read_to_string(pos_path()).ok().and_then(|t| serde_json::from_str(&t).ok());
     w.on_drag_start({
         let weak = w.as_weak();
@@ -92,7 +92,7 @@ pub fn run() -> Result<(), Box<dyn std::error::Error>> {
     // The window manager carries the drag, so the release never reaches the widgets: where they are is saved from
     // the timer below instead.
     w.on_drag_end(|| {});
-    w.on_open_airbridge(|| {
+    w.on_open_nexo(|| {
         if let Ok(exe) = std::env::current_exe() {
             let _ = std::process::Command::new(exe).spawn();
         }
@@ -123,7 +123,7 @@ pub fn run() -> Result<(), Box<dyn std::error::Error>> {
     };
     slint::Timer::single_shot(Duration::from_millis(200), place);
 
-    // Follows widgets.json; leaves with AirBridge.
+    // Follows widgets.json; leaves with Nexo.
     let parent = std::os::unix::process::parent_id();
     let timer = slint::Timer::default();
     let weak = w.as_weak();

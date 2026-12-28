@@ -59,7 +59,7 @@ local.properties
 __pycache__/
 *.pyc
 .venv/
-.airbridge-probe.json
+.nexo-probe.json
 
 # ---- OS junk ------------------------------------------------------------
 .DS_Store

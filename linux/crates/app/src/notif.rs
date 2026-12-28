@@ -113,7 +113,7 @@ fn photo_path(peer: &str, id: &str) -> PathBuf {
 }
 
 fn icon_dir() -> PathBuf {
-    std::env::var_os("XDG_CACHE_HOME").map(PathBuf::from).or_else(|| std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".cache"))).unwrap_or_else(std::env::temp_dir).join("airbridge/icons")
+    std::env::var_os("XDG_CACHE_HOME").map(PathBuf::from).or_else(|| std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".cache"))).unwrap_or_else(std::env::temp_dir).join("nexo/icons")
 }
 
 fn icon_path(pkg: &str) -> PathBuf {
@@ -124,7 +124,7 @@ fn icon_path(pkg: &str) -> PathBuf {
 pub async fn run(sessions: Sessions, notify: Arc<dyn Fn(Notice) + Send + Sync>, mut rx: mpsc::UnboundedReceiver<ToNotif>) {
     let notifier = Notifier::new().await;
     if notifier.is_none() {
-        eprintln!("airbridge: no desktop notification service: phone notifications show in the panel only");
+        eprintln!("nexo: no desktop notification service: phone notifications show in the panel only");
     }
     let (ev_tx, mut ev_rx) = mpsc::unbounded_channel::<Event>();
     if let Some(n) = notifier.clone() {
@@ -336,7 +336,7 @@ pub async fn run(sessions: Sessions, notify: Arc<dyn Fn(Notice) + Send + Sync>, 
                                     let mut actions: Vec<(String, String)> = vec![("default".into(), open)];
                                     actions.extend(n.acts.iter().map(|(i, l)| (format!("a{i}"), l.clone())));
                                     let icon = icon_path(&n.pkg);
-                                    let icon = if icon.exists() { icon.to_string_lossy().into_owned() } else { "airbridge".into() };
+                                    let icon = if icon.exists() { icon.to_string_lossy().into_owned() } else { "nexo".into() };
                                     let title = match &n.conv {
                                         Some(c) => format!("{c} · {}", n.app),
                                         None if n.title.is_empty() => n.app.clone(),

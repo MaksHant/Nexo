@@ -26,10 +26,10 @@ nonisolated enum Identity {
             if SharedKeychain.set(fresh, service: service, account: "hardware-fingerprint") { secret = fresh }
         }
         guard let secret else { return nil }
-        return SHA256.hash(data: Data("airbridge-hw|".utf8) + secret).prefix(16).map { String(format: "%02x", $0) }.joined()
+        return SHA256.hash(data: Data("nexo-hw|".utf8) + secret).prefix(16).map { String(format: "%02x", $0) }.joined()
     }()
 
-    /// The name the user gave this device in AirBridge. iOS hides the real device name from apps ("iPhone"), so the
+    /// The name the user gave this device in Nexo. iOS hides the real device name from apps ("iPhone"), so the
     /// setup guide asks for one.
     static var name: String {
         if let s = SharedKeychain.string(service: service, account: "device-name"), !s.isEmpty { return s }

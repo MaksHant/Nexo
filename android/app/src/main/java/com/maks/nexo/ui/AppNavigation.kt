@@ -1,0 +1,355 @@
+package com.maks.nexo.ui
+
+import android.Manifest
+import android.content.Context
+import android.os.Build
+import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.ErrorOutline
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import com.maks.nexo.R
+import com.maks.nexo.app.NexoService
+import com.maks.nexo.connection.ConnectionHub
+import com.maks.nexo.connection.NetEvent
+import com.maks.nexo.connection.discovery.Discovery
+import com.maks.nexo.connection.pairing.PairLink
+import com.maks.nexo.connection.pairing.PairStore
+import com.maks.nexo.connection.session.PairMode
+import com.maks.nexo.connection.transport.NearbyTransport
+import com.maks.nexo.connection.transport.Relay
+import com.maks.nexo.connection.transport.RelayAuto
+import com.maks.nexo.connection.transport.WsClient
+import com.maks.nexo.debug.LinkDebugScreen
+import com.maks.nexo.isVpnActive
+import com.maks.nexo.pendingPairLink
+import com.maks.nexo.ui.common.granted
+import com.maks.nexo.ui.common.rememberResumeTick
+import com.maks.nexo.ui.common.toast
+import com.maks.nexo.ui.devices.DevicesScreen
+import com.maks.nexo.ui.files.FilesScreen
+import com.maks.nexo.ui.pairing.AddDeviceScreen
+import com.maks.nexo.ui.pairing.DigitsText
+import com.maks.nexo.ui.pairing.PairingDialog
+import com.maks.nexo.ui.pairing.scan.QrScannerScreen
+import com.maks.nexo.ui.settings.AutoControlGuideScreen
+import com.maks.nexo.ui.settings.SettingsScreen
+import com.maks.nexo.ui.settings.SetupScreen
+import com.maks.nexo.ui.theme.AbTheme
+import com.maks.nexo.ui.theme.Dimens
+import com.maks.nexo.ui.theme.LocalBarRoom
+import com.maks.nexo.ui.theme.LocalPageShown
+import com.maks.nexo.ui.theme.behindGlass
+import com.maks.nexo.ui.theme.rememberGlassPage
+import kotlinx.coroutines.launch
+
+internal enum class Screen { DEVICES, FILES, ADD, SCANNER, SETTINGS, SETUP, AUTO_GUIDE, LINK_DEBUG }
+/** A finished pairing attempt that failed, shown until dismissed. */
+private data class PairError(val message: String)
+private fun pairFailText(ctx: Context, reason: String, name: String): String = when (reason) {
+    "rejected" -> ctx.getString(R.string.pair_fail_rejected, name)
+    "timeout" -> ctx.getString(R.string.pair_fail_timeout)
+    "locked" -> ctx.getString(R.string.pair_fail_locked)
+    "not_pairing" -> ctx.getString(R.string.pair_fail_not_pairing, name)
+    "bad_proof" -> ctx.getString(R.string.pair_fail_bad_proof)
+    "different device at that address" -> ctx.getString(R.string.pair_fail_wrong_device)
+    "", "handshake timeout" -> ctx.getString(R.string.pair_fail_unreachable, name)
+    else -> ctx.getString(R.string.pair_fail_other, name, reason)
+}
+
+/** Is something listening at [host]:[port] right now? Asked on a worker thread (never on the UI thread). */
+private fun listening(host: String, port: Int, onDone: (Boolean) -> Unit) {
+    Thread {
+        val ok = try {
+            java.net.Socket().use { it.connect(java.net.InetSocketAddress(host, port), 500); true }
+        } catch (_: Exception) { false }
+        ConnectionHub.main.post { onDone(ok) }
+    }.apply { isDaemon = true }.start()
+}
+
+@Composable
+internal fun NexoRoot() {
+    val ctx = LocalContext.current
+    val paired by PairStore.peers.collectAsState()
+    val pending by NearbyTransport.pending.collectAsState()
+    val progress by ConnectionHub.pairing.collectAsState()
+    val resumeTick = rememberResumeTick()
+
+    var screen by rememberSaveable { mutableStateOf(if (PairStore.isEmpty()) Screen.ADD else Screen.DEVICES) }
+    // Where the computer guide was opened from (Settings or the setup screen), so Back returns there.
+    var guideFrom by rememberSaveable { mutableStateOf(Screen.SETTINGS) }
+    // "VPN is on" only when the VPN actually gets in the way: a VPN is up, there are paired devices, and none of them has
+    // connected after a fair wait. With split tunnelling or a VPN that allows the local network (Proton, …) devices
+    // connect fine, and warning on every launch was just noise.
+    var showVpnWarning by remember { mutableStateOf(false) }
+    val linkStatus by ConnectionHub.status.collectAsState()
+    LaunchedEffect(Unit) {
+        kotlinx.coroutines.delay(15_000)
+        val anyConnected = ConnectionHub.status.value.values.any { it == com.maks.nexo.connection.PeerStatus.CONNECTED }
+        showVpnWarning = isVpnActive(ctx) && !PairStore.isEmpty() && !anyConnected
+    }
+    // A device connecting proves the local network gets through: take the warning away.
+    LaunchedEffect(linkStatus) {
+        if (linkStatus.values.any { it == com.maks.nexo.connection.PeerStatus.CONNECTED }) showVpnWarning = false
+    }
+    var pairError by remember { mutableStateOf<PairError?>(null) }
+    // The address of a computer from its QR code (id, host, port): kept until its pairing is done, so the two
+    // can meet over the local network even where it drops the announcements (offices often do).
+    var pendingLan by remember { mutableStateOf<Triple<String, String, Int>?>(null) }
+
+    // Nothing is asked up front: notifications are asked once something is paired (incoming files and
+    // pairing requests show there), "Display over other apps" only when the clipboard bubble is turned on
+    // (Settings), Nearby only from its own card, the camera only for "Scan QR code".
+    val notifLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
+    fun askNotificationsOnce() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU || granted(ctx, Manifest.permission.POST_NOTIFICATIONS)) return
+        val prefs = ctx.getSharedPreferences("NexoPrefs", Context.MODE_PRIVATE)
+        if (prefs.getBoolean("NOTIF_ASKED", false)) return
+        prefs.edit().putBoolean("NOTIF_ASKED", true).apply()
+        notifLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+    }
+    LaunchedEffect(Unit) {
+        kotlinx.coroutines.delay(600) // after the first picture of the app
+        com.maks.nexo.transfer.ReceivedList.watch(ctx)
+    }
+    LaunchedEffect(Unit) {
+        if (NexoService.shouldRun(ctx)) NexoService.start(ctx)
+        if (!PairStore.isEmpty()) askNotificationsOnce()
+    }
+
+    LaunchedEffect(Unit) {
+        ConnectionHub.events.collect { e ->
+            when (e) {
+                is NetEvent.PairResult -> {
+                    if (e.ok) {
+                        // The address the QR code carried is the computer's own network address: remember it.
+                        pendingLan?.let { (id, host, port) -> PairStore.updateMeta(id, host = host, port = port); pendingLan = null }
+                        com.maks.nexo.UsedPairLink.paired(ctx)
+                        pairError = null
+                        screen = Screen.DEVICES
+                        toast(ctx, ctx.getString(R.string.paired_with, e.peerName))
+                        // Both sides (also the phone that only accepted) keep the new connection alive.
+                        NexoService.start(ctx)
+                        askNotificationsOnce()
+                    } else {
+                        if (e.reason != "cancelled") pairError = PairError(pairFailText(ctx, e.reason, e.peerName.ifBlank { ctx.getString(R.string.the_device) }))
+                        NexoService.stopIfIdle(ctx)
+                    }
+                }
+                is NetEvent.PairAgain -> {
+                    Toast.makeText(ctx, ctx.getString(R.string.pair_again, e.peerName), Toast.LENGTH_LONG).show()
+                    NexoService.stopIfIdle(ctx)
+                }
+            }
+        }
+    }
+    LaunchedEffect(paired.isEmpty()) {
+        if (paired.isEmpty() && screen == Screen.DEVICES) screen = Screen.ADD
+    }
+
+    fun startPair(name: String, plat: String, host: String, port: Int, id: String?, mode: PairMode) {
+        NexoService.start(ctx)
+        pairError = null
+        WsClient.pair(host, port, id, mode, name, plat)
+    }
+
+    /**
+     * Shared by the QR scanner and opened `nexo://pair` links. Returns true if pairing started.
+     *
+     * The code carries the computer's address on its own network (`addr`, `port`) and, when the user set one up,
+     * its server (`r`) and key (`rk`). The local address is tried first - half a second - and only a computer that
+     * does not answer there is paired through the server; a computer that is on one Wi-Fi (or on the phone's own
+     * hotspot) is therefore paired over the local network, and the server is only the fallback.
+     */
+    fun handlePairLink(raw: String): Boolean {
+        val link = PairLink.parse(raw)
+        if (link == null) { toast(ctx, ctx.getString(R.string.not_a_pairing_code)); return false }
+        val uri = android.net.Uri.parse(raw.trim())
+        uri.getQueryParameter("r")?.trim()?.takeIf { it.startsWith("http") }?.let { Relay.setAddress(ctx, it) }
+        uri.getQueryParameter("rk")?.trim()?.takeIf { it.isNotEmpty() }?.let { Relay.setKey(ctx, it) }
+        if (uri.getQueryParameter("r") != null && Relay.address(ctx).isNotBlank()) RelayAuto.setOn(ctx, true)
+        val lan = link.addr?.trim()?.takeIf { it.isNotEmpty() }?.let { a -> link.port.takeIf { it in 1..65535 }?.let { p -> a to p } }
+        if (lan != null) {
+            pendingLan = Triple(link.id, lan.first, lan.second)
+            // An already paired device can use it at once; a new pairing gets it the moment it is done.
+            if (PairStore.get(link.id) != null) {
+                PairStore.updateMeta(link.id, host = lan.first, port = lan.second)
+                WsClient.retryAllNow(unpause = true)
+            }
+        }
+        pairError = null
+        screen = Screen.ADD
+
+        fun viaRelay() {
+            NexoService.start(ctx)
+            Relay.pairThroughRelay(ctx, link.id, link.secret, link.name, link.plat) { err ->
+                val local = Discovery.lookup(link.id) ?: lan
+                if (local != null && local.second in 1..65535) {
+                    startPair(link.name, link.plat, local.first, local.second, link.id, PairMode.Qr(link.secret))
+                } else {
+                    pairError = PairError(ctx.getString(R.string.pair_relay_failed, err))
+                    NexoService.stopIfIdle(ctx)
+                }
+            }
+        }
+
+        val local = Discovery.lookup(link.id) ?: lan
+        val onRelay = RelayAuto.isOn(ctx) && Relay.address(ctx).isNotBlank()
+        if (local != null && local.second in 1..65535) {
+            // Nothing here yet: a quick look at that address decides between Wi-Fi and the server.
+            listening(local.first, local.second) { alive ->
+                if (alive || !onRelay) startPair(link.name, link.plat, local.first, local.second, link.id, PairMode.Qr(link.secret))
+                else viaRelay()
+            }
+            return true
+        }
+        if (onRelay) { viaRelay(); return true }
+        toast(ctx, ctx.getString(R.string.not_on_network, link.name))
+        return false
+    }
+
+    val openedLink by pendingPairLink
+    LaunchedEffect(openedLink) {
+        val raw = openedLink ?: return@LaunchedEffect
+        pendingPairLink.value = null
+        com.maks.nexo.UsedPairLink.started(raw)
+        handlePairLink(raw)
+    }
+
+    if (showVpnWarning) {
+        AlertDialog(
+            onDismissRequest = { showVpnWarning = false },
+            icon = { Icon(Icons.Outlined.ErrorOutline, contentDescription = null) },
+            title = { Text(stringResource(R.string.vpn_title)) },
+            text = { Text(stringResource(R.string.vpn_body)) },
+            confirmButton = { TextButton(onClick = { showVpnWarning = false }) { Text(stringResource(R.string.ok)) } },
+        )
+    }
+
+    progress?.let { p ->
+        PairingDialog(p, onConfirm = { NexoService.start(ctx); ConnectionHub.confirmPairing(true) }, onCancel = { ConnectionHub.cancelPairing() })
+    }
+    if (progress == null) pairError?.let { err ->
+        AlertDialog(
+            onDismissRequest = { pairError = null },
+            icon = { Icon(Icons.Outlined.ErrorOutline, contentDescription = null, tint = AbTheme.status.danger) },
+            title = { Text(stringResource(R.string.pair_failed_title)) },
+            text = { Text(err.message) },
+            confirmButton = { TextButton(onClick = { pairError = null }) { Text(stringResource(R.string.ok)) } },
+        )
+    }
+
+    pending.firstOrNull()?.let { p ->
+        AlertDialog(
+            onDismissRequest = {},
+            title = { Text(stringResource(R.string.pair_with_q, p.name)) },
+            text = {
+                Column {
+                    Text(stringResource(R.string.same_code_phones), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Spacer(Modifier.height(Dimens.md))
+                    DigitsText(p.digits)
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    NexoService.start(ctx)
+                    NearbyTransport.confirm(p.endpointId, true)
+                }) { Text(stringResource(R.string.pair)) }
+            },
+            dismissButton = { TextButton(onClick = { NearbyTransport.confirm(p.endpointId, false) }) { Text(stringResource(R.string.reject)) } },
+        )
+    }
+
+    @Composable fun Page(which: Screen) = when (which) {
+        Screen.DEVICES -> DevicesScreen(
+            paired = paired,
+            onForget = { peer ->
+                ConnectionHub.forget(peer.id)
+                if (PairStore.isEmpty()) {
+                    NexoService.stopIfIdle(ctx)
+                    screen = Screen.ADD
+                }
+            },
+        )
+
+        Screen.FILES -> FilesScreen(onBack = { screen = Screen.DEVICES })
+
+        Screen.SETTINGS -> SettingsScreen(
+            tab = paired.isNotEmpty(),
+            onBack = { screen = if (paired.isEmpty()) Screen.ADD else Screen.DEVICES },
+            onOpenLinkDebug = { screen = Screen.LINK_DEBUG },
+            onOpenSetup = { screen = Screen.SETUP },
+            onOpenGuide = { guideFrom = Screen.SETTINGS; screen = Screen.AUTO_GUIDE },
+        )
+
+        Screen.SETUP -> SetupScreen(onBack = { screen = Screen.SETTINGS }, onOpenGuide = { guideFrom = Screen.SETUP; screen = Screen.AUTO_GUIDE })
+        Screen.AUTO_GUIDE -> AutoControlGuideScreen(onBack = { screen = guideFrom })
+        Screen.LINK_DEBUG -> LinkDebugScreen(onBack = { screen = Screen.SETTINGS })
+
+        Screen.ADD -> AddDeviceScreen(
+            pairedIds = paired.map { it.id }.toSet(),
+            onPickHost = { h -> startPair(h.name, h.plat, h.host, h.port, h.id, PairMode.Confirm(auto = false)) },
+            onPickAddress = { host, port -> startPair(host, "", host, port, null, PairMode.Confirm(auto = false)) },
+            onBack = if (paired.isNotEmpty()) ({ screen = Screen.DEVICES }) else null,
+            onOpenScanner = { screen = Screen.SCANNER },
+            onOpenSettings = { screen = Screen.SETTINGS },
+        )
+
+        Screen.SCANNER -> QrScannerScreen(
+            onCancel = { screen = Screen.ADD },
+            onPair = { raw -> handlePairLink(raw) },
+        )
+    }
+
+    // Nothing paired yet = there is one thing to do, and no tabs to get lost in.
+    if (!hasTabs(screen) || paired.isEmpty()) { Page(screen); return }
+    val kept = rememberSaveableStateHolder()
+    // A tab that was opened stays there, only not shown: going back to it costs nothing.
+    val opened = remember { androidx.compose.runtime.mutableStateListOf<Screen>() }
+    if (screen !in opened) opened += screen
+    val page = rememberGlassPage()
+    Box(Modifier.fillMaxSize()) {
+        // The pages run on under the glass; LocalBarRoom lets their last line be scrolled clear of it.
+        val room = TAB_BAR_ROOM + WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+        Box(Modifier.fillMaxSize().behindGlass(page, MaterialTheme.colorScheme.background).consumeWindowInsets(WindowInsets.navigationBars)) {
+            for (tab in opened) androidx.compose.runtime.key(tab) {
+                CompositionLocalProvider(LocalBarRoom provides room, LocalPageShown provides (tab == screen)) {
+                    Box(Modifier.fillMaxSize().layout { m, c -> val p = m.measure(c); layout(p.width, p.height) { if (tab == screen) p.place(0, 0) } }) {
+                        kept.SaveableStateProvider(tab.name) { Page(tab) }
+                    }
+                }
+            }
+        }
+        TabBar(page, screen, Modifier.align(Alignment.BottomCenter), onPick = { screen = it }, onAdd = { screen = Screen.ADD })
+    }
+}

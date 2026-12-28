@@ -52,7 +52,7 @@ pub fn save_dir() -> PathBuf {
         .map(PathBuf::from)
         .filter(|p| p.is_absolute())
         .unwrap_or_else(|| home.join("Downloads"));
-    downloads.join("AirBridge Transfers")
+    downloads.join("Nexo Transfers")
 }
 
 enum Write_ {
@@ -81,7 +81,7 @@ pub type ClipSink = Box<dyn Fn(Vec<(PathBuf, String)>) + Send>;
 
 /// §5.1: received clipboard images and files are kept here (a private cache, cleared after a day), not in Downloads.
 fn clip_dir() -> PathBuf {
-    let base = std::env::var_os("XDG_CACHE_HOME").map(PathBuf::from).or_else(|| std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".cache"))).unwrap_or_else(std::env::temp_dir).join("airbridge/clipboard");
+    let base = std::env::var_os("XDG_CACHE_HOME").map(PathBuf::from).or_else(|| std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".cache"))).unwrap_or_else(std::env::temp_dir).join("nexo/clipboard");
     if let Ok(list) = std::fs::read_dir(&base) {
         for e in list.flatten() {
             let old = e.metadata().ok().and_then(|m| m.modified().ok()).and_then(|t| t.elapsed().ok()).is_some_and(|age| age.as_secs() > 86_400);
@@ -306,7 +306,7 @@ fn title(names: &[String]) -> String {
 /// Writes one transfer. Ok(true): every file saved; Ok(false): cancelled; Err: could not write.
 #[allow(clippy::too_many_arguments)]
 fn receive(hub: &Hub, peer: &str, id: u32, dir: &Path, files: &[FileInfo], names: &[String], every: Option<u64>, rx: mpsc::Receiver<Write_>, t: &mut Transfer) -> Result<bool, String> {
-    let parts: Vec<PathBuf> = names.iter().map(|n| dir.join(format!("{n}.airbridge-part"))).collect();
+    let parts: Vec<PathBuf> = names.iter().map(|n| dir.join(format!("{n}.nexo-part"))).collect();
     let cleanup = || {
         for p in &parts {
             let _ = std::fs::remove_file(p);
@@ -480,7 +480,7 @@ pub fn desktop_notice(title: &str, body: &str) {
         let Ok(rt) = tokio::runtime::Builder::new_current_thread().enable_all().build() else { return };
         rt.block_on(async {
             if let Some(n) = platform::notify::Notifier::new().await {
-                let b = platform::notify::Banner { replaces: 0, app: "AirBridge", icon: "airbridge", title: &title, body: &body, actions: &[], reply: None, call: false, quiet: false };
+                let b = platform::notify::Banner { replaces: 0, app: "Nexo", icon: "nexo", title: &title, body: &body, actions: &[], reply: None, call: false, quiet: false };
                 n.show(&b).await;
             }
         });

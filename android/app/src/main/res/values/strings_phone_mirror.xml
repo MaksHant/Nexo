@@ -25,5 +25,5 @@
     <string name="mt_setup">Finish setting up Pro mirroring on %1$s. Mirroring is trusted right after.</string>
     <string name="mt_failed">Couldn\'t turn it on.</string>
     <string name="mt_retry">Try again</string>
-    <string name="mt_adb_command" translatable="false">adb shell appops set com.shazan.airbridge PROJECT_MEDIA allow</string>
+    <string name="mt_adb_command" translatable="false">adb shell appops set com.maks.nexo PROJECT_MEDIA allow</string>
 </resources>

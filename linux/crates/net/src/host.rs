@@ -135,7 +135,7 @@ pub async fn serve(listener: TcpListener, cfg: HostConfig, events: mpsc::Unbound
         let conn = CONN.fetch_add(1, Ordering::Relaxed);
         tokio::spawn(async move {
             if let Err(e) = connection(conn, tcp, addr, cfg, events, sessions).await {
-                eprintln!("airbridge: connection from {addr} ended: {e}");
+                eprintln!("nexo: connection from {addr} ended: {e}");
             }
         });
     }

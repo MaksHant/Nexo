@@ -1,4 +1,4 @@
-//! The AirBridge wire format (docs/protocol.md), with no I/O: what every Linux crate agrees on.
+//! The Nexo wire format (docs/protocol.md), with no I/O: what every Linux crate agrees on.
 //!
 //! - [`consts`]: ports, paths, mDNS, limits, capability names (§2, §9)
 //! - [`frames`]: binary frame kinds and the file chunk frame (§6.2)

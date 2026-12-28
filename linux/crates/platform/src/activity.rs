@@ -1,7 +1,7 @@
 //! What's being used on this computer, for its screen time (§15): the app in front and how long since the last key or
 //! mouse movement. X11: EWMH `_NET_ACTIVE_WINDOW`, `WM_CLASS`, the MIT-SCREEN-SAVER idle time. Wayland: what the
 //! desktop offers ([`crate::wayland_activity`]): the wlr foreign-toplevel protocol or a KWin script for the app in front,
-//! ext-idle-notify or GNOME's IdleMonitor for idle time; on GNOME AirBridge's own small Shell extension tells the app in
+//! ext-idle-notify or GNOME's IdleMonitor for idle time; on GNOME Nexo's own small Shell extension tells the app in
 //! front (until it is loaded, at the next login, the time is counted without the apps).
 
 use x11rb::connection::Connection;

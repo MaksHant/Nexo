@@ -1,7 +1,7 @@
 import SwiftUI
 import UIKit
 
-/// The AirBridge keyboard: not a replacement for yours, a strip you switch to for a moment. It shows what your other
+/// The Nexo keyboard: not a replacement for yours, a strip you switch to for a moment. It shows what your other
 /// devices copied, ready to insert into any app, and sends this iPhone's clipboard. It never sees what you type on
 /// other keyboards, and has no keys that send anything but the clipboard.
 final class KeyboardController: UIInputViewController {
@@ -75,7 +75,7 @@ private struct GlobeKey: UIViewRepresentable {
 
     private func connect() {
         guard shown, !running, !glance.devices.isEmpty else { return }
-        // Inside AirBridge itself the app holds the connection; a second one would push it out. Look again in a moment:
+        // Inside Nexo itself the app holds the connection; a second one would push it out. Look again in a moment:
         // the user may just have left it.
         guard !Glance.appIsActive else {
             DispatchQueue.main.asyncAfter(deadline: .now() + 3) { [weak self] in self?.connect() }

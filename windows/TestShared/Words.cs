@@ -1,6 +1,6 @@
-namespace AirBridge
+namespace Nexo
 {
-    /// <summary>The tests read English: Words.T without its lists and settings (AirBridge/Words.cs).</summary>
+    /// <summary>The tests read English: Words.T without its lists and settings (Nexo/Words.cs).</summary>
     public static class Words
     {
         public static string T(string english, params object?[] with)

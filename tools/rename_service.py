@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Renames the mDNS service type everywhere: _airbridge._tcp -> _nexo._tcp.
+"""Renames the mDNS service type everywhere: _nexo._tcp -> _nexo._tcp.
 
     python3 tools/rename_service.py            # show what would change
     python3 tools/rename_service.py --apply
@@ -14,7 +14,7 @@ import sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 APPLY = "--apply" in sys.argv
 
-OLD = "_airbridge._tcp"
+OLD = "_nexo._tcp"
 NEW = "_nexo._tcp"
 SKIP_DIRS = {".git", "build", "node_modules", ".idea", "__pycache__", "out", "target"}
 EXT = (".swift", ".kt", ".cs", ".rs", ".plist", ".xml", ".md", ".py", ".txt", ".go", ".json", ".slint")

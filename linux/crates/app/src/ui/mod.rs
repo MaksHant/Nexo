@@ -18,23 +18,23 @@ pub fn run(addr: service::LinkHint, background: bool, show: Option<String>) -> R
     crate::words::choose(&crate::settings::load(&net::store::default_dir()).language);
     let window = MainWindow::new()?;
     crate::words!(window);
-    // Its windows carry the app's id (Wayland app_id, X11 WM_CLASS), so docks show AirBridge's icon and this
+    // Its windows carry the app's id (Wayland app_id, X11 WM_CLASS), so docks show Nexo's icon and this
     // computer's screen time counts it like any app; set before any window is shown.
-    let _ = slint::set_xdg_app_id("airbridge");
+    let _ = slint::set_xdg_app_id("nexo");
     // Settings › General › Desktop widgets.
     #[cfg(target_os = "linux")]
     if crate::settings::load(&net::store::default_dir()).desktop_widgets {
         crate::widgets::set_shown(true);
     }
     let state = Arc::new(Mutex::new(AppState::default()));
-    // Debug builds only: AIRBRIDGE_DEMO_GHOST=1 shows a carried drag's ghost by the pointer.
+    // Debug builds only: NEXO_DEMO_GHOST=1 shows a carried drag's ghost by the pointer.
     #[cfg(all(debug_assertions, target_os = "linux"))]
-    if std::env::var_os("AIRBRIDGE_DEMO_GHOST").is_some() {
+    if std::env::var_os("NEXO_DEMO_GHOST").is_some() {
         crate::ghost::show(Some(features::control::Ghost { label: "2 items".into(), kind: "image".into(), count: 2 }));
     }
-    // Debug builds only: AIRBRIDGE_DEMO_PRO=1 opens the Pro mirroring setup at the pairing code.
+    // Debug builds only: NEXO_DEMO_PRO=1 opens the Pro mirroring setup at the pairing code.
     #[cfg(all(debug_assertions, target_os = "linux"))]
-    if std::env::var_os("AIRBRIDGE_DEMO_PRO").is_some() {
+    if std::env::var_os("NEXO_DEMO_PRO").is_some() {
         state.lock().unwrap().pro_setup = Some(crate::promirror::SetupView {
             peer: "demo".into(),
             name: tr!("Pixel").into(),
@@ -43,9 +43,9 @@ pub fn run(addr: service::LinkHint, background: bool, show: Option<String>) -> R
             ..Default::default()
         });
     }
-    // Debug builds only: AIRBRIDGE_DEMO_NOTIFS=1 fills the notification list, to look at it without a phone.
+    // Debug builds only: NEXO_DEMO_NOTIFS=1 fills the notification list, to look at it without a phone.
     #[cfg(debug_assertions)]
-    if std::env::var_os("AIRBRIDGE_DEMO_NOTIFS").is_some() {
+    if std::env::var_os("NEXO_DEMO_NOTIFS").is_some() {
         let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_millis() as u64);
         let item = |key: &str, app: &str, title: &str, body: &str, ago: u64, reply: bool, acts: &[&str], status: bool| crate::notif::Item {
             peer: "demo".into(),
@@ -67,7 +67,7 @@ pub fn run(addr: service::LinkHint, background: bool, show: Option<String>) -> R
             item("3", "Calendar", "Standup", "In 10 minutes", 4_000_000, false, &[], false),
             item("4", "Spotify", "Now playing", "Some song", 9_000_000, false, &[], true),
         ];
-        if let Ok(st) = std::env::var("AIRBRIDGE_DEMO_CALL") {
+        if let Ok(st) = std::env::var("NEXO_DEMO_CALL") {
             let can: Vec<String> = if st == "ringing" { vec!["answer".into(), "decline".into()] } else { vec!["end".into(), "mute".into(), "speaker".into()] };
             state.lock().unwrap().call = Some(crate::notif::CallItem {
                 peer: "demo".into(),
@@ -181,7 +181,7 @@ pub fn run(addr: service::LinkHint, background: bool, show: Option<String>) -> R
             });
         };
         if let Err(e) = rt.block_on(service::run(addr, notify, rx)) {
-            eprintln!("airbridge: {e}");
+            eprintln!("nexo: {e}");
         }
     })?;
 
@@ -194,7 +194,7 @@ pub fn run(addr: service::LinkHint, background: bool, show: Option<String>) -> R
         guide.show();
     }
     guide.watch(&window);
-    // The drop shelf: a drag starting anywhere brings it out (X11, and GNOME through AirBridge's Shell extension).
+    // The drop shelf: a drag starting anywhere brings it out (X11, and GNOME through Nexo's Shell extension).
     {
         let (w, c) = (window.as_weak(), commands.clone());
         crate::shelf::setup(
@@ -217,8 +217,8 @@ pub fn run(addr: service::LinkHint, background: bool, show: Option<String>) -> R
         });
         let h = on_drag.clone();
         platform::window::watch_drags(move |s| h(s));
-        if std::env::var_os("WAYLAND_DISPLAY").is_some() || std::env::var_os("AIRBRIDGE_DRAG_EDGE").is_some() {
-            // GNOME: AirBridge's Shell extension says when a drag begins (platform::wayland_activity::kwin).
+        if std::env::var_os("WAYLAND_DISPLAY").is_some() || std::env::var_os("NEXO_DRAG_EDGE").is_some() {
+            // GNOME: Nexo's Shell extension says when a drag begins (platform::wayland_activity::kwin).
             let h = on_drag.clone();
             platform::wayland_activity::kwin::on_drag(move |s| h(s));
             let gnome = platform::wayland_activity::kwin::start().is_some() && std::env::var("XDG_CURRENT_DESKTOP").unwrap_or_default().to_uppercase().contains("GNOME");
@@ -631,7 +631,7 @@ pub fn run(addr: service::LinkHint, background: bool, show: Option<String>) -> R
         });
     }
 
-    // Closing the window keeps AirBridge running (devices stay connected): with a tray icon the window goes away (the
+    // Closing the window keeps Nexo running (devices stay connected): with a tray icon the window goes away (the
     // tray opens it again, or quits); without one it minimises.
     #[cfg(target_os = "linux")]
     let tray = crate::tray::start(window.as_weak());

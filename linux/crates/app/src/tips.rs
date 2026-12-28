@@ -1,4 +1,4 @@
-//! Tips and shortcuts: what AirBridge can do and which keys do it, by what you want to do. The same topics as on Windows
+//! Tips and shortcuts: what Nexo can do and which keys do it, by what you want to do. The same topics as on Windows
 //! (GuideWindow) and the Mac (Tips). It opens once by itself, on a new install, when another computer's pointer first comes here.
 
 use crate::ui::{TipKeys, TipRow, TipsWindow};

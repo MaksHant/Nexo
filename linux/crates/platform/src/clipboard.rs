@@ -12,7 +12,7 @@ impl Clipboard {
         match arboard::Clipboard::new() {
             Ok(c) => Clipboard { inner: Some(c) },
             Err(e) => {
-                eprintln!("airbridge: no clipboard ({e}); clipboard sync is off");
+                eprintln!("nexo: no clipboard ({e}); clipboard sync is off");
                 Clipboard { inner: None }
             }
         }

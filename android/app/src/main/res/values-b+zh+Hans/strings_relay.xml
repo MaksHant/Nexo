@@ -22,5 +22,5 @@
     <string name="chan_wifi">Wi-Fi</string>
     <string name="chan_relay">经服务器</string>
     <string name="chan_nearby">附近</string>
-    <string name="send_to_airbridge">发送到 Nexo</string>
+    <string name="send_to_nexo">发送到 Nexo</string>
 </resources>

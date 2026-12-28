@@ -24,13 +24,13 @@ use tokio::sync::mpsc;
 const SERVER_JAR: &[u8] = include_bytes!("../assets/promirror/scrcpy-server-v5.0.1");
 const ADB_SERVER_PORT: &str = "27150";
 const PLATFORM_TOOLS: &str = "https://dl.google.com/android/repository/platform-tools-latest-linux.zip";
-pub const PKG: &str = "com.shazan.airbridge";
+pub const PKG: &str = "com.maks.nexo";
 
 fn data_dir() -> PathBuf {
-    std::env::var_os("XDG_DATA_HOME").map(PathBuf::from).or_else(|| std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".local/share"))).unwrap_or_else(std::env::temp_dir).join("airbridge/promirror")
+    std::env::var_os("XDG_DATA_HOME").map(PathBuf::from).or_else(|| std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".local/share"))).unwrap_or_else(std::env::temp_dir).join("nexo/promirror")
 }
 
-/// adb: the distribution's, else the one downloaded into AirBridge's folder.
+/// adb: the distribution's, else the one downloaded into Nexo's folder.
 pub fn adb_path() -> Option<PathBuf> {
     let own = data_dir().join("platform-tools/adb");
     if own.is_file() {
@@ -246,7 +246,7 @@ pub fn start(peer: &str, name: &str, ip: Option<IpAddr>, fallback: impl FnOnce()
         let r = rt.block_on(session(&peer, ip, rx));
         active(|a| a.remove(&peer));
         if let Err(e) = r {
-            eprintln!("airbridge: pro mirroring {name}: {e:?}");
+            eprintln!("nexo: pro mirroring {name}: {e:?}");
             if e != Fail::StreamEnded {
                 if e.can_fall_back() {
                     fallback();
@@ -303,7 +303,7 @@ async fn session(peer: &str, ip: Option<IpAddr>, mut rx: mpsc::UnboundedReceiver
             use tokio::io::AsyncBufReadExt;
             let mut lines = tokio::io::BufReader::new(pipe).lines();
             while let Ok(Some(l)) = lines.next_line().await {
-                eprintln!("airbridge: pro mirror server: {l}");
+                eprintln!("nexo: pro mirror server: {l}");
                 if let Some(e) = sc::server_failure(&l) {
                     err.lock().unwrap().get_or_insert(e);
                 }

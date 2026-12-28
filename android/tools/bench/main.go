@@ -1,9 +1,9 @@
-// AirBridge transfer-path localhost benchmark.
+// Nexo transfer-path localhost benchmark.
 // Measures CPU/crypto/framing overhead only (loopback TCP: no Wi-Fi, no disk).
 //
 // Modes:
 //   plain      raw TCP, no crypto (loopback ceiling)
-//   ws         current AirBridge path modelled with the Android copy pattern:
+//   ws         current Nexo path modelled with the Android copy pattern:
 //              chunkFrame copy, seal into new array, toByteString copy, client masking copy,
 //              receiver: frame buffer + ByteString + toByteArray + open alloc + copyOfRange,
 //              sealed xfer_ack every 512 KiB, 8 MiB window

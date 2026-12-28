@@ -4,7 +4,7 @@
     python3 tools/neon_panel.py            # show what would change
     python3 tools/neon_panel.py --apply
 
-Panel (AirBridgeApp.swift): the page is dark, action tiles glow in the accent gradient, the "Nexo" title is a
+Panel (NexoApp.swift): the page is dark, action tiles glow in the accent gradient, the "Nexo" title is a
 gradient, section headers are the green of the icon, the status dot of a connected device glows.
 Settings (SettingsUI.swift): tiles and the picked tab are the gradient, switches glow when on.
 """
@@ -15,8 +15,8 @@ import sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 APPLY = "--apply" in sys.argv
 
-PANEL = "macOS/AirBridge/AirBridgeApp.swift"
-SETTINGS = "macOS/AirBridge/SettingsUI.swift"
+PANEL = "macOS/Nexo/NexoApp.swift"
+SETTINGS = "macOS/Nexo/SettingsUI.swift"
 
 EDITS = [
     # --- the panel ---

@@ -1,9 +1,9 @@
-//! AirBridge for Linux.
+//! Nexo for Linux.
 //!
-//! - `airbridge`: the window (Slint) with the service running behind it.
-//! - `airbridge --headless`: no window; prints the pairing link and refuses numeric pairing (nobody to ask).
+//! - `nexo`: the window (Slint) with the service running behind it.
+//! - `nexo --headless`: no window; prints the pairing link and refuses numeric pairing (nobody to ask).
 //! - `--background`: started at login; the window opens without the first-run guide.
-//! - `--send-to <device id> <file>…`: sends the files with the running AirBridge (scripts, file managers).
+//! - `--send-to <device id> <file>…`: sends the files with the running Nexo (scripts, file managers).
 //! - `--show <device id>`: opens that device's screen as soon as it connects (desktop shortcuts, scripts).
 //! - `--addr <ip>`, `--link-port <port>`: the address and port to put in the pairing link, when other devices reach
 //!   this computer through forwarding (a VM, a router); by default the link names the port this computer listens on.
@@ -61,7 +61,7 @@ fn main() {
         let rt = tokio::runtime::Runtime::new().expect("tokio runtime");
         rt.block_on(async move {
             let Some(s) = airweb::Session::start("Nexo test".into(), || {}).await else {
-                eprintln!("airbridge: no free Nexo Web port");
+                eprintln!("nexo: no free Nexo Web port");
                 std::process::exit(1);
             };
             s.add(files);
@@ -72,11 +72,11 @@ fn main() {
         });
         return;
     }
-    // `--desktop-widgets`: the desktop widgets' own process, started by AirBridge (widgets.rs).
+    // `--desktop-widgets`: the desktop widgets' own process, started by Nexo (widgets.rs).
     #[cfg(target_os = "linux")]
     if args.iter().any(|a| a == "--desktop-widgets") {
         if let Err(e) = widgets::run() {
-            eprintln!("airbridge: desktop widgets: {e}");
+            eprintln!("nexo: desktop widgets: {e}");
         }
         return;
     }
@@ -88,12 +88,12 @@ fn main() {
     if let Some(i) = args.iter().position(|a| a == "--send-to") {
         let (peer, files) = (args.get(i + 1).cloned().unwrap_or_default(), args[i + 2..].to_vec());
         if !instance::send_files(&peer, &files) {
-            eprintln!("airbridge: Nexo isn't running; start it first");
+            eprintln!("nexo: Nexo isn't running; start it first");
             std::process::exit(1);
         }
         return;
     }
-    // Started again from the app menu: the running AirBridge shows its window.
+    // Started again from the app menu: the running Nexo shows its window.
     #[cfg(target_os = "linux")]
     if instance::already_running() {
         return;
@@ -104,7 +104,7 @@ fn main() {
         let _ = platform::launcher::install(&platform::launcher::data_dir(), &exe, include_bytes!("../assets/icon-256.png"));
     }
     if let Err(e) = ui::run(addr, args.iter().any(|a| a == "--background"), arg("--show")) {
-        eprintln!("airbridge: {e}");
+        eprintln!("nexo: {e}");
         std::process::exit(1);
     }
 }
@@ -128,7 +128,7 @@ fn headless(addr: service::LinkHint) {
         Notice::PromptDone { .. } | Notice::Forgotten { .. } | Notice::Transfer(_) => {}
     };
     if let Err(e) = rt.block_on(service::run(addr, notify, rx)) {
-        eprintln!("airbridge: {e}");
+        eprintln!("nexo: {e}");
         std::process::exit(1);
     }
 }

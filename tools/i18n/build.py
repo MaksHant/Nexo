@@ -8,7 +8,7 @@ os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 THIS = re.compile(r'\b([Tt])his (PC|Mac|iPhone)\b')
 def norm(s): return THIS.sub(r'\1his computer', s).rstrip('.…').strip().lower()
 # Texts about another device than the one they are shown on.
-NAMED = {'Over Bluetooth, also when AirBridge is closed there. Turn on Reach this iPhone in AirBridge on it, then choose Pair and Allow when it asks.'}
+NAMED = {'Over Bluetooth, also when Nexo is closed there. Turn on Reach this iPhone in Nexo on it, then choose Pair and Allow when it asks.'}
 keys = json.load(io.open('i18n/keys.json', encoding='utf-8')); lists = {}
 # A language is i18n/<code>.json: two letters, or a script after them for Chinese (zh-Hans, zh-Hant), or three letters for a
 # spoken Arabic (ISO 639-3).
@@ -58,7 +58,7 @@ def here(lang, k, t, device):
     # Arabic writes "this PC" as جهاز PC هذا, so every device fits the same words; a PC is then called الكمبيوتر.
     if lang == 'ar' or DIALECTS.get(lang) == 'ar': t = re.sub(r'(?<![A-Za-z])PC(?![A-Za-z])', 'الكمبيوتر', t)
     return t
-for out, device in (('windows/AirBridge/Words.json', 'PC'), ('macOS/Widgets/Shared/Language/Words.json', 'Mac'), ('iOS/Common/Language/Words.json', 'iPhone'), ('linux/crates/app/assets/words.json', 'PC')):
+for out, device in (('windows/Nexo/Words.json', 'PC'), ('macOS/Widgets/Shared/Language/Words.json', 'Mac'), ('iOS/Common/Language/Words.json', 'iPhone'), ('linux/crates/app/assets/words.json', 'PC')):
     all_ = {l: {norm(k): glue(l, here(l, k, t, device)) for k, t in d.items()} for l, d in lists.items()}
     json.dump(all_, io.open(out, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'), sort_keys=True)
 
@@ -80,7 +80,7 @@ page = io.open(PAGE, encoding='utf-8').read(); texts = web_texts(page)
 words = {'en': texts, **{l: [shown(l, k) or 0 for k in texts] for l in lists}}
 line = '  var WORDS = ' + json.dumps(words, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + ';'
 page, n = re.subn(r'(?m)^  var WORDS = \{.*\};$', lambda _: line, page); assert n == 1
-for out in (PAGE, 'iOS/AirBridge/Features/AirWeb/airweb.html', 'macOS/AirBridge/AirWeb/airweb.html', 'linux/crates/app/assets/airweb.html', 'windows/AirBridge/AirWeb/airweb.html'):
+for out in (PAGE, 'iOS/Nexo/Features/AirWeb/airweb.html', 'macOS/Nexo/AirWeb/airweb.html', 'linux/crates/app/assets/airweb.html', 'windows/Nexo/AirWeb/airweb.html'):
     io.open(out, 'w', encoding='utf-8', newline='').write(page)
 print('AirWeb', len(texts), 'texts,', {l: w.count(0) for l, w in words.items() if w.count(0)} or 'none missing')
 
@@ -93,12 +93,12 @@ def strings(folder, name, device, *parts):
             for k, english in sorted((k, v) for p in parts for k, v in apple[p].items()):
                 t = english if l == 'en' else shown(l, english, device) or english
                 f.write(f'{json.dumps(k, ensure_ascii=False)} = {json.dumps(t, ensure_ascii=False)};\n')
-strings('macOS/AirBridge', 'InfoPlist', 'Mac', 'mac')
-strings('macOS/AirBridge', 'ServicesMenu', 'Mac', 'macServices')
+strings('macOS/Nexo', 'InfoPlist', 'Mac', 'mac')
+strings('macOS/Nexo', 'ServicesMenu', 'Mac', 'macServices')
 strings('macOS/Widgets/OurWidgets', 'Localizable', 'Mac', 'macWidget')
-strings('iOS/AirBridge', 'InfoPlist', 'iPhone', 'iphone')
-strings('iOS/AirBridge', 'Localizable', 'iPhone', 'iphoneIntents')
-strings('iOS/AirBridge', 'AppShortcuts', 'iPhone', 'siri')
+strings('iOS/Nexo', 'InfoPlist', 'iPhone', 'iphone')
+strings('iOS/Nexo', 'Localizable', 'iPhone', 'iphoneIntents')
+strings('iOS/Nexo', 'AppShortcuts', 'iPhone', 'siri')
 strings('iOS/Widgets', 'Localizable', 'iPhone', 'iphoneIntents')
 
 # The language picker's search (i18n/languages.json): every language's own name, its name in each of ours and the ways people
@@ -114,7 +114,7 @@ for v in langs.values():
     for d, base in DIALECTS.items():
         if base in v['names']: v['names'].setdefault(d, v['names'][base])
 for out in ('android/app/src/main/assets/languages.json', 'macOS/Widgets/Shared/Language/Languages.json', 'iOS/Common/Language/Languages.json',
-            'windows/AirBridge/Languages.json', 'linux/crates/app/assets/languages.json'):
+            'windows/Nexo/Languages.json', 'linux/crates/app/assets/languages.json'):
     json.dump(langs, io.open(out, 'w', encoding='utf-8', newline=''), ensure_ascii=False, separators=(',', ':'), sort_keys=True)
 print('Languages', len(langs), 'for the picker\'s search')
 

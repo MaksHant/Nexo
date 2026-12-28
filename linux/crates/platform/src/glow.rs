@@ -190,7 +190,7 @@ mod wl {
                     s.destroy();
                 }
                 let surface = compositor.create_surface(&qh, ());
-                let layer = shell.get_layer_surface(&surface, None, zwlr_layer_shell_v1::Layer::Overlay, "airbridge-edge".into(), &qh, ());
+                let layer = shell.get_layer_surface(&surface, None, zwlr_layer_shell_v1::Layer::Overlay, "nexo-edge".into(), &qh, ());
                 use zwlr_layer_surface_v1::Anchor;
                 let anchor = match g.0 {
                     Side::Left => Anchor::Left | Anchor::Top,
@@ -241,7 +241,7 @@ mod wl {
                 px.extend_from_slice(&(if inside { BRIGHT } else { DIM }).to_le_bytes());
             }
         }
-        let fd = rustix::fs::memfd_create("airbridge-glow", rustix::fs::MemfdFlags::CLOEXEC).ok()?;
+        let fd = rustix::fs::memfd_create("nexo-glow", rustix::fs::MemfdFlags::CLOEXEC).ok()?;
         let mut file = std::fs::File::from(fd);
         file.write_all(&px).ok()?;
         use std::os::fd::AsFd;

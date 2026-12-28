@@ -1,5 +1,5 @@
 //! Look inside a file with Space, as on Windows and the Mac. GNOME's Files and Nemo ask another program for this
-//! when Space is pressed (`org.gnome.NautilusPreviewer`, `org.nemo.Preview`; many systems have none). AirBridge
+//! when Space is pressed (`org.gnome.NautilusPreviewer`, `org.nemo.Preview`; many systems have none). Nexo
 //! answers there when nothing else does: pictures, PDF, video and text, anything else by its name, size and date. Dolphin
 //! and Thunar have no such question to answer.
 
@@ -68,7 +68,7 @@ fn picture(bytes: &[u8]) -> Option<Inside> {
 
 /// The first page or frame, by a tool most desktops have; its picture comes over stdout or a file in our own folder.
 fn by_tool(path: &Path) -> Option<Inside> {
-    let dir = std::env::temp_dir().join(format!("airbridge-look-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("nexo-look-{}", std::process::id()));
     std::fs::create_dir_all(&dir).ok()?;
     let out = dir.join("page.png");
     let _ = std::fs::remove_file(&out);
@@ -250,7 +250,7 @@ pub async fn serve() {
                     drop(held);
                     OURS.store(false, Ordering::Relaxed);
                 }
-                Err(e) => eprintln!("airbridge: preview with Space: {e}"),
+                Err(e) => eprintln!("nexo: preview with Space: {e}"),
             }
         }
         tokio::time::sleep(std::time::Duration::from_secs(5)).await;

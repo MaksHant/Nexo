@@ -1,12 +1,12 @@
 import Foundation
 
-// Screen time from every device AirBridge knows (docs/protocol.md §15). The app writes it, the AirBridge widget reads it,
+// Screen time from every device Nexo knows (docs/protocol.md §15). The app writes it, the Nexo widget reads it,
 // through the shared app group container. Everything here is plain value types and pure functions, so the tests in macOS/Tests
 // can check it without the app or the widget.
 
 /// Where the shared screen-time data lives.
 nonisolated enum ScreenTimeShared {
-    static let groupId = "group.com.maks.airbridge"
+    static let groupId = "group.com.maks.nexo"
     /// The widget's kind, also what the app reloads when new data arrives.
     static let widgetKind = "NexoScreenTime"
     /// How many days of history are kept per device.
@@ -334,7 +334,7 @@ nonisolated enum STCategory {
             ("reading", ["chrome", "safari", "firefox", "edge", "brave", "arc", "news", "kindle", "books", "wikipedia", "quora"]),
             ("travel", ["maps", "uber", "ola", "rapido", "airbnb"]),
             ("shopping", ["amazon", "flipkart", "zepto", "blinkit", "swiggy", "zomato", "myntra", "meesho", "instamart"]),
-            ("utilities", ["finder", "settings", "systempreferences", "files", "explorer.exe", "calculator", "clock", "airbridge"]),
+            ("utilities", ["finder", "settings", "systempreferences", "files", "explorer.exe", "calculator", "clock", "nexo"]),
         ]
         for (cat, keys) in table where keys.contains(where: { s.contains($0) }) { return cat }
         return nil

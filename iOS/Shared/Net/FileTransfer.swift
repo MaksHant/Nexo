@@ -19,7 +19,7 @@ nonisolated final class TransferService: @unchecked Sendable {
         self.queue = queue
     }
 
-    /// The app's Documents folder: the Files app shows it as On My iPhone › AirBridge (UIFileSharingEnabled).
+    /// The app's Documents folder: the Files app shows it as On My iPhone › Nexo (UIFileSharingEnabled).
     static var destination: URL {
         FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
     }
@@ -127,7 +127,7 @@ nonisolated final class IncomingTransfer: @unchecked Sendable {
     private let peerName: String
     private let peerId: String
     private let queue: DispatchQueue
-    private let io = DispatchQueue(label: "com.shazan.airbridge.xfer.write", qos: .userInitiated)
+    private let io = DispatchQueue(label: "com.maks.nexo.xfer.write", qos: .userInitiated)
     private let onEnd: () -> Void
     private let key: String
 
@@ -317,7 +317,7 @@ nonisolated final class OutgoingTransfer: @unchecked Sendable {
     private let peerName: String
     private let peerId: String
     private let queue: DispatchQueue
-    private let io = DispatchQueue(label: "com.shazan.airbridge.xfer.read", qos: .userInitiated)
+    private let io = DispatchQueue(label: "com.maks.nexo.xfer.read", qos: .userInitiated)
     private let cleanup: (() -> Void)?
     private let onEnd: () -> Void
     private let key: String

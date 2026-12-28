@@ -199,7 +199,7 @@ mod tests {
         s.apply(&Notice::Started {
             name: "laptop".into(),
             port: 47632,
-            link: "airbridge://pair?v=2".into(),
+            link: "nexo://pair?v=2".into(),
             paired: vec![("m".into(), "Mac".into(), "macos".into()), ("p".into(), "Pixel".into(), "android".into())],
         });
         s

@@ -11,5 +11,5 @@ Nexo Pro mirroring on Linux - third-party software
 
 2. adb (Android SDK Platform-Tools)
    Not shipped with Nexo on Linux. Nexo uses the adb your distribution installs (android-tools / adb), or
-   downloads Google's official platform-tools into ~/.local/share/airbridge/platform-tools when you ask it to during
+   downloads Google's official platform-tools into ~/.local/share/nexo/platform-tools when you ask it to during
    setup (x86_64). Platform-Tools are licensed by Google under the Android Software Development Kit License Agreement.

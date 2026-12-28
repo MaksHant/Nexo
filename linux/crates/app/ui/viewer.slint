@@ -1,4 +1,4 @@
-// AirBridge for Linux: another device's screen (a phone, a Mac, a PC) in a window. The picture keeps its own shape on
+// Nexo for Linux: another device's screen (a phone, a Mac, a PC) in a window. The picture keeps its own shape on
 // black; your own pointer takes the other computer's cursor shape over it. F11 or the bar's button: full screen.
 
 import { W, Ink, Btn } from "theme.slint";
@@ -23,7 +23,7 @@ component BarButton inherits Rectangle {
 export component ViewerWindow inherits Window {
     title: device-name;
     icon: @image-url("../assets/icon-256.png");
-    // Like the Mac's mirror window: no title bar, AirBridge's own bar above the picture, nothing around it.
+    // Like the Mac's mirror window: no title bar, Nexo's own bar above the picture, nothing around it.
     no-frame: true;
     background: root.full ? #000000 : transparent;
     default-font-family: "Inter";
@@ -135,7 +135,7 @@ export component ViewerWindow inherits Window {
     }
     init => { keys.focus(); }
 
-    // AirBridge's bar, like the Mac's: close, minimise, maximise; the name; a phone's back, home and recents.
+    // Nexo's bar, like the Mac's: close, minimise, maximise; the name; a phone's back, home and recents.
     // Dragging it moves the window.
     if !root.full: Rectangle {
         y: 0;

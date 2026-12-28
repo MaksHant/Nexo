@@ -7,7 +7,7 @@ import Foundation
 /// The system keeps one "power source" per device. Bluetooth accessories get theirs from `bluetoothd`; we add one
 /// per phone with the same two IOKit calls it uses. Those calls are private (Apple's own header calls them
 /// "internal, publicly unsupported helper functions"), so everything that touches them is in this file: if a macOS
-/// update changes them, this is the only place to fix, and the rest of AirBridge is unaffected.
+/// update changes them, this is the only place to fix, and the rest of Nexo is unaffected.
 ///
 /// The phone sends `dev_battery` (`pct`, `charging`) when its level changes. An entry exists only while that phone
 /// is connected: it is removed on disconnect, when the setting is turned off, and when the app quits (the system
@@ -22,10 +22,10 @@ nonisolated final class DevicePowerSources: @unchecked Sendable {
     ///
     /// Phones keep the picture the widget already has for them: Apple's phone-in-a-case shape, chosen by a rule the widget
     /// applies to USB sources whose vendor is Apple's USB id (1452) and whose product id is 5016 (the constant BatteryCenter
-    /// calls "R5x"). It needs nothing from AirBridge.
+    /// calls "R5x"). It needs nothing from Nexo.
     ///
     /// Computers have no picture of their own in the widget, but the widget asks the system's type database "what is
-    /// Bluetooth product 76:N?" and draws the symbol that type declares. AirBridge declares one type per platform
+    /// Bluetooth product 76:N?" and draws the symbol that type declares. Nexo declares one type per platform
     /// (Info.plist, `UTExportedTypeDeclarations`), each with a product id from `computerProduct` and a symbol that ships with
     /// macOS. The ids here and the declarations there must match: the tests in macOS/Tests read the Info.plist and fails if
     /// they don't.
@@ -41,7 +41,7 @@ nonisolated final class DevicePowerSources: @unchecked Sendable {
 
     static func isPhone(_ platform: String) -> Bool { platform == "android" || platform == "ios" }
 
-    /// The product id of AirBridge's own type for a computer. Windows and Linux are told apart by the `plat` the device
+    /// The product id of Nexo's own type for a computer. Windows and Linux are told apart by the `plat` the device
     /// announces in its hello. "Other" is only the safety net for a platform this build doesn't know yet.
     static func computerProduct(for platform: String) -> Int {
         switch platform {

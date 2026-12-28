@@ -1,4 +1,4 @@
-//! The app's own settings, in `~/.config/airbridge/settings.json` next to the device store.
+//! The app's own settings, in `~/.config/nexo/settings.json` next to the device store.
 
 use serde::{Deserialize, Serialize};
 use std::path::{Path, PathBuf};
@@ -30,7 +30,7 @@ pub struct Settings {
     /// Copied text matching one of these stays here: (0 starts with, 1 contains, 2 ends with, text).
     #[serde(default)]
     pub clip_filters: Vec<(u8, String)>,
-    /// Files dropped on AirBridge's window are sent.
+    /// Files dropped on Nexo's window are sent.
     #[serde(default = "yes")]
     pub drop_dock: bool,
     /// Finished transfers leave the list after 5 seconds.

@@ -1,5 +1,5 @@
 {
-  "about": "Handshake and secure channel vectors (protocol.md §3), produced by windows/AirBridge/Net/SecureChannel.cs. Every implementation must reproduce every value.",
+  "about": "Handshake and secure channel vectors (protocol.md §3), produced by windows/Nexo/Net/SecureChannel.cs. Every implementation must reproduce every value.",
   "client_id": "11111111-2222-4333-8444-555555555555",
   "host_id": "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee",
   "client_d": "dfe3ef1bbfdb9875be32f77c14d12c6274d2873eb20b2373ef3cfb67d27ae51c",

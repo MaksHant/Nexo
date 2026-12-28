@@ -36,7 +36,7 @@ thread_local! {
 }
 
 fn exe() -> String {
-    std::env::var("APPIMAGE").ok().or_else(|| std::env::current_exe().ok().map(|p| p.to_string_lossy().into_owned())).unwrap_or_else(|| "airbridge".into())
+    std::env::var("APPIMAGE").ok().or_else(|| std::env::current_exe().ok().map(|p| p.to_string_lossy().into_owned())).unwrap_or_else(|| "nexo".into())
 }
 
 fn step_done(kind: StepKind) -> bool {
@@ -156,7 +156,7 @@ impl GuideWindow {
                 std::thread::spawn(move || {
                     if let Ok(rt) = tokio::runtime::Builder::new_current_thread().enable_all().build() {
                         if let Err(e) = rt.block_on(platform::input::Injector::open()) {
-                            eprintln!("airbridge: control not allowed: {e}");
+                            eprintln!("nexo: control not allowed: {e}");
                         }
                     }
                     let _ = slint::invoke_from_event_loop(|| {
@@ -170,7 +170,7 @@ impl GuideWindow {
             }
             StepKind::Autostart => {
                 if let Err(e) = autostart::set(&autostart::default_dir(), true, &exe()) {
-                    eprintln!("airbridge: start at login: {e}");
+                    eprintln!("nexo: start at login: {e}");
                 }
                 self.draw();
             }

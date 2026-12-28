@@ -278,13 +278,13 @@ nonisolated enum STText {
     }
 }
 
-/// airbridge://screentime[?device=ID]: the Screen Time page, opened by a click on the widget.
+/// nexo://screentime[?device=ID]: the Screen Time page, opened by a click on the widget.
 nonisolated enum STLink {
     static func page(device: String?) -> URL {
         var c = URLComponents()
-        c.scheme = "airbridge"; c.host = "screentime"
+        c.scheme = "nexo"; c.host = "screentime"
         if let device { c.queryItems = [URLQueryItem(name: "device", value: device)] }
-        return c.url ?? URL(string: "airbridge://screentime")!
+        return c.url ?? URL(string: "nexo://screentime")!
     }
 
     /// The device in a page link (nil: all devices).

@@ -1,11 +1,11 @@
-//! The desktop services AirBridge uses, behind small types so the rest of the app never touches a toolkit or a
+//! The desktop services Nexo uses, behind small types so the rest of the app never touches a toolkit or a
 //! display server directly. Each works the same on any distribution: the standards (Wayland protocols, X11,
 //! freedesktop D-Bus, xdg-desktop-portal), never a distro-specific tool.
 //!
 //! - [`clipboard`]: read and write text on Wayland (data-control) and X11, polled for changes
 //! - [`activity`]: the app in front and the idle time, for this computer's screen time (X11)
 //! - [`autostart`]: start at login (freedesktop autostart)
-//! - [`firewall`]: open AirBridge's ports in firewalld or ufw through polkit
+//! - [`firewall`]: open Nexo's ports in firewalld or ufw through polkit
 //! - [`capture`]: grabbing the screen for sharing (X11, and the ScreenCast portal with PipeWire on Wayland)
 //! - [`desktop`]: what the shortcut buttons mean on GNOME, KDE, Xfce, Cinnamon and MATE
 //! - [`notify`]: desktop notifications with buttons and a reply field, and what the user did with them

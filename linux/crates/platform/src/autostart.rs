@@ -4,7 +4,7 @@
 use std::io;
 use std::path::{Path, PathBuf};
 
-pub const FILE_NAME: &str = "airbridge.desktop";
+pub const FILE_NAME: &str = "nexo.desktop";
 
 pub fn default_dir() -> PathBuf {
     std::env::var_os("XDG_CONFIG_HOME")
@@ -17,7 +17,7 @@ pub fn default_dir() -> PathBuf {
 /// The desktop entry that starts `exec` at login, in the background.
 pub fn entry(exec: &str) -> String {
     format!(
-        "[Desktop Entry]\nType=Application\nName=Nexo\nComment=Clipboard, files, one keyboard and mouse, and screens across your devices\nExec=\"{}\" --background\nIcon=airbridge\nTerminal=false\nX-GNOME-Autostart-enabled=true\n",
+        "[Desktop Entry]\nType=Application\nName=Nexo\nComment=Clipboard, files, one keyboard and mouse, and screens across your devices\nExec=\"{}\" --background\nIcon=nexo\nTerminal=false\nX-GNOME-Autostart-enabled=true\n",
         exec.replace('"', "\\\"")
     )
 }
@@ -47,10 +47,10 @@ mod tests {
     fn on_and_off() {
         let d = tempfile::tempdir().unwrap();
         assert!(!enabled(d.path()));
-        set(d.path(), true, "/opt/Nexo/airbridge").unwrap();
+        set(d.path(), true, "/opt/Nexo/nexo").unwrap();
         assert!(enabled(d.path()));
         let text = std::fs::read_to_string(d.path().join(FILE_NAME)).unwrap();
-        assert!(text.contains("Exec=\"/opt/Nexo/airbridge\" --background"));
+        assert!(text.contains("Exec=\"/opt/Nexo/nexo\" --background"));
         set(d.path(), false, "").unwrap();
         set(d.path(), false, "").unwrap();
         assert!(!enabled(d.path()), "turning off twice is fine");

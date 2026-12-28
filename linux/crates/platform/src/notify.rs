@@ -66,7 +66,7 @@ impl Notifier {
             }
         }
         let mut hints: HashMap<&str, Value> = HashMap::new();
-        hints.insert("desktop-entry", Value::from("airbridge"));
+        hints.insert("desktop-entry", Value::from("nexo"));
         if quiet {
             hints.insert("suppress-sound", Value::from(true));
         }

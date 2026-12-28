@@ -5,7 +5,7 @@ import VideoToolbox
 /// This iPhone's screen on a computer (§8.7, this iPhone as `mirror_source`): connects to the chosen computer, offers
 /// the screen (`mirror_offer`) and streams the frames it is given. View only: iOS lets nothing inject touches.
 nonisolated final class ScreenSource: @unchecked Sendable {
-    private let q = DispatchQueue(label: "com.shazan.airbridge.broadcast", qos: .userInteractive)
+    private let q = DispatchQueue(label: "com.maks.nexo.broadcast", qos: .userInteractive)
     private var target: String?
     private var streaming = false
     private var started = Date()

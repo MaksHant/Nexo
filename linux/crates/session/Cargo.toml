@@ -1,6 +1,6 @@
 [package]
 name = "session"
-description = "AirBridge session handshake (hello, pairing, auth) as a pure state machine (docs/protocol.md §3)"
+description = "Nexo session handshake (hello, pairing, auth) as a pure state machine (docs/protocol.md §3)"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

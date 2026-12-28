@@ -124,8 +124,8 @@ mod imp {
         pub fn start(source: &str, sink: &str) -> Bridge {
             let spawn = |args: &[&str]| Command::new("pw-loopback").args(args).stdout(Stdio::null()).stderr(Stdio::null()).spawn().ok();
             let kids = [
-                spawn(&["-n", "airbridge-call-in", "-C", source]),
-                spawn(&["-n", "airbridge-call-out", "-P", sink]),
+                spawn(&["-n", "nexo-call-in", "-C", source]),
+                spawn(&["-n", "nexo-call-out", "-P", sink]),
             ];
             Bridge(kids.into_iter().flatten().collect())
         }

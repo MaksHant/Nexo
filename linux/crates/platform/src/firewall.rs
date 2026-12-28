@@ -5,7 +5,7 @@
 use std::path::Path;
 use std::process::Command;
 
-/// The ports AirBridge uses: its own TCP range (§2.2) and mDNS for discovery (§2.3).
+/// The ports Nexo uses: its own TCP range (§2.2) and mDNS for discovery (§2.3).
 pub const TCP_PORTS: &str = "47632-47641";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -31,7 +31,7 @@ pub fn detect() -> Firewall {
     }
 }
 
-/// The shell command that opens AirBridge's ports, for this firewall.
+/// The shell command that opens Nexo's ports, for this firewall.
 pub fn command(fw: Firewall) -> Option<String> {
     match fw {
         Firewall::Firewalld => Some(format!(

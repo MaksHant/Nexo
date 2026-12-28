@@ -9,7 +9,7 @@ pub async fn pick(title: &str) -> Vec<PathBuf> {
         let req = match SelectedFiles::open_file().title(title).multiple(true).send().await {
             Ok(r) => r,
             Err(e) => {
-                eprintln!("airbridge: no file chooser portal ({e}); trying zenity or kdialog");
+                eprintln!("nexo: no file chooser portal ({e}); trying zenity or kdialog");
                 return None;
             }
         };
@@ -17,7 +17,7 @@ pub async fn pick(title: &str) -> Vec<PathBuf> {
             Ok(files) => Some(files.uris().iter().filter_map(|u| u.to_file_path().ok()).collect::<Vec<_>>()),
             Err(ashpd::Error::Response(ashpd::desktop::ResponseError::Cancelled)) => Some(Vec::new()),
             Err(e) => {
-                eprintln!("airbridge: file chooser portal failed ({e}); trying zenity or kdialog");
+                eprintln!("nexo: file chooser portal failed ({e}); trying zenity or kdialog");
                 None
             }
         }

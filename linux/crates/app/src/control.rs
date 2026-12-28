@@ -158,7 +158,7 @@ fn carry_out(outs: Vec<Out>, watch: Option<&EdgeWatch>, glow: Option<&Glow>, ses
                 }
             }
             Out::Status(to) => {
-                eprintln!("airbridge: {}", to.as_deref().map(|n| format!("controlling {n}")).unwrap_or_else(|| "back on this computer".into()));
+                eprintln!("nexo: {}", to.as_deref().map(|n| format!("controlling {n}")).unwrap_or_else(|| "back on this computer".into()));
                 notify(Notice::Controlling { to })
             }
             Out::Keyboard { to } => {
@@ -194,7 +194,7 @@ pub async fn run(
         EdgeWatch::start(move |e| {
             let _ = me.send(ToControl::Pointer(e));
         })
-        .map_err(|e| eprintln!("airbridge: no edge crossing here: {e}"))
+        .map_err(|e| eprintln!("nexo: no edge crossing here: {e}"))
         .ok()
     } else {
         None
@@ -296,7 +296,7 @@ pub async fn run(
                 Some(ToControl::Message { peer, name, msg }) => {
                     // Everything but the stream of moves goes to the log: enough to see what a controller sends.
                     if let Some(t) = msg.get("t").and_then(|t| t.as_str()).filter(|t| !matches!(*t, "ptr_move" | "ptr_abs" | "ptr_scroll")) {
-                        eprintln!("airbridge: control from {name}: {t}");
+                        eprintln!("nexo: control from {name}: {t}");
                     }
                     if injector.is_none() {
                         if msg.get("t").and_then(|t| t.as_str()) == Some("ctl_enter") {
@@ -342,7 +342,7 @@ pub async fn run(
             match d {
                 Do::Send { peer, msg } => {
                     if msg.get("t").and_then(|t| t.as_str()) == Some("ctl_busy") {
-                        eprintln!("airbridge: busy, told {peer}: {msg}");
+                        eprintln!("nexo: busy, told {peer}: {msg}");
                     }
                     sessions.send(&peer, msg);
                 }
@@ -358,7 +358,7 @@ pub async fn run(
                     // §8.6: a computer being controlled never controls onward.
                     let outs = lead.set_controlled(s.is_some());
                     carry_out(outs, watch.as_ref(), glow.as_ref(), &sessions, &notify, &files);
-                    eprintln!("airbridge: {}", s.as_deref().map(|n| format!("controlled by {n}")).unwrap_or_else(|| "control released".into()));
+                    eprintln!("nexo: {}", s.as_deref().map(|n| format!("controlled by {n}")).unwrap_or_else(|| "control released".into()));
                     notify(Notice::Controlled { by: s })
                 }
                 Do::Action(name) => {
@@ -377,7 +377,7 @@ pub async fn run(
                                 }
                             }
                         }
-                        None => eprintln!("airbridge: no {name} on this desktop"),
+                        None => eprintln!("nexo: no {name} on this desktop"),
                     }
                 }
                 Do::Inject(i) => {

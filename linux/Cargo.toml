@@ -1,4 +1,4 @@
-# AirBridge for Linux. One workspace, one crate per concern:
+# Nexo for Linux. One workspace, one crate per concern:
 #   protocol  wire format: constants, frames, names, pairing links (pure, no I/O)
 #   crypto    handshake math and the encrypted channel (protocol.md §3)
 #   session   the handshake (hello, pairing, auth) as a pure state machine

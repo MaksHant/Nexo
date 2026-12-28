@@ -1,7 +1,7 @@
 //! AirWeb on this computer (docs/airweb.md): a plain HTTP/1.1 server (one request per connection) that serves the shared
 //! page and pool to browsers on the same network, with the same routes, limits and page as the phone, the Mac and the PC.
 //! One session: it lives until it's stopped (or 2 hours with nobody and nothing moving), so sharing more files later
-//! joins the same link and pool. Uploads are kept in Downloads › AirBridge Transfers. The rules are `features::airweb`.
+//! joins the same link and pool. Uploads are kept in Downloads › Nexo Transfers. The rules are `features::airweb`.
 
 use features::airweb::{self as aw, Request, Short, ShortLink, WebFile};
 use std::collections::{HashMap, HashSet};

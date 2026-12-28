@@ -71,7 +71,7 @@ nonisolated final class PeerManager: @unchecked Sendable {
     static let maxIncomingPrompts = 3
 
     private init() {
-        queue = DispatchQueue(label: "com.shazan.airbridge.net", qos: .userInitiated)
+        queue = DispatchQueue(label: "com.maks.nexo.net", qos: .userInitiated)
         discovery = Discovery(queue: queue)
     }
 
@@ -236,7 +236,7 @@ nonisolated final class PeerManager: @unchecked Sendable {
         }
     }
 
-    /// Pair from an `airbridge://pair?...` link (QR payload).
+    /// Pair from an `nexo://pair?...` link (QR payload).
     func pair(link: URL) {
         guard let comps = URLComponents(url: link, resolvingAgainstBaseURL: false) else { return }
         var q: [String: String] = [:]

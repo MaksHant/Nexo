@@ -1,4 +1,4 @@
-# A new version of AirBridge, for every system, from one button: Actions, "Release", Run workflow. How it works and the secrets it
+# A new version of Nexo, for every system, from one button: Actions, "Release", Run workflow. How it works and the secrets it
 # needs: docs/releasing.md. A dry run (the default) builds, tests and starts everything and publishes nothing.
 name: Release
 
@@ -78,7 +78,7 @@ jobs:
           STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-          # The certificate of the AirBridge already on people's phones: with another one Android refuses the update.
+          # The certificate of the Nexo already on people's phones: with another one Android refuses the update.
           CERT: 0e13b2dde1f0d898b9bd1220c356160b13cbfedc159c93da93deeb84376eb99b
           V: ${{ needs.version.outputs.version }}
           GH_TOKEN: ${{ github.token }}
@@ -89,18 +89,18 @@ jobs:
           "$T/zipalign" -f -p 4 "$APK" aligned.apk
           if [ -z "$KEYSTORE" ] && [ "${{ needs.version.outputs.publish }}" = true ]; then
             # Signed by its owner, who keeps the key: waiting in the draft release (tools/release/signed_apk.sh).
-            gh release download "v$V" -R "$GITHUB_REPOSITORY" -p AirBridge-Android.apk -D out || { echo "::error::No signed APK in the draft release v$V"; exit 1; }
-            grep -q "$CERT" <<< "$("$T/apksigner" verify --print-certs out/AirBridge-Android.apk)" || { echo "::error::Signed with another key than the AirBridge people have"; exit 1; }
-            grep -q "versionName='$V'" <<< "$("$T/aapt2" dump badging out/AirBridge-Android.apk)" || { echo "::error::The signed APK is another version"; exit 1; }
+            gh release download "v$V" -R "$GITHUB_REPOSITORY" -p Nexo-Android.apk -D out || { echo "::error::No signed APK in the draft release v$V"; exit 1; }
+            grep -q "$CERT" <<< "$("$T/apksigner" verify --print-certs out/Nexo-Android.apk)" || { echo "::error::Signed with another key than the Nexo people have"; exit 1; }
+            grep -q "versionName='$V'" <<< "$("$T/aapt2" dump badging out/Nexo-Android.apk)" || { echo "::error::The signed APK is another version"; exit 1; }
             exit 0
           fi
           if [ -z "$KEYSTORE" ]; then
-            echo "::warning::No signing key yet: the APK of this dry run is unsigned"; cp aligned.apk out/AirBridge-Android.apk; exit 0
+            echo "::warning::No signing key yet: the APK of this dry run is unsigned"; cp aligned.apk out/Nexo-Android.apk; exit 0
           fi
           trap 'rm -f release.jks' EXIT
           echo "$KEYSTORE" | base64 -d > release.jks
-          "$T/apksigner" sign --ks release.jks --ks-key-alias "$KEY_ALIAS" --ks-pass env:STORE_PASSWORD --key-pass env:KEY_PASSWORD --out out/AirBridge-Android.apk aligned.apk
-          grep -q "$CERT" <<< "$("$T/apksigner" verify --print-certs out/AirBridge-Android.apk)" || { echo "::error::Signed with another key than the AirBridge people have"; exit 1; }
+          "$T/apksigner" sign --ks release.jks --ks-key-alias "$KEY_ALIAS" --ks-pass env:STORE_PASSWORD --key-pass env:KEY_PASSWORD --out out/Nexo-Android.apk aligned.apk
+          grep -q "$CERT" <<< "$("$T/apksigner" verify --print-certs out/Nexo-Android.apk)" || { echo "::error::Signed with another key than the Nexo people have"; exit 1; }
       - uses: actions/upload-artifact@v4
         with: { name: android, path: out/, retention-days: 7 }
 
@@ -113,9 +113,9 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with: { dotnet-version: "8.0.x" }
       - name: Test
-        run: for t in Input Mirror Link Clip Phone Drop; do echo "== $t"; dotnet run --project windows/AirBridge.${t}Tests -c Release || exit 1; done
+        run: for t in Input Mirror Link Clip Phone Drop; do echo "== $t"; dotnet run --project windows/Nexo.${t}Tests -c Release || exit 1; done
       - name: Build
-        run: windows/tools/build_release_exe.sh "$PWD/dist" && mkdir out && mv dist/AirBridge-Windows-*.exe out/
+        run: windows/tools/build_release_exe.sh "$PWD/dist" && mkdir out && mv dist/Nexo-Windows-*.exe out/
       - uses: actions/upload-artifact@v4
         with: { name: windows, path: out/, retention-days: 7, compression-level: 1 }
 
@@ -130,12 +130,12 @@ jobs:
       - name: Install it and look
         shell: pwsh
         run: |
-          $exe = "$env:LOCALAPPDATA\Programs\AirBridge\AirBridge.exe"; $log = "$env:LOCALAPPDATA\AirBridge\airbridge.log"
-          Start-Process "dl\AirBridge-Windows-x64.exe"; Start-Sleep 45
-          $p = Get-Process AirBridge -ErrorAction SilentlyContinue | Where-Object Path -eq $exe
+          $exe = "$env:LOCALAPPDATA\Programs\Nexo\Nexo.exe"; $log = "$env:LOCALAPPDATA\Nexo\nexo.log"
+          Start-Process "dl\Nexo-Windows-x64.exe"; Start-Sleep 45
+          $p = Get-Process Nexo -ErrorAction SilentlyContinue | Where-Object Path -eq $exe
           if (Test-Path $log) { Get-Content $log }
-          if (-not $p) { Write-Error "AirBridge isn't running 45 seconds after the double-click"; exit 1 }
-          if (-not $p.Responding) { Write-Error "AirBridge hangs"; exit 1 }
+          if (-not $p) { Write-Error "Nexo isn't running 45 seconds after the double-click"; exit 1 }
+          if (-not $p.Responding) { Write-Error "Nexo hangs"; exit 1 }
           $v = [Diagnostics.FileVersionInfo]::GetVersionInfo($exe).FileVersion
           if ($v -ne "${{ needs.version.outputs.version }}.0") { Write-Error "installed $v"; exit 1 }
           if (Select-String -Path $log -Pattern "\[ERROR\]") { Write-Error "errors in the log"; exit 1 }
@@ -194,8 +194,8 @@ jobs:
           CERT_PASSWORD: ${{ secrets.MAC_CERT_PASSWORD }}
         run: |
           set -euo pipefail
-          xcodebuild -project macOS/AirBridge.xcodeproj -scheme AirBridge -configuration Release -derivedDataPath mac -destination 'generic/platform=macOS' CODE_SIGNING_ALLOWED=NO -quiet build
-          APP=mac/Build/Products/Release/AirBridge.app; ID=-
+          xcodebuild -project macOS/Nexo.xcodeproj -scheme Nexo -configuration Release -derivedDataPath mac -destination 'generic/platform=macOS' CODE_SIGNING_ALLOWED=NO -quiet build
+          APP=mac/Build/Products/Release/Nexo.app; ID=-
           if [ -n "$CERT" ]; then
             K=$RUNNER_TEMP/sign.keychain-db; P=$(uuidgen); echo "$CERT" | base64 -d > "$RUNNER_TEMP/c.p12"
             security create-keychain -p "$P" "$K"; security unlock-keychain -p "$P" "$K"; security set-keychain-settings "$K"
@@ -204,17 +204,17 @@ jobs:
             security list-keychains -d user -s "$K" login.keychain-db; ID=$(security find-identity -p codesigning "$K" | awk '/[0-9A-F]{40}/{print $2; exit}')
           fi
           tools/release/sign_macos.sh "$APP" "$ID"
-          mkdir -p out dmg; ditto "$APP" dmg/AirBridge.app; ln -s /Applications dmg/Applications
-          for i in 1 2 3; do hdiutil create -volname AirBridge -srcfolder dmg -ov -format UDZO out/AirBridge-macOS.dmg && break; sleep 5; done
+          mkdir -p out dmg; ditto "$APP" dmg/Nexo.app; ln -s /Applications dmg/Applications
+          for i in 1 2 3; do hdiutil create -volname Nexo -srcfolder dmg -ov -format UDZO out/Nexo-macOS.dmg && break; sleep 5; done
       - name: Start it
         run: |
-          ditto dmg/AirBridge.app /Applications/AirBridge.app; open /Applications/AirBridge.app; sleep 20
-          pgrep -x AirBridge || { echo "::error::AirBridge isn't running after 20 seconds"; exit 1; }; pkill -x AirBridge
+          ditto dmg/Nexo.app /Applications/Nexo.app; open /Applications/Nexo.app; sleep 20
+          pgrep -x Nexo || { echo "::error::Nexo isn't running after 20 seconds"; exit 1; }; pkill -x Nexo
       - name: iPhone app
         run: |
           set -euo pipefail
-          xcodebuild -project iOS/AirBridge.xcodeproj -scheme AirBridge -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath ios CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO -quiet build
-          mkdir Payload; ditto ios/Build/Products/Release-iphoneos/AirBridge.app Payload/AirBridge.app; zip -qry out/AirBridge-iOS-unsigned.ipa Payload
+          xcodebuild -project iOS/Nexo.xcodeproj -scheme Nexo -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath ios CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO -quiet build
+          mkdir Payload; ditto ios/Build/Products/Release-iphoneos/Nexo.app Payload/Nexo.app; zip -qry out/Nexo-iOS-unsigned.ipa Payload
       - uses: actions/upload-artifact@v4
         with: { name: apple, path: out/, retention-days: 7, compression-level: 0 }
 
@@ -245,7 +245,7 @@ jobs:
           openssl dgst -sha256 -sign key.pem up/updates.json | base64 -w0 > up/updates.json.sig
           # The key has to be the one the apps know.
           PUB=$(openssl ec -in key.pem -pubout -outform DER 2>/dev/null | base64 -w0)
-          for f in android/app/src/sideload/java/com/shazan/airbridge/update/UpdateList.kt windows/AirBridge/Update/UpdateList.cs macOS/AirBridge/Update/UpdateList.swift linux/crates/app/src/update.rs; do
+          for f in android/app/src/sideload/java/com/shazan/nexo/update/UpdateList.kt windows/Nexo/Update/UpdateList.cs macOS/Nexo/Update/UpdateList.swift linux/crates/app/src/update.rs; do
             grep -qF "$PUB" "$f" || { echo "::error::$f knows another key"; exit 1; }; done
           # What the apps read (the branch "updates"): the systems this release is offered to. An app that finds no
           # download for its own system offers nothing, so the others stay where they are. Every download still goes on
@@ -279,7 +279,7 @@ jobs:
           if not done: out += ["", video]
           open("notes.md", "w").write("\n".join(out))
           PY
-          (cd up && sha256sum AirBridge-*) > sums.txt; { cat notes.md; printf '\n<details><summary>Checksums (SHA-256)</summary>\n\n```\n'; cat sums.txt; printf '```\n</details>\n'; } > page.md; ls -la up
+          (cd up && sha256sum Nexo-*) > sums.txt; { cat notes.md; printf '\n<details><summary>Checksums (SHA-256)</summary>\n\n```\n'; cat sums.txt; printf '```\n</details>\n'; } > page.md; ls -la up
       - name: Publish
         run: |
           set -euo pipefail
@@ -296,7 +296,7 @@ jobs:
           # The branch "updates" holds the list and nothing else.
           git config user.name "$(git log -1 --format=%an)"; git config user.email "$(git log -1 --format=%ae)"
           if git ls-remote --exit-code --heads origin updates >/dev/null; then git worktree add list-branch updates; else git worktree add --orphan -b updates list-branch; fi
-          cp list/* list-branch/; cd list-branch; git add updates.json updates.json.sig; git commit -qm "AirBridge $V"; git push -q origin HEAD:refs/heads/updates
+          cp list/* list-branch/; cd list-branch; git add updates.json updates.json.sig; git commit -qm "Nexo $V"; git push -q origin HEAD:refs/heads/updates
       - name: Check what people get
         run: |
           set -euo pipefail

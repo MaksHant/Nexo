@@ -127,7 +127,7 @@ impl Strip {
             type_list: atom("XdndTypeList")?,
             copy: atom("XdndActionCopy")?,
             uri_list: atom("text/uri-list")?,
-            prop: atom("AIRBRIDGE_DND")?,
+            prop: atom("NEXO_DND")?,
         };
         let win = conn.generate_id().ok()?;
         let aux = CreateWindowAux::new().override_redirect(1).background_pixel(0).event_mask(EventMask::PROPERTY_CHANGE);

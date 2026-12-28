@@ -27,7 +27,7 @@ pub fn image(text: &str) -> Option<Image> {
 mod tests {
     #[test]
     fn makes_an_image() {
-        let img = super::image("airbridge://pair?v=2&id=x&k=AAAA").unwrap();
+        let img = super::image("nexo://pair?v=2&id=x&k=AAAA").unwrap();
         assert!(img.size().width > 80);
         assert!(super::image("").is_none());
     }

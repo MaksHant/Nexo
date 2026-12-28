@@ -212,8 +212,8 @@ impl Ancs {
         let first = !i.shown;
         let g = |k: u8| i.attrs.get(&k).map(|s| s.trim()).unwrap_or("");
         let (app, title, sub, text) = (g(0), g(1), g(2), g(3));
-        // AirBridge's own banners on the iPhone came from this or another computer: never back again.
-        if app.to_lowercase().starts_with("com.shazan.airbridge") {
+        // Nexo's own banners on the iPhone came from this or another computer: never back again.
+        if app.to_lowercase().starts_with("com.maks.nexo") {
             return None;
         }
         let msg = match i.category {

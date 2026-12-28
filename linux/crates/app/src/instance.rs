@@ -1,4 +1,4 @@
-//! One AirBridge per user: a second start (the app menu, a double click) asks the running one to show its window and
+//! One Nexo per user: a second start (the app menu, a double click) asks the running one to show its window and
 //! exits, instead of fighting it for the network ports. A Unix socket in `$XDG_RUNTIME_DIR` carries the request.
 
 use std::io::{Read, Write};
@@ -8,17 +8,17 @@ use std::path::PathBuf;
 fn socket_path() -> PathBuf {
     // $XDG_RUNTIME_DIR is this user's own (0700); without it, a per-user name in the temp directory.
     match std::env::var_os("XDG_RUNTIME_DIR").map(PathBuf::from).filter(|p| p.is_dir()) {
-        Some(dir) => dir.join("airbridge.sock"),
-        None => std::env::temp_dir().join(format!("airbridge-{}.sock", std::env::var("USER").unwrap_or_default())),
+        Some(dir) => dir.join("nexo.sock"),
+        None => std::env::temp_dir().join(format!("nexo-{}.sock", std::env::var("USER").unwrap_or_default())),
     }
 }
 
-/// Another AirBridge is running: it was asked to show its window. Call before starting anything.
+/// Another Nexo is running: it was asked to show its window. Call before starting anything.
 pub fn already_running() -> bool {
     tell("show\n")
 }
 
-/// Asks the running AirBridge to send `paths` to the device `peer`. False when none is running.
+/// Asks the running Nexo to send `paths` to the device `peer`. False when none is running.
 pub fn send_files(peer: &str, paths: &[String]) -> bool {
     let mut line = format!("send\t{peer}");
     for p in paths {

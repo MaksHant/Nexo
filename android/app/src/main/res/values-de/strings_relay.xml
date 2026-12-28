@@ -22,5 +22,5 @@
     <string name="chan_wifi">WLAN</string>
     <string name="chan_relay">über meinen Server</string>
     <string name="chan_nearby">In der Nähe</string>
-    <string name="send_to_airbridge">An Nexo</string>
+    <string name="send_to_nexo">An Nexo</string>
 </resources>

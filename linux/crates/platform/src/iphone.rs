@@ -1,4 +1,4 @@
-//! An iPhone over Bluetooth, through BlueZ (docs/protocol.md §17): the small service an iPhone's AirBridge stays
+//! An iPhone over Bluetooth, through BlueZ (docs/protocol.md §17): the small service an iPhone's Nexo stays
 //! subscribed to so this computer can wake it, and, on the same connection, reading the iPhone's own notifications and
 //! calls (Apple Notification Center Service). Only bytes pass through here; their meaning is in `features::ancs`.
 
@@ -12,10 +12,10 @@ const HOST: &str = "a17b0017-6e0b-4b52-9c1e-5d2a61b0e002";
 const PHONE: &str = "a17b0017-6e0b-4b52-9c1e-5d2a61b0e003";
 const WAKE: &str = "a17b0017-6e0b-4b52-9c1e-5d2a61b0e004";
 
-const APP: &str = "/com/airbridge/iphone";
-const SVC: &str = "/com/airbridge/iphone/service0";
-const ADVERT: &str = "/com/airbridge/iphone/advert0";
-const AGENT: &str = "/com/airbridge/iphone/agent";
+const APP: &str = "/com/nexo/iphone";
+const SVC: &str = "/com/nexo/iphone/service0";
+const ADVERT: &str = "/com/nexo/iphone/advert0";
+const AGENT: &str = "/com/nexo/iphone/agent";
 
 /// What came in. `device` is BlueZ's path for the iPhone.
 #[derive(Debug)]
@@ -271,7 +271,7 @@ async fn read(c: Connection, device: String, ancs: (&'static str, &'static str, 
     }
     .await;
     if let Err(e) = r {
-        eprintln!("airbridge: iPhone notifications: {e}");
+        eprintln!("nexo: iPhone notifications: {e}");
     }
     let _ = found.send((device, None));
 }

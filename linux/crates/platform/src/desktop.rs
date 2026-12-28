@@ -172,7 +172,7 @@ pub fn installed(name: &str) -> bool {
     std::env::var_os("PATH").is_some_and(|p| std::env::split_paths(&p).any(|d| Path::new(&d).join(name).is_file()))
 }
 
-/// Starts a program detached from AirBridge (its own session, no inherited output).
+/// Starts a program detached from Nexo (its own session, no inherited output).
 pub fn spawn(cmd: &[&str]) -> bool {
     use std::os::unix::process::CommandExt;
     std::process::Command::new(cmd[0])

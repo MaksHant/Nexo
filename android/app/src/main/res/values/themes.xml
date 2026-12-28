@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Dark window so there is no white flash before Compose draws. -->
-    <style name="Theme.AirBridge" parent="android:Theme.Material.NoActionBar">
+    <style name="Theme.Nexo" parent="android:Theme.Material.NoActionBar">
         <item name="android:windowBackground">@color/ab_background</item>
         <item name="android:colorBackground">@color/ab_background</item>
         <item name="android:colorAccent">@color/ab_accent</item>

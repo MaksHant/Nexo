@@ -1,4 +1,4 @@
-//! The AirBridge handshake and encrypted channel (docs/protocol.md §3).
+//! The Nexo handshake and encrypted channel (docs/protocol.md §3).
 //!
 //! - [`handshake`]: ephemeral P-256 keys, the transcript, pairing keys (QR and confirm), the 6 confirm digits,
 //!   auth/pair MACs and the session keys.

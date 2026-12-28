@@ -23,8 +23,8 @@ def main():
     def add(t):
         if re.search(r'[A-Za-z]{2}|\{0\} ?[hmsd]\b', t): used.setdefault(norm(t), t)
     for pat, files in (
-        (r'Words\.T\(\s*' + STR, glob.glob('windows/AirBridge/**/*.cs', recursive=True)),
-        (r'\btr\(\s*' + STR, [f for d in ('macOS/AirBridge', 'macOS/Widgets', 'iOS') for f in glob.glob(d + '/**/*.swift', recursive=True)]),
+        (r'Words\.T\(\s*' + STR, glob.glob('windows/Nexo/**/*.cs', recursive=True)),
+        (r'\btr\(\s*' + STR, [f for d in ('macOS/Nexo', 'macOS/Widgets', 'iOS') for f in glob.glob(d + '/**/*.swift', recursive=True)]),
         (r'(?:\btr!\(|W\.t1?\()\s*' + STR, glob.glob('linux/crates/app/src/**/*.rs', recursive=True) + glob.glob('linux/crates/app/ui/*.slint'))):
         for f in files:
             if '/obj/' in f or '/bin/' in f: continue
@@ -33,7 +33,7 @@ def main():
     # Texts iOS and macOS look up by themselves (permission questions, Siri, the Services menu): build.py writes them as .strings files.
     for t in json.load(io.open('i18n/apple.json', encoding='utf-8')).values():
         for v in t.values(): add(v)
-    for f in glob.glob('windows/AirBridge/**/*.xaml', recursive=True):
+    for f in glob.glob('windows/Nexo/**/*.xaml', recursive=True):
         for m in re.finditer(r"\{w:T '((?:[^'\\]|\\.)*)'\}", io.open(f, encoding='utf-8-sig').read()): add(unescape(m.group(1)).replace("\\'", "'").replace('\\\\', '\\'))
     # Lists looked up later: the Mac's filter names, the Linux tips, guide and screen time line, and what its other crates say.
     for t in ('Starts With', 'Ends With', 'Contains'): add(t)

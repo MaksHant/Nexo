@@ -1,6 +1,6 @@
 [package]
 name = "protocol"
-description = "AirBridge wire format (docs/protocol.md): constants, binary frames, file names, pairing links"
+description = "Nexo wire format (docs/protocol.md): constants, binary frames, file names, pairing links"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

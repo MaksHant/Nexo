@@ -1,7 +1,7 @@
 //! What's being used on a Wayland desktop, for this computer's screen time (§15). Wayland gives apps no window list, so
 //! this takes what each kind of desktop offers:
 //! - the app in front: the wlr foreign-toplevel protocol (Sway, Hyprland, labwc, river, Wayfire, niri…), on KDE Plasma a
-//!   small KWin script that tells AirBridge over D-Bus whenever another window comes to the front ([`kwin`]). GNOME
+//!   small KWin script that tells Nexo over D-Bus whenever another window comes to the front ([`kwin`]). GNOME
 //!   tells no app which window is in front: there the time is counted without the apps.
 //! - idle time: the ext-idle-notify protocol (most compositors, KDE included), on GNOME Mutter's IdleMonitor.
 
@@ -233,17 +233,17 @@ pub fn desktop_entry_name(text: &str) -> Option<String> {
     None
 }
 
-/// KDE Plasma: KWin runs a tiny script that calls AirBridge over D-Bus with the window class whenever another window
+/// KDE Plasma: KWin runs a tiny script that calls Nexo over D-Bus with the window class whenever another window
 /// comes to the front (the way window-tracking tools do it on Plasma; Plasma 5 and 6).
-/// The desktop shell tells AirBridge what it won't tell apps: KWin through a script, GNOME Shell through AirBridge's
+/// The desktop shell tells Nexo what it won't tell apps: KWin through a script, GNOME Shell through Nexo's
 /// own small extension (assets/gnome-extension). Both call [`kwin::BUS_NAME`]: `Front(app)` for the app in front
 /// (screen time) and, from GNOME, `Drag(on)` when a drag begins and ends anywhere (the drop dock).
 pub mod kwin {
     use std::sync::{Arc, Mutex, OnceLock};
 
-    pub const BUS_NAME: &str = "dev.airbridge.ScreenTime";
-    const PLUGIN: &str = "airbridge-screen-time";
-    pub const GNOME_UUID: &str = "airbridge@shazanzaidi.com";
+    pub const BUS_NAME: &str = "dev.nexo.ScreenTime";
+    const PLUGIN: &str = "nexo-screen-time";
+    pub const GNOME_UUID: &str = "nexo@shazanzaidi.com";
     const GNOME_META: &str = include_str!("../assets/gnome-extension/metadata.json");
     const GNOME_JS: &str = include_str!("../assets/gnome-extension/extension.js");
 
@@ -272,7 +272,7 @@ tell(workspace.activeWindow || workspace.activeClient);
 
     struct Front(Arc<Mutex<String>>);
 
-    #[zbus::interface(name = "dev.airbridge.ScreenTime")]
+    #[zbus::interface(name = "dev.nexo.ScreenTime")]
     impl Front {
         #[zbus(name = "Front")]
         fn front(&self, class: String) {
@@ -340,7 +340,7 @@ tell(workspace.activeWindow || workspace.activeClient);
         let conn = zbus::connection::Builder::session().ok()?.name(BUS_NAME).ok()?.serve_at("/", Front(front)).ok()?.build().await.ok()?;
         match sh {
             Shell::Kde => {
-                let path = std::env::temp_dir().join(format!("airbridge-kwin-{}.js", std::process::id()));
+                let path = std::env::temp_dir().join(format!("nexo-kwin-{}.js", std::process::id()));
                 std::fs::write(&path, script()).ok()?;
                 let scripting = zbus::Proxy::new(&conn, "org.kde.KWin", "/Scripting", "org.kde.kwin.Scripting").await.ok()?;
                 let _: Result<bool, _> = scripting.call("unloadScript", &(PLUGIN,)).await;
@@ -441,7 +441,7 @@ mod tests {
     #[test]
     fn kwin_script_calls_back() {
         let s = kwin::script();
-        assert!(s.contains("callDBus(\"dev.airbridge.ScreenTime\""));
+        assert!(s.contains("callDBus(\"dev.nexo.ScreenTime\""));
         assert!(s.contains("windowActivated || workspace.clientActivated"));
     }
 }

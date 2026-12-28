@@ -1,4 +1,4 @@
-# airbridge-relay (in the Nexo repository)
+# nexo-relay (in the Nexo repository)
 
 A small server that lets two Nexo devices reach each other when they are not on the same network.
 It is the self-hosted version of the idea in [issue #34](https://github.com/ShazanZaidii/Nexo/issues/34):

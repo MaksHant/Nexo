@@ -150,7 +150,7 @@ nonisolated final class WebSocket: @unchecked Sendable {
         if role == .client {
             let keyBytes = Proto.randomBytes(16)
             clientKey = keyBytes.base64EncodedString()
-            var hostHeader = "airbridge.local"
+            var hostHeader = "nexo.local"
             if let h = remoteHost, let p = remotePort {
                 hostHeader = h.contains(":") ? "[\(h)]:\(p)" : "\(h):\(p)"
             }

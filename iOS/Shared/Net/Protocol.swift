@@ -124,9 +124,9 @@ nonisolated enum Proto {
         return Data(parts.joined(separator: Data("|".utf8)))
     }
 
-    /// Mode `qr` long-term key: HMAC(S, "airbridge/v2/pair|" | clientId | "|" | hostId).
+    /// Mode `qr` long-term key: HMAC(S, "nexo/v2/pair|" | clientId | "|" | hostId).
     static func qrKey(secret: Data, clientId: String, hostId: String) -> Data {
-        hmac(key: secret, "airbridge/v2/pair|", clientId, "|", hostId)
+        hmac(key: secret, "nexo/v2/pair|", clientId, "|", hostId)
     }
 
     static func authMac(_ k: Data, _ t: Data) -> Data { hmac(key: k, "auth|", t) }

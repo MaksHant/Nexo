@@ -2,11 +2,11 @@
 <!-- Android 12+. Pairing keys and the device id must never leave the device. -->
 <data-extraction-rules>
     <cloud-backup>
-        <exclude domain="sharedpref" path="airbridge_pairs.xml" />
-        <exclude domain="sharedpref" path="airbridge_identity.xml" />
+        <exclude domain="sharedpref" path="nexo_pairs.xml" />
+        <exclude domain="sharedpref" path="nexo_identity.xml" />
     </cloud-backup>
     <device-transfer>
-        <exclude domain="sharedpref" path="airbridge_pairs.xml" />
-        <exclude domain="sharedpref" path="airbridge_identity.xml" />
+        <exclude domain="sharedpref" path="nexo_pairs.xml" />
+        <exclude domain="sharedpref" path="nexo_identity.xml" />
     </device-transfer>
 </data-extraction-rules>

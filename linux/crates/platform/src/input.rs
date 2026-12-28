@@ -191,7 +191,7 @@ fn token_path() -> PathBuf {
         .filter(|v| !v.is_empty())
         .map(PathBuf::from)
         .unwrap_or_else(|| PathBuf::from(std::env::var_os("HOME").unwrap_or_default()).join(".config"))
-        .join("airbridge/remote-desktop.token")
+        .join("nexo/remote-desktop.token")
 }
 
 impl Portal {

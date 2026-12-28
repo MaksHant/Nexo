@@ -40,10 +40,10 @@ fn icon_message(pkg: &str, icon: &str, entry: &str) -> Option<Value> {
     Some(json!({"t": "notif_icon", "pkg": pkg, "png": base64::engine::general_purpose::STANDARD.encode(png)}))
 }
 
-/// AIRBRIDGE_DEBUG_DESK=1: say what goes where (for tests).
+/// NEXO_DEBUG_DESK=1: say what goes where (for tests).
 fn debug(what: &str) {
-    if std::env::var_os("AIRBRIDGE_DEBUG_DESK").is_some() {
-        eprintln!("airbridge: desk notifications: {what}");
+    if std::env::var_os("NEXO_DEBUG_DESK").is_some() {
+        eprintln!("nexo: desk notifications: {what}");
     }
 }
 
@@ -51,7 +51,7 @@ pub async fn run(sessions: Sessions, mut rx: mpsc::UnboundedReceiver<ToDesk>) {
     let (ev_tx, mut ev_rx) = mpsc::unbounded_channel::<DeskEvent>();
     tokio::spawn(async move {
         if !notify_watch::watch(ev_tx).await {
-            eprintln!("airbridge: this session's bus doesn't allow watching notifications; this computer's notifications stay here");
+            eprintln!("nexo: this session's bus doesn't allow watching notifications; this computer's notifications stay here");
         }
     });
     let mut on = enabled();

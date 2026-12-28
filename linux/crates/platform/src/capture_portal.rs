@@ -48,7 +48,7 @@ async fn run(mut rx: mpsc::UnboundedReceiver<Cmd>, mut on: On) {
         match session(&mut rx, &mut on, &mut edges).await {
             Ok(()) => return,
             Err(e) => {
-                eprintln!("airbridge: input capture: {e}");
+                eprintln!("nexo: input capture: {e}");
                 // The desktop has the pointer back by now; if it was on another device, say so, or this computer would
                 // still think it controls that device. Nothing happens when it wasn't.
                 on(Ev::Lost);
@@ -122,14 +122,14 @@ async fn apply(ic: &InputCapture<'_>, s: &Session<'_, InputCapture<'_>>, edges: 
         }
         let r2 = ic.set_pointer_barriers(s, &set_of(&wide), z.zone_set()).await.map_err(|e| e.to_string())?.response().map_err(|e| e.to_string())?;
         if !r2.failed_barriers().is_empty() {
-            eprintln!("airbridge: input capture: barriers refused even on a whole edge: {:?}", r2.failed_barriers());
+            eprintln!("nexo: input capture: barriers refused even on a whole edge: {:?}", r2.failed_barriers());
         }
-        eprintln!("airbridge: input capture: {} barrier(s) only on whole edges", refused.len());
+        eprintln!("nexo: input capture: {} barrier(s) only on whole edges", refused.len());
         sides = wide.iter().zip(parts).zip(kept).map(|((w, p), k)| (w.0, if k { None } else { Some(p) })).collect();
     }
     // Setting barriers turns capture off on KDE; Enable on a session that is still on only fails, which is fine.
     if let Err(e) = ic.enable(s).await {
-        eprintln!("airbridge: input capture: enable: {e}");
+        eprintln!("nexo: input capture: enable: {e}");
     }
     let (ux, uy, uw, uh) = union(&list).unwrap_or((0, 0, 0, 0));
     Ok(Desk { origin: (ux, uy), size: (uw, uh), sides })
@@ -151,7 +151,7 @@ async fn session(rx: &mut mpsc::UnboundedReceiver<Cmd>, on: &mut On, edges: &mut
     let mut disabled = ic.receive_disabled().await.map_err(e)?;
     let mut desk = apply(&ic, &s, edges).await?;
     on(Ev::Screen { w: desk.size.0 as f64, h: desk.size.1 as f64 });
-    eprintln!("airbridge: input capture on, {} barrier(s)", desk.sides.len());
+    eprintln!("nexo: input capture on, {} barrier(s)", desk.sides.len());
     // When the desktop turned capture off: often (KDE, see the top), so only many in a row mean it means it.
     let mut offs: Vec<Instant> = vec![];
 

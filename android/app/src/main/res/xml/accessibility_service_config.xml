@@ -4,7 +4,7 @@
   update and makes banking/UPI apps flag it. Anything that needs screen content belongs in
   TypingAccessibilityService.
 
-  Core service "AirBridge Universal Control" (ControlAccessibilityService): cursor overlay, gestures
+  Core service "Nexo Universal Control" (ControlAccessibilityService): cursor overlay, gestures
   (dispatchGesture) and global actions only. It cannot read the screen and receives no events.
   Guarded by AccessibilityConfigTest.
 -->

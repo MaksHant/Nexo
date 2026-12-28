@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// AirBridge's charcoal look, as on the Mac (Design/Charcoal.swift): neutral zinc greys, a page and a slightly lifted
+/// Nexo's charcoal look, as on the Mac (Design/Charcoal.swift): neutral zinc greys, a page and a slightly lifted
 /// card surface, hairline borders, white text with two quieter levels. Colour only comes from content.
 enum Ink {
     private static func hex(_ v: UInt32) -> Color {

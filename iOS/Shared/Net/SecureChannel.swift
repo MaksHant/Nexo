@@ -47,23 +47,23 @@ nonisolated final class KeyExchange {
     /// The 6 confirmation digits (§3.3, mode `confirm`).
     var confirmDigits: String? {
         guard let z else { return nil }
-        let mac = Proto.hmac(key: z, "airbridge/v2/confirm|", transcript)
+        let mac = Proto.hmac(key: z, "nexo/v2/confirm|", transcript)
         let n = mac.prefix(4).reduce(UInt32(0)) { $0 << 8 | UInt32($1) }
         return String(format: "%06u", n % 1_000_000)
     }
 
-    /// Long-term key for mode `confirm`: HKDF(Z, cNonce|hNonce, "airbridge/v2/pairkey|" | cid | "|" | hid).
+    /// Long-term key for mode `confirm`: HKDF(Z, cNonce|hNonce, "nexo/v2/pairkey|" | cid | "|" | hid).
     var confirmKey: Data? {
         guard let z else { return nil }
         return Proto.hkdf(ikm: z, salt: cNonce + hNonce,
-                          info: Data("airbridge/v2/pairkey|\(clientId)|\(hostId)".utf8), length: 32)
+                          info: Data("nexo/v2/pairkey|\(clientId)|\(hostId)".utf8), length: 32)
     }
 
     /// Derives the two direction keys, then destroys the ephemeral private key and `Z`.
     func deriveChannel(isClient: Bool) -> SecureChannel? {
         guard let z else { return nil }
         let keys = Proto.hkdf(ikm: z, salt: cNonce + hNonce,
-                              info: Data("airbridge/v2/session|".utf8) + transcript, length: 64)
+                              info: Data("nexo/v2/session|".utf8) + transcript, length: 64)
         destroy()
         let c2h = SymmetricKey(data: keys.prefix(32))
         let h2c = SymmetricKey(data: keys.suffix(32))

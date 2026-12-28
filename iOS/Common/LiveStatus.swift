@@ -7,15 +7,15 @@ nonisolated struct LiveStatus: ActivityAttributes {
     struct ContentState: Codable, Hashable { var devices: [Glance.Device] }
 }
 
-/// Links the widgets, the card and the controls use to open AirBridge at the right place.
+/// Links the widgets, the card and the controls use to open Nexo at the right place.
 nonisolated enum AppLink {
-    static func send(to id: String? = nil) -> URL { URL(string: "airbridge://send" + (id.map { "?to=\($0)" } ?? ""))! }
-    static func remote(_ id: String) -> URL { URL(string: "airbridge://remote?id=\(id)")! }
-    static let home = URL(string: "airbridge://home")!
+    static func send(to id: String? = nil) -> URL { URL(string: "nexo://send" + (id.map { "?to=\($0)" } ?? ""))! }
+    static func remote(_ id: String) -> URL { URL(string: "nexo://remote?id=\(id)")! }
+    static let home = URL(string: "nexo://home")!
 }
 
 /// Control Center, the Lock Screen's corner buttons and the Action Button. iOS lets only an app on the screen read the
-/// clipboard, so these open AirBridge, which sends and says so.
+/// clipboard, so these open Nexo, which sends and says so.
 struct OpenAndSendIntent: AppIntent {
     static let title: LocalizedStringResource = "Send Clipboard with Nexo"
     static let description = IntentDescription("Opens Nexo and sends what you copied to your devices.")

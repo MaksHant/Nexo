@@ -3,7 +3,7 @@
 texts are written with W.t(...) in ui/*.slint. Every text found in either is added to i18n/keys.json."""
 import glob, io, json, re
 FILES = ['ui/mod', 'ui/guide', 'update', 'viewer', 'xfer', 'service', 'notif', 'callaudio', 'state', 'screentime', 'mirror', 'deskshare', 'iphone', 'widgets']
-LINE = re.compile(r'eprintln!|println!|assert|^\s*//|tr!\(|json!|\.arg|Command::new|env::var|=> "[a-z]|== "|include_|expect\(|"AirBridge"|item\(|caller\(|starts_with|demo|Some\("[a-z]|panic!')
+LINE = re.compile(r'eprintln!|println!|assert|^\s*//|tr!\(|json!|\.arg|Command::new|env::var|=> "[a-z]|== "|include_|expect\(|"Nexo"|item\(|caller\(|starts_with|demo|Some\("[a-z]|panic!')
 out = set()
 for name in FILES:
     f = f'linux/crates/app/src/{name}.rs'; s = io.open(f, encoding='utf-8').read()

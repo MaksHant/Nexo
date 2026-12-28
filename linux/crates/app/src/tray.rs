@@ -1,5 +1,5 @@
 //! The tray icon (StatusNotifierItem over D-Bus): shown by KDE, Xfce, Cinnamon, MATE and Ubuntu's GNOME (stock GNOME with
-//! the AppIndicator extension). AirBridge keeps running behind it with its window closed, so devices stay connected.
+//! the AppIndicator extension). Nexo keeps running behind it with its window closed, so devices stay connected.
 
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
@@ -13,14 +13,14 @@ struct AirTray {
     window: slint::Weak<MainWindow>,
 }
 
-/// Opens AirBridge (the tray's menu, a second start): its window.
+/// Opens Nexo (the tray's menu, a second start): its window.
 pub fn show(window: &slint::Weak<MainWindow>) {
     let _ = window.upgrade_in_event_loop(|w| crate::ui::bring(&w));
 }
 
 impl ksni::Tray for AirTray {
     fn id(&self) -> String {
-        "airbridge".into()
+        "nexo".into()
     }
     fn title(&self) -> String {
         "Nexo".into()
@@ -48,7 +48,7 @@ impl ksni::Tray for AirTray {
     }
 }
 
-/// Puts AirBridge in the tray, now or as soon as the desktop's tray appears (at login AirBridge can start before the
+/// Puts Nexo in the tray, now or as soon as the desktop's tray appears (at login Nexo can start before the
 /// panel). The flag says whether it is there (the window then hides on close instead of minimising).
 pub fn start(window: slint::Weak<MainWindow>) -> Arc<AtomicBool> {
     let shown = Arc::new(AtomicBool::new(false));
@@ -62,7 +62,7 @@ pub fn start(window: slint::Weak<MainWindow>) -> Arc<AtomicBool> {
                     std::mem::forget(handle); // lives as long as the app
                     return;
                 }
-                Err(e) if attempt == 0 => eprintln!("airbridge: no tray yet ({e}); trying again for a while"),
+                Err(e) if attempt == 0 => eprintln!("nexo: no tray yet ({e}); trying again for a while"),
                 Err(_) => {}
             }
             std::thread::sleep(std::time::Duration::from_secs(3));
@@ -71,7 +71,7 @@ pub fn start(window: slint::Weak<MainWindow>) -> Arc<AtomicBool> {
     shown
 }
 
-/// The tray icon: AirBridge's own app icon (the one on every other system), from its PNGs, ARGB32 (network byte order).
+/// The tray icon: Nexo's own app icon (the one on every other system), from its PNGs, ARGB32 (network byte order).
 fn icon(size: i32) -> ksni::Icon {
     let png: &[u8] = match size {
         ..=32 => include_bytes!("../assets/icon-32.png"),

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Android 11 and lower. Pairing keys and the device id must never leave the device. -->
 <full-backup-content>
-    <exclude domain="sharedpref" path="airbridge_pairs.xml" />
-    <exclude domain="sharedpref" path="airbridge_identity.xml" />
+    <exclude domain="sharedpref" path="nexo_pairs.xml" />
+    <exclude domain="sharedpref" path="nexo_identity.xml" />
 </full-backup-content>

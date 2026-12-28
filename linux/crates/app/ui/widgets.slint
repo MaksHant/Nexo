@@ -1,4 +1,4 @@
-// AirBridge's desktop widgets on Linux, like the Mac's and Windows' widgets: Batteries (every connected device's battery
+// Nexo's desktop widgets on Linux, like the Mac's and Windows' widgets: Batteries (every connected device's battery
 // and this computer's) and Screen Time (today, across your devices). They sit on the desktop under other windows, in the
 // same grayscale frosted glass as the panel. Drag a card to move them.
 
@@ -76,7 +76,7 @@ export component DesktopWidgetsWindow inherits Window {
     in property <[float]> st-hours;
     callback drag-start();
     callback drag-end();
-    callback open-airbridge();
+    callback open-nexo();
 
     title: "Nexo widgets";
     no-frame: true;
@@ -96,7 +96,7 @@ export component DesktopWidgetsWindow inherits Window {
                     if (e.kind == PointerEventKind.down && e.button == PointerEventButton.left) { root.drag-start(); }
                     if (e.kind == PointerEventKind.up) { root.drag-end(); }
                 }
-                double-clicked => { root.open-airbridge(); }
+                double-clicked => { root.open-nexo(); }
             }
             VerticalLayout {
                 padding: 14px;
@@ -132,7 +132,7 @@ export component DesktopWidgetsWindow inherits Window {
                     if (e.kind == PointerEventKind.down && e.button == PointerEventButton.left) { root.drag-start(); }
                     if (e.kind == PointerEventKind.up) { root.drag-end(); }
                 }
-                double-clicked => { root.open-airbridge(); }
+                double-clicked => { root.open-nexo(); }
             }
             HorizontalLayout {
                 padding: 14px;

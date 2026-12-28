@@ -1,6 +1,6 @@
 //! The relay: a server the user runs themselves (issue #34). A device says "I am online at this id" (`here`) and
 //! its paired devices ask where it is (`find`); the two then talk through a byte pipe of that server, with
-//! AirBridge's own end-to-end session running inside it unchanged (§3).
+//! Nexo's own end-to-end session running inside it unchanged (§3).
 
 use serde_json::{json, Value};
 use std::time::Duration;

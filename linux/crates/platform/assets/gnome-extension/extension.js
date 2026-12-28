@@ -1,21 +1,21 @@
-// AirBridge's helper inside GNOME Shell. GNOME tells no app which window is in front or when a drag starts, so this
-// tells AirBridge (over the session bus, only to its own name) the app in front, for per-app screen time, and when a
-// drag begins and ends, for the drop dock. It sends nothing anywhere else and stops when AirBridge isn't running.
+// Nexo's helper inside GNOME Shell. GNOME tells no app which window is in front or when a drag starts, so this
+// tells Nexo (over the session bus, only to its own name) the app in front, for per-app screen time, and when a
+// drag begins and ends, for the drop dock. It sends nothing anywhere else and stops when Nexo isn't running.
 import GLib from 'gi://GLib';
 import Gio from 'gi://Gio';
 import Shell from 'gi://Shell';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 
-const BUS = 'dev.airbridge.ScreenTime';
+const BUS = 'dev.nexo.ScreenTime';
 
-export default class AirBridgeExtension extends Extension {
+export default class NexoExtension extends Extension {
     enable() {
         this._tracker = Shell.WindowTracker.get_default();
         this._focus = this._tracker.connect('notify::focus-app', () => this._front());
         this._begin = Main.xdndHandler.connect('drag-begin', () => this._call('Drag', '(b)', true));
         this._end = Main.xdndHandler.connect('drag-end', () => this._call('Drag', '(b)', false));
-        // Again now and then, for an AirBridge that started after the last change.
+        // Again now and then, for an Nexo that started after the last change.
         this._timer = GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, 15, () => {
             this._front();
             return GLib.SOURCE_CONTINUE;

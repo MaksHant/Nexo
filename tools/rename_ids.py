@@ -6,10 +6,10 @@
 
 What it touches:
   * android/app/build.gradle.kts      applicationId (the name under which Android installs the app)
-  * macOS/AirBridge.xcodeproj         bundle identifiers of the app and its extensions
-  * iOS/AirBridge.xcodeproj           the same
+  * macOS/Nexo.xcodeproj         bundle identifiers of the app and its extensions
+  * iOS/Nexo.xcodeproj           the same
 
-What it leaves alone: Kotlin/Swift package names (com.shazan.airbridge stays inside the sources - users never see
+What it leaves alone: Kotlin/Swift package names (com.maks.nexo stays inside the sources - users never see
 those, and renaming them means touching hundreds of files) and the App Group ids the extensions share data through.
 """
 import io
@@ -21,9 +21,9 @@ APPLY = "--apply" in sys.argv
 
 # file → (что меняем, на что)
 EDITS = {
-    "android/app/build.gradle.kts": [('applicationId = "com.shazan.airbridge"', 'applicationId = "com.maks.nexo"')],
-    "macOS/AirBridge.xcodeproj/project.pbxproj": [("com.maks.airbridge", "com.maks.nexo")],
-    "iOS/AirBridge.xcodeproj/project.pbxproj": [("com.shazan.airbridge", "com.maks.nexo")],
+    "android/app/build.gradle.kts": [('applicationId = "com.maks.nexo"', 'applicationId = "com.maks.nexo"')],
+    "macOS/Nexo.xcodeproj/project.pbxproj": [("com.maks.nexo", "com.maks.nexo")],
+    "iOS/Nexo.xcodeproj/project.pbxproj": [("com.maks.nexo", "com.maks.nexo")],
 }
 
 

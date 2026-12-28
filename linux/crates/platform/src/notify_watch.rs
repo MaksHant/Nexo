@@ -1,12 +1,12 @@
 //! This desktop's own notifications, for your other devices (§13 as a source). No desktop lets an app read the
-//! notification list, so AirBridge listens on the session bus as a D-Bus monitor (allowed for your own session, no
+//! notification list, so Nexo listens on the session bus as a D-Bus monitor (allowed for your own session, no
 //! permission asked) for what apps send:
 //! - freedesktop notifications (`org.freedesktop.Notifications.Notify`, every desktop), their ids from the server's reply,
 //!   and `NotificationClosed` when one goes;
 //! - GNOME's GNotification (`org.gtk.Notifications`), which GNOME apps and Flatpak apps (through the portal) use.
 //!
 //! A freedesktop notification can be cleared from another device (`CloseNotification`); a GNotification can be opened
-//! (its default action, asked of the app itself over `org.freedesktop.Application`). AirBridge's own banners are left out.
+//! (its default action, asked of the app itself over `org.freedesktop.Application`). Nexo's own banners are left out.
 
 use std::collections::HashMap;
 
@@ -45,9 +45,9 @@ fn bool_of(v: &Value) -> Option<bool> {
     }
 }
 
-/// Left out: AirBridge's own banners and passing on-screen messages (volume, brightness).
+/// Left out: Nexo's own banners and passing on-screen messages (volume, brightness).
 pub fn skip(app: &str, entry: &str, transient: bool) -> bool {
-    transient || entry == "airbridge" || app.eq_ignore_ascii_case("airbridge")
+    transient || entry == "nexo" || app.eq_ignore_ascii_case("nexo")
 }
 
 struct PendingNotify {
@@ -220,7 +220,7 @@ mod tests {
     #[test]
     fn own_and_passing_ones_are_left_out() {
         assert!(skip("Nexo", "", false));
-        assert!(skip("Phone", "airbridge", false));
+        assert!(skip("Phone", "nexo", false));
         assert!(skip("Volume", "gnome-settings", true));
         assert!(!skip("Thunderbird", "org.mozilla.Thunderbird", false));
     }

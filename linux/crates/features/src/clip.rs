@@ -1,6 +1,6 @@
 //! Clipboard text sync (protocol.md §5).
 //!
-//! - A local copy is sent to every ready session, unless it is what AirBridge itself just put there (echo
+//! - A local copy is sent to every ready session, unless it is what Nexo itself just put there (echo
 //!   suppression), empty, or over 512 KiB.
 //! - A received copy is set on the clipboard and remembered, so the clipboard watcher doesn't send it straight back.
 //!   There is no relaying: every device talks to every device it syncs with.
@@ -94,7 +94,7 @@ impl ClipSync {
         true
     }
 
-    /// AirBridge put media with this fingerprint on the clipboard: not a copy to send back.
+    /// Nexo put media with this fingerprint on the clipboard: not a copy to send back.
     pub fn set_media(&mut self, key: [u8; 32]) {
         self.last_media = Some(key);
     }

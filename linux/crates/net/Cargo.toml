@@ -1,6 +1,6 @@
 [package]
 name = "net"
-description = "AirBridge networking for Linux: the WebSocket host, encrypted sessions, mDNS and the paired-device store"
+description = "Nexo networking for Linux: the WebSocket host, encrypted sessions, mDNS and the paired-device store"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

@@ -71,7 +71,7 @@ fn files_key(paths: &[PathBuf]) -> [u8; 32] {
 
 /// The clipboard image as a PNG in the cache, for sending.
 fn save_png(w: usize, h: usize, rgba: &[u8]) -> Option<PathBuf> {
-    let dir = std::env::var_os("XDG_CACHE_HOME").map(PathBuf::from).or_else(|| std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".cache")))?.join("airbridge/copied");
+    let dir = std::env::var_os("XDG_CACHE_HOME").map(PathBuf::from).or_else(|| std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".cache")))?.join("nexo/copied");
     std::fs::create_dir_all(&dir).ok()?;
     let path = dir.join("clipboard.png");
     let img = image::RgbaImage::from_raw(w as u32, h as u32, rgba.to_vec())?;
@@ -129,7 +129,7 @@ pub fn start(outgoing: mpsc::UnboundedSender<Out>) -> ClipHandle {
                                 if sizes.len() == files.len() && files_ok(&sizes) {
                                     let _ = outgoing.send(Out::Files(files));
                                 } else {
-                                    eprintln!("airbridge: copied files not sent (folders, over 20 files or over 100 MB)");
+                                    eprintln!("nexo: copied files not sent (folders, over 20 files or over 100 MB)");
                                 }
                             }
                             continue;
@@ -139,7 +139,7 @@ pub fn start(outgoing: mpsc::UnboundedSender<Out>) -> ClipHandle {
                                 Local::Send(m) => {
                                     let _ = outgoing.send(Out::Text(m));
                                 }
-                                Local::TooBig => eprintln!("airbridge: copied text is over 512 KiB, not sent"),
+                                Local::TooBig => eprintln!("nexo: copied text is over 512 KiB, not sent"),
                                 Local::Nothing => {}
                             }
                             continue;
@@ -151,7 +151,7 @@ pub fn start(outgoing: mpsc::UnboundedSender<Out>) -> ClipHandle {
                                         Some(p) if std::fs::metadata(&p).map_or(0, |m| m.len()) <= MAX_IMAGE => {
                                             let _ = outgoing.send(Out::Files(vec![p]));
                                         }
-                                        _ => eprintln!("airbridge: copied image not sent (over 25 MB or unreadable)"),
+                                        _ => eprintln!("nexo: copied image not sent (over 25 MB or unreadable)"),
                                     }
                                 }
                             }

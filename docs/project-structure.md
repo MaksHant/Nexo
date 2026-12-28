@@ -98,7 +98,7 @@ in. The details are in [releasing.md](releasing.md).
 
 - **Homebrew:** [ShazanZaidii/homebrew-tap](https://github.com/ShazanZaidii/homebrew-tap), for the Mac.
 - **AltStore:** the source for the iPhone app is on my website, at
-  [shazanzaidi.com/airbridge/altstore](https://shazanzaidi.com/airbridge/altstore/).
+  [shazanzaidi.com/nexo/altstore](https://shazanzaidi.com/nexo/altstore/).
 - **The website** lives in its own repo.
 
 For now I update the Homebrew cask and the AltStore source by hand after each release.

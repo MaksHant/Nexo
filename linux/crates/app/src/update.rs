@@ -120,7 +120,7 @@ impl Updater {
             return;
         }
         // For tests: another place to look. What is there still has to be signed.
-        let from = std::env::var("AIRBRIDGE_UPDATE_URL").unwrap_or_else(|_| HOME.into());
+        let from = std::env::var("NEXO_UPDATE_URL").unwrap_or_else(|_| HOME.into());
         let read = |name: &str| -> Option<Vec<u8>> {
             let mut b = Vec::new();
             agent().get(&format!("{from}{name}")).call().ok()?.into_reader().take(256 * 1024).read_to_end(&mut b).ok()?;
@@ -131,7 +131,7 @@ impl Updater {
         let Some(list) = read("updates.json") else { return };
         let signature = read("updates.json.sig").map(|b| String::from_utf8_lossy(&b).into_owned()).unwrap_or_default();
         if !genuine(&list, &signature, KEY) {
-            eprintln!("airbridge: update: the list of versions is not signed by Nexo, ignored");
+            eprintln!("nexo: update: the list of versions is not signed by Nexo, ignored");
             return;
         }
         let Some(r) = newer(&list, &format!("linux-{}", std::env::consts::ARCH), env!("CARGO_PKG_VERSION")) else { return };
@@ -167,10 +167,10 @@ impl Updater {
             me.busy.store(false, Ordering::SeqCst);
             match done {
                 Ok(()) => {
-                    eprintln!("airbridge: update: {} is in place, starting it", r.version);
+                    eprintln!("nexo: update: {} is in place, starting it", r.version);
                     // The new one takes over once this one has let go of its port and its tray icon.
                     let _ = std::process::Command::new("/bin/sh")
-                        .args(["-c", "while kill -0 \"$1\" 2>/dev/null; do sleep 0.2; done; exec \"$2\"", "airbridge-update", &std::process::id().to_string()])
+                        .args(["-c", "while kill -0 \"$1\" 2>/dev/null; do sleep 0.2; done; exec \"$2\"", "nexo-update", &std::process::id().to_string()])
                         .arg(&here)
                         .env_remove("APPIMAGE")
                         .env_remove("APPDIR")
@@ -225,7 +225,7 @@ impl Updater {
         self.show(Show::Installing(r.version.clone()));
         #[cfg(unix)]
         std::fs::set_permissions(part, std::os::unix::fs::PermissionsExt::from_mode(0o755)).map_err(place)?;
-        // In one step: whatever happens, there is always a whole AirBridge at this path.
+        // In one step: whatever happens, there is always a whole Nexo at this path.
         std::fs::rename(part, here).map_err(place)
     }
 

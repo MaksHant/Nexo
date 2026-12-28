@@ -7,7 +7,7 @@ android {
     // The in-app language picker must be able to reach every language, so a Play bundle must not split them away.
     bundle { language { enableSplit = false } }
 
-    namespace = "com.shazan.airbridge"
+    namespace = "com.maks.nexo"
     compileSdk {
         version = release(36) {
             minorApiLevel = 1

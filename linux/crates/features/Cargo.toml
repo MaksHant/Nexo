@@ -1,6 +1,6 @@
 [package]
 name = "features"
-description = "What AirBridge's features decide, without touching the desktop: clipboard sync rules, …"
+description = "What Nexo's features decide, without touching the desktop: clipboard sync rules, …"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

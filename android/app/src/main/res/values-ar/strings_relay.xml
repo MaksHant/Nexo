@@ -22,5 +22,5 @@
     <string name="chan_wifi">Wi-Fi</string>
     <string name="chan_relay">عبر سيرفري</string>
     <string name="chan_nearby">قريب</string>
-    <string name="send_to_airbridge">إلى Nexo</string>
+    <string name="send_to_nexo">إلى Nexo</string>
 </resources>

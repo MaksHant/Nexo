@@ -1,4 +1,4 @@
-//! Paired iPhones over Bluetooth (docs/protocol.md §17): waking AirBridge there when something was copied here, and
+//! Paired iPhones over Bluetooth (docs/protocol.md §17): waking Nexo there when something was copied here, and
 //! showing the iPhone's own notifications and calls like an Android phone's. The iPhone appears to the notification code
 //! as a second device "<id>/bt", because its Wi-Fi session comes and goes with the app and this doesn't.
 
@@ -25,7 +25,7 @@ pub enum ToPhone {
 }
 
 pub fn tag(id: &str) -> Vec<u8> {
-    Sha256::digest(format!("airbridge-wake|{id}").as_bytes())[..16].to_vec()
+    Sha256::digest(format!("nexo-wake|{id}").as_bytes())[..16].to_vec()
 }
 
 /// The name the notification code knows this iPhone's Bluetooth side by.
@@ -60,7 +60,7 @@ pub async fn run(me: String, store: Arc<Mutex<Store>>, sessions: Sessions, to_no
                     let (ev, down, t) = (ev_tx.clone(), down_tx.clone(), tag(&me));
                     tokio::spawn(async move {
                         if let Err(e) = platform::iphone::run(t, (ancs::NOTIFICATION_SOURCE, ancs::CONTROL_POINT, ancs::DATA_SOURCE), ev, cmd_rx).await {
-                            eprintln!("airbridge: waking iPhones is off: {e}");
+                            eprintln!("nexo: waking iPhones is off: {e}");
                             tokio::time::sleep(Duration::from_secs(300)).await;
                         }
                         let _ = down.send(());
@@ -147,7 +147,7 @@ fn pass(out: Vec<Out>, device: &str, peer: &str, bt: &Option<mpsc::UnboundedSend
 mod tests {
     #[test]
     fn tags_match_the_other_platforms() {
-        // Same vector as the Mac and iPhone code: SHA-256("airbridge-wake|abc"), first 16 bytes.
+        // Same vector as the Mac and iPhone code: SHA-256("nexo-wake|abc"), first 16 bytes.
         let hex: String = super::tag("abc").iter().map(|b| format!("{b:02x}")).collect();
         assert_eq!(hex, "fa0943e8eaa230f421ac1f75ebed244e");
     }

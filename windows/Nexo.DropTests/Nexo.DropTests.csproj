@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<!-- Self-check for the pure drop shelf / transfer card logic (dock geometry, folder expansion, card state machine,
+	     transfer board additions). Runs on any OS: dotnet run (project Nexo.DropTests) (exit code 0 = all passed). -->
+	<PropertyGroup>
+		<OutputType>Exe</OutputType>
+		<TargetFramework>net8.0</TargetFramework>
+		<RollForward>Major</RollForward>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>disable</ImplicitUsings>
+		<TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+	</PropertyGroup>
+	<ItemGroup>
+		<Compile Include="../TestShared/Words.cs" Link="Shared/Words.cs" />
+		<Compile Include="../Nexo/Drop/DropCore.cs" Link="Shared/DropCore.cs" />
+		<Compile Include="../Nexo/Drop/HudState.cs" Link="Shared/HudState.cs" />
+		<Compile Include="../Nexo/Net/Transfers.cs" Link="Shared/Transfers.cs" />
+		<Compile Include="../Nexo/Net/Log.cs" Link="Shared/Log.cs" />
+	</ItemGroup>
+</Project>

@@ -143,7 +143,7 @@ wait and try again (uploads retry up to five times with growing pauses).
   file in constant memory, read back with Java's own unzip) and the zip route, the id ranges and the per-browser
   "downloaded" list over real sockets, including 1000 files zipped.
 - `tools/airwebcheck/check.py <link>`: the same scenarios against a live server (the phone via `adb forward`, or the
-  Mac app via `airbridge://debug/airweb?out=<file>`), with `--slow` for the slow-connection checks. It uploads 200
+  Mac app via `nexo://debug/airweb?out=<file>`), with `--slow` for the slow-connection checks. It uploads 200
   files, zips all of them and a scattered selection and checks the result with Python's unzip, and prints the poll
   latency under a crowd. It also checks the short link, including the lock-out.
 - `tools/airwebcheck/browser_check.py <link>`: drives the real page in headless Chrome against a server with files in

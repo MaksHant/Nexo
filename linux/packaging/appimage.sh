@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds AirBridge-Linux-<arch>.AppImage from a release build. Run on Linux (x86_64 or aarch64):
+# Builds Nexo-Linux-<arch>.AppImage from a release build. Run on Linux (x86_64 or aarch64):
 #   CARGO_TARGET_DIR=... packaging/appimage.sh [out-dir]
 # The AppImage carries the program and the few libraries a desktop may lack; glibc, the graphics stack, PipeWire,
 # D-Bus and the X11/Wayland client libraries come from the system (they must match its services).
@@ -9,11 +9,11 @@ cd "$(dirname "$0")/.."
 ARCH=$(uname -m)
 OUT=${1:-$PWD/dist}
 TARGET=${CARGO_TARGET_DIR:-$PWD/target}
-TOOLS=${TOOLS_DIR:-$HOME/.cache/airbridge-appimage}
+TOOLS=${TOOLS_DIR:-$HOME/.cache/nexo-appimage}
 mkdir -p "$OUT" "$TOOLS"
 
 cargo build --release
-BIN="$TARGET/release/airbridge"
+BIN="$TARGET/release/nexo"
 
 # appimagetool (static runtime: works without FUSE 2 on new distros too).
 TOOL="$TOOLS/appimagetool-$ARCH.AppImage"
@@ -22,36 +22,36 @@ if [ ! -x "$TOOL" ]; then
   chmod +x "$TOOL"
 fi
 
-APPDIR=$(mktemp -d)/AirBridge.AppDir
+APPDIR=$(mktemp -d)/Nexo.AppDir
 mkdir -p "$APPDIR/usr/bin" "$APPDIR/usr/share/applications" "$APPDIR/usr/share/icons/hicolor/256x256/apps" "$APPDIR/usr/share/metainfo"
-install -m755 "$BIN" "$APPDIR/usr/bin/airbridge"
-install -m644 crates/app/assets/icon-256.png "$APPDIR/usr/share/icons/hicolor/256x256/apps/airbridge.png"
-cp crates/app/assets/icon-256.png "$APPDIR/airbridge.png"
-cat > "$APPDIR/usr/share/applications/airbridge.desktop" <<'DESK'
+install -m755 "$BIN" "$APPDIR/usr/bin/nexo"
+install -m644 crates/app/assets/icon-256.png "$APPDIR/usr/share/icons/hicolor/256x256/apps/nexo.png"
+cp crates/app/assets/icon-256.png "$APPDIR/nexo.png"
+cat > "$APPDIR/usr/share/applications/nexo.desktop" <<'DESK'
 [Desktop Entry]
 Type=Application
-Name=AirBridge
+Name=Nexo
 GenericName=Device bridge
 Comment=Clipboard, files, one keyboard and mouse, calls and screens across your devices
-Exec=airbridge
-Icon=airbridge
+Exec=nexo
+Icon=nexo
 Terminal=false
 Categories=Network;Utility;
 Keywords=phone;android;clipboard;mirror;share;keyboard;mouse;airdrop;
 StartupNotify=true
-StartupWMClass=airbridge
-X-AppImage-Name=AirBridge
+StartupWMClass=nexo
+X-AppImage-Name=Nexo
 DESK
-cp "$APPDIR/usr/share/applications/airbridge.desktop" "$APPDIR/airbridge.desktop"
-cp packaging/dev.airbridge.AirBridge.metainfo.xml "$APPDIR/usr/share/metainfo/"
+cp "$APPDIR/usr/share/applications/nexo.desktop" "$APPDIR/nexo.desktop"
+cp packaging/dev.nexo.Nexo.metainfo.xml "$APPDIR/usr/share/metainfo/"
 cat > "$APPDIR/AppRun" <<'RUN'
 #!/bin/sh
 HERE="$(dirname "$(readlink -f "$0")")"
-exec "$HERE/usr/bin/airbridge" "$@"
+exec "$HERE/usr/bin/nexo" "$@"
 RUN
 chmod +x "$APPDIR/AppRun"
 
-NAME="AirBridge-Linux-$ARCH.AppImage"
+NAME="Nexo-Linux-$ARCH.AppImage"
 ARCH=$ARCH "$TOOL" --appimage-extract-and-run --no-appstream "$APPDIR" "$OUT/$NAME" >/dev/null
 rm -rf "$(dirname "$APPDIR")"
 echo "$OUT/$NAME"

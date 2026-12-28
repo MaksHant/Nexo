@@ -8,10 +8,10 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 
 OUT="$HOME/Library/Caches/Nexo-Build"
-APP="$OUT/Build/Products/Debug/AirBridge.app"
+APP="$OUT/Build/Products/Debug/Nexo.app"
 
 echo "== собираю Nexo (macOS)…"
-xcodebuild -project macOS/AirBridge.xcodeproj -scheme AirBridge -configuration Debug \
+xcodebuild -project macOS/Nexo.xcodeproj -scheme Nexo -configuration Debug \
     -destination 'platform=macOS' -derivedDataPath "$OUT" \
     -allowProvisioningUpdates -allowProvisioningDeviceRegistration \
     build 2>&1 | tail -25
@@ -22,7 +22,7 @@ if [ ! -d "$APP" ]; then
 fi
 
 echo "== перезапускаю Nexo…"
-osascript -e 'tell application "AirBridge" to quit' >/dev/null 2>&1 || true
+osascript -e 'tell application "Nexo" to quit' >/dev/null 2>&1 || true
 osascript -e 'tell application "Nexo" to quit' >/dev/null 2>&1 || true
 sleep 2
 open "$APP"

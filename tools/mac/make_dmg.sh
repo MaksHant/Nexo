@@ -6,10 +6,10 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 
 OUT="$HOME/Library/Caches/Nexo-Build"
-APP="$OUT/Build/Products/Release/AirBridge.app"
+APP="$OUT/Build/Products/Release/Nexo.app"
 
 echo "== собираю Nexo (Release)…"
-xcodebuild -project macOS/AirBridge.xcodeproj -scheme AirBridge -configuration Release \
+xcodebuild -project macOS/Nexo.xcodeproj -scheme Nexo -configuration Release \
     -destination 'platform=macOS' -derivedDataPath "$OUT" \
     -allowProvisioningUpdates -allowProvisioningDeviceRegistration \
     build 2>&1 | tail -15

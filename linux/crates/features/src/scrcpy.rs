@@ -9,7 +9,7 @@ use std::collections::{HashMap, HashSet};
 
 pub const VERSION: &str = "5.0.1";
 /// Where the server lives on the phone (our own name, so another scrcpy install never runs our copy).
-pub const DEVICE_PATH: &str = "/data/local/tmp/airbridge-scrcpy-server-5.0.1.jar";
+pub const DEVICE_PATH: &str = "/data/local/tmp/nexo-scrcpy-server-5.0.1.jar";
 pub const DEVICE_NAME_LEN: usize = 64;
 pub const HEADER: usize = 12;
 pub const MAX_PACKET: usize = 32 << 20;
@@ -441,7 +441,7 @@ pub fn parse_mdns(out: &str) -> Vec<Service> {
         .collect()
 }
 
-/// Which advertised service is the phone: the saved serial, then its IP as AirBridge knows it, then the only one (setup).
+/// Which advertised service is the phone: the saved serial, then its IP as Nexo knows it, then the only one (setup).
 pub fn match_service<'a>(list: &'a [Service], serial: Option<&str>, ip: Option<&str>, allow_single: bool) -> Option<&'a Service> {
     serial
         .and_then(|s| list.iter().find(|x| x.serial().as_deref() == Some(s)))

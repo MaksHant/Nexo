@@ -261,7 +261,7 @@ pub fn open(peer: &str, name: &str, plat: &str, commands: UnboundedSender<Comman
                         flash(&w, &tr!("Keyboard captured: every shortcut goes there. Esc three times leaves full screen"));
                     }
                     None => {
-                        eprintln!("airbridge: no keyboard capture on this desktop");
+                        eprintln!("nexo: no keyboard capture on this desktop");
                         flash(&w, &tr!("This desktop doesn't let apps capture the keyboard; shortcuts stay here"))
                     }
                 }
@@ -410,7 +410,7 @@ fn wayland_inhibit(w: &ViewerWindow) -> Option<Capture> {
     let (win, disp) = match (handle.window_handle(), handle.display_handle()) {
         (Ok(win), Ok(disp)) => (win.as_raw(), disp.as_raw()),
         _ => {
-            eprintln!("airbridge: no native window handle for keyboard capture");
+            eprintln!("nexo: no native window handle for keyboard capture");
             return None;
         }
     };
@@ -420,11 +420,11 @@ fn wayland_inhibit(w: &ViewerWindow) -> Option<Capture> {
     // SAFETY: the window's own live Wayland display and surface; the inhibitor is dropped before the window closes.
     match unsafe { platform::wayland_keys::ShortcutsInhibit::start(disp.display.as_ptr(), win.surface.as_ptr()) } {
         Ok(i) => {
-            eprintln!("airbridge: asked the compositor for every shortcut (keyboard-shortcuts-inhibit)");
+            eprintln!("nexo: asked the compositor for every shortcut (keyboard-shortcuts-inhibit)");
             Some(Capture::Wayland(i))
         }
         Err(e) => {
-            eprintln!("airbridge: shortcuts stay with the desktop: {e}");
+            eprintln!("nexo: shortcuts stay with the desktop: {e}");
             None
         }
     }
@@ -601,7 +601,7 @@ fn spawn_decoder(win: slint::Weak<ViewerWindow>, rx: mpsc::Receiver<In>, send: i
         let mut dec = match media::decode::H264Decoder::new() {
             Ok(d) => d,
             Err(e) => {
-                eprintln!("airbridge: no video decoder: {e}");
+                eprintln!("nexo: no video decoder: {e}");
                 return;
             }
         };

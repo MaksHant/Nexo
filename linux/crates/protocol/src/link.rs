@@ -1,4 +1,4 @@
-//! §2.4: `airbridge://pair?v=2&id=…&name=…&plat=…&addr=…&port=…&k=…`
+//! §2.4: `nexo://pair?v=2&id=…&name=…&plat=…&addr=…&port=…&k=…`
 
 use base64::engine::general_purpose::URL_SAFE_NO_PAD;
 use base64::Engine;
@@ -17,7 +17,7 @@ pub struct PairLink {
 impl PairLink {
     pub fn to_url(&self) -> String {
         let mut s = format!(
-            "airbridge://pair?v=2&id={}&name={}&plat={}",
+            "nexo://pair?v=2&id={}&name={}&plat={}",
             enc(&self.id),
             enc(&self.name),
             enc(&self.plat)
@@ -34,7 +34,7 @@ impl PairLink {
 
     /// `None` for anything that isn't a v2 pairing link with an id and a 32-byte secret.
     pub fn parse(text: &str) -> Option<PairLink> {
-        let rest = text.trim().strip_prefix("airbridge://pair?")?;
+        let rest = text.trim().strip_prefix("nexo://pair?")?;
         let get = |key: &str| -> Option<String> {
             rest.split('&').find_map(|kv| {
                 let (k, v) = kv.split_once('=')?;
@@ -115,7 +115,7 @@ mod tests {
 
     #[test]
     fn rejects_bad_links() {
-        assert_eq!(PairLink::parse("airbridge://pair?v=1&id=x&k=AAAA"), None, "old version");
+        assert_eq!(PairLink::parse("nexo://pair?v=1&id=x&k=AAAA"), None, "old version");
         assert_eq!(PairLink::parse("https://example.com"), None);
         let short = sample().to_url().replace(&URL_SAFE_NO_PAD.encode([7u8; 32]), "AAAA");
         assert_eq!(PairLink::parse(&short), None, "secret must be 32 bytes");

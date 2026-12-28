@@ -1,0 +1,258 @@
+import SwiftUI
+
+struct SettingsView: View {
+    @Environment(AppModel.self) private var model
+    @State private var name = ""
+    @AppStorage(ClipboardSync.autoSendKey) private var sendOnOpen = true
+    @AppStorage(NotifCenter.notifsKey) private var notifs = true
+    @AppStorage(NotifCenter.callsKey) private var calls = true
+    @AppStorage(NotifCenter.bannersKey) private var banners = true
+    @AppStorage(Surfaces.liveKey) private var live = true
+    @AppStorage(PhotoSaver.key) private var savePhotos = false
+    @AppStorage(WakeLink.key) private var wake = false
+    @AppStorage(Relay.addressKey) private var relayAddress = ""
+    @AppStorage(Relay.keyKey) private var relayKey = ""
+    @AppStorage(Relay.onKey) private var relayOn = false
+    @State private var relayTest: String?
+    @State private var relayTesting = false
+    @State private var muted: [String] = []
+    @ObservedObject private var language = Language.shared
+    @State private var clips = 0
+    /// Test hook: `-NexoLanguage <search>` opens Settings › Language with that search typed (with `-NexoTab 3`).
+    @State private var testLanguageQuery = UserDefaults.standard.string(forKey: "NexoLanguage")
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    TextField(tr("Name"), text: $name)
+                        .submitLabel(.done)
+                        .onSubmit { model.rename(name) }
+                } header: { Text(tr("This iPhone")) } footer: {
+                    Text(tr("Your other devices show this name."))
+                }
+
+                Section {
+                    NavigationLink { LanguagePickerView() } label: {
+                        LabeledContent(tr("Language"), value: Language.name(language.chosen))
+                    }
+                }
+
+                Section {
+                    Toggle(tr("Send when I open Nexo"), isOn: $sendOnOpen)
+                    NavigationLink {
+                        ScrollView { BackTapGuide().padding(20) }
+                            .background(PageBackground())
+                            .navigationTitle(tr("Double-tap to send"))
+                    } label: {
+                        LabeledContent(tr("Double-tap the back to send"),
+                                       value: model.sendRun?.viaShortcut == true && model.sendRun?.ok == true ? tr("On") : tr("Set up"))
+                    }
+                    Toggle(tr("Send button on the Lock Screen"), isOn: $live)
+                    NavigationLink(tr("More ways to send")) { WaysToSend() }
+                    NavigationLink(tr("Nexo keyboard")) { KeyboardGuide() }
+                    if clips > 0 { Button(tr("Clear the keyboard's copied texts ({0})", clips)) { Surfaces.clearClips(); clips = 0 }.foregroundStyle(Ink.text) }
+                    Button(tr("Stop the “Allow Paste” question")) { openAppSettings() }.foregroundStyle(Ink.text)
+                } header: { Text(tr("Clipboard")) } footer: {
+                    Text(tr("iOS lets apps read the clipboard only while they are open. To send without being asked each time, open Settings › Nexo › Paste from Other Apps and choose Allow."))
+                }
+
+                Section {
+                    Toggle(tr("Reach this iPhone when Nexo is closed"), isOn: $wake)
+                } header: { Text(tr("In the background")) } footer: {
+                    Text(tr("Your computers signal over Bluetooth when something is waiting, and Nexo wakes for a few seconds to collect it: what you copied, new notifications, files. Needs Bluetooth on both. If you swipe Nexo away in the app switcher, iOS stops this until you open it again."))
+                }
+                .onChange(of: wake) { _, _ in WakeLink.shared.refresh() }
+
+                Section {
+                    Toggle(tr("Save photos and videos to Photos"), isOn: $savePhotos)
+                } header: { Text(tr("Received files")) } footer: {
+                    Text(tr("Everything you receive is in the Files app, under On My iPhone › Nexo. This also adds pictures and videos to your library."))
+                }
+                .onChange(of: savePhotos) { _, on in if on { Task { if await !PhotoSaver.allowed() { savePhotos = false; model.notice(tr("Allow Nexo to add photos in Settings first")) } } } }
+                .onChange(of: live) { _, _ in Surfaces.live() }
+
+                Section {
+                    Toggle(tr("Notifications from my devices"), isOn: $notifs)
+                    Toggle(tr("Calls on my Android phone"), isOn: $calls)
+                    Toggle(tr("Banners on this iPhone"), isOn: $banners)
+                } header: { Text(tr("Alerts")) } footer: {
+                    Text(wake ? tr("Shown while Nexo is open, and when a computer wakes it.") : tr("Shown while Nexo is open or was just used."))
+                }
+                .onChange(of: notifs) { _, _ in NotifCenter.settingsChanged() }
+                .onChange(of: calls) { _, _ in NotifCenter.settingsChanged() }
+
+                if !muted.isEmpty {
+                    Section {
+                        ForEach(muted, id: \.self) { entry in
+                            let parts = entry.split(separator: "|", maxSplits: 2).map(String.init)
+                            let device = model.devices.first { $0.id == parts.first }?.name ?? tr("a device")
+                            HStack {
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(parts.count > 2 ? parts[2] : entry)
+                                    Text(tr("from {0}", device)).font(.caption).foregroundStyle(Ink.tertiary)
+                                }
+                                Spacer()
+                                Button(tr("Unmute")) { NotifCenter.unmute(entry); muted = NotifCenter.mutedApps }
+                            }
+                        }
+                    } header: { Text(tr("Muted apps")) } footer: {
+                        Text(tr("Hidden on this iPhone only. Press and hold a notification to mute its app."))
+                    }
+                }
+
+                Section(tr("Paired devices")) {
+                    if model.devices.isEmpty { Text(tr("None yet")).foregroundStyle(Ink.tertiary) }
+                    ForEach(model.devices) { d in
+                        HStack {
+                            Image(systemName: Platform.symbol(d.plat, id: d.id)).frame(width: 26)
+                            Text(d.name)
+                            Spacer()
+                            Text(d.connected ? tr("Connected") : tr("Offline")).foregroundStyle(Ink.tertiary)
+                        }
+                        .swipeActions {
+                            Button(tr("Forget"), role: .destructive) { PeerManager.shared.forget(peerId: d.id) }
+                        }
+                    }
+                }
+
+                // "Through my server": the same switch the Mac and the Android phones have. The iPhone only asks the
+                // server where its paired devices are and dials into their rooms - it never announces itself.
+                Section {
+                    Toggle(tr("Connect through my server"), isOn: $relayOn)
+                        .onChange(of: relayOn) { _, v in RelayAuto.shared.setOn(v) }
+                    TextField("https://relay.example.com", text: $relayAddress)
+                        .textInputAutocapitalization(.never)
+                        .autocorrectionDisabled()
+                        .keyboardType(.URL)
+                    SecureField(tr("Server key"), text: $relayKey)
+                    Button(relayTesting ? tr("Testing…") : tr("Test")) { Task { await testRelay() } }
+                        .foregroundStyle(Ink.text)
+                        .disabled(relayTesting || relayAddress.trimmingCharacters(in: .whitespaces).isEmpty)
+                    if let relayTest {
+                        Text(relayTest).font(.caption).foregroundStyle(Ink.tertiary)
+                    }
+                } header: { Text(tr("Remote work through my server")) } footer: {
+                    Text(tr("When the devices are not on the same Wi-Fi. Works while Nexo is open; the same switch must be on there too."))
+                }
+
+                Section {
+                    LabeledContent(tr("Version"), value: Proto.appVersion)
+                    Button(tr("Show the setup guide again")) {
+                        UserDefaults.standard.set(false, forKey: "SetupDone")
+                        model.setupDone = false
+                    }
+                    .foregroundStyle(Ink.text)
+                }
+            }
+            .scrollContentBackground(.hidden)
+            .background(PageBackground())
+            // Switches: a mid-grey track when on, so the white thumb stands out (the app's white tint made both white).
+            .tint(Ink.toggleOn)
+            .navigationTitle(tr("Settings"))
+            .onAppear { name = model.deviceName; muted = NotifCenter.mutedApps; clips = Surfaces.clipCount }
+            .navigationDestination(isPresented: Binding(get: { testLanguageQuery != nil }, set: { if !$0 { testLanguageQuery = nil } })) {
+                LanguagePickerView(query: testLanguageQuery ?? "")
+            }
+        }
+    }
+
+    /// "Test": is the relay there, and does it take this key. The server wants the key on every call, so a wrong one
+    /// comes back as 401 and is told apart from no answer at all.
+    private func testRelay() async {
+        relayTesting = true
+        relayTest = nil
+        defer { relayTesting = false }
+        let raw = relayAddress.trimmingCharacters(in: .whitespacesAndNewlines).trimmingCharacters(in: CharacterSet(charactersIn: "/"))
+        guard let url = URL(string: raw + "/v1/health") else {
+            relayTest = tr("No answer from the server: {0}", "bad address")
+            return
+        }
+        var req = URLRequest(url: url)
+        req.timeoutInterval = 8
+        let key = relayKey.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !key.isEmpty { req.setValue(key, forHTTPHeaderField: "X-Relay-Key") }
+        do {
+            let (_, response) = try await URLSession.shared.data(for: req)
+            let code = (response as? HTTPURLResponse)?.statusCode ?? 0
+            relayTest = code == 401 ? tr("The key was refused")
+                : (200...299).contains(code) ? tr("The server answers")
+                : tr("No answer from the server: {0}", String(code))
+        } catch {
+            relayTest = tr("No answer from the server: {0}", error.localizedDescription)
+        }
+    }
+
+    private func openAppSettings() {
+        if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
+    }
+}
+
+/// How to switch the Nexo keyboard on: only the user can, in Settings.
+struct KeyboardGuide: View {
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                Text(tr("Paste what your computer copied into any app, and send what you copied here, without opening Nexo."))
+                    .font(.system(size: 16)).foregroundStyle(Ink.text)
+                Card {
+                    VStack(alignment: .leading, spacing: 14) {
+                        step(1, tr("Open Settings › General › Keyboard › Keyboards › Add New Keyboard and choose Nexo."))
+                        step(2, tr("Tap Nexo in that list and turn on Allow Full Access. Without it iOS keeps the keyboard away from your network and clipboard."))
+                        step(3, tr("In any app, hold the globe key and pick Nexo. Tap a text to insert it, then tap the globe to go back."))
+                    }
+                }
+                Text(tr("iOS warns that a keyboard with full access could send what you type. This one has no letters to type on: the only thing it sends is your clipboard, when you press Send, straight to your own devices."))
+                    .font(.system(size: 13)).foregroundStyle(Ink.secondary)
+                Button(tr("Open Settings")) { if let u = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(u) } }
+                    .buttonStyle(PillButtonStyle())
+            }
+            .padding(20)
+        }
+        .background(PageBackground())
+        .navigationTitle(tr("Nexo keyboard"))
+        .navigationBarTitleDisplayMode(.inline)
+    }
+
+    private func step(_ n: Int, _ t: String) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 12) {
+            Text("\(n)").font(.system(size: 15, weight: .semibold)).foregroundStyle(Ink.tertiary)
+            Text(t).font(.system(size: 14)).foregroundStyle(Ink.text)
+        }
+    }
+}
+
+/// Every other place iOS lets a "Send clipboard" button live, and how to put it there.
+struct WaysToSend: View {
+    private struct Way: Identifiable { let id: String; let symbol: String; let text: String }
+    private let ways = [
+        Way(id: tr("Control Center"), symbol: "switch.2", text: tr("Swipe down from the top right, touch and hold an empty spot, tap Add a Control, search for Nexo and pick Send Clipboard or Trackpad.")),
+        Way(id: tr("Lock Screen button"), symbol: "lock.iphone", text: tr("Touch and hold the Lock Screen, tap Customise, remove the torch or camera button, then choose Send Clipboard from Nexo.")),
+        Way(id: tr("Action Button"), symbol: "button.vertical.left.press", text: tr("On an iPhone that has one: Settings › Action Button › Controls, then Send Clipboard.")),
+        Way(id: tr("Home Screen widget"), symbol: "rectangle.grid.2x2", text: tr("Touch and hold the Home Screen, tap Edit › Add Widget and search for Nexo. The wide one has a button for each device.")),
+        Way(id: "Siri", symbol: "mic", text: tr("Say “Send clipboard with Nexo”.")),
+        Way(id: tr("An NFC sticker"), symbol: "wave.3.right.circle", text: tr("In Shortcuts, open Automation, tap +, choose NFC and scan a sticker. Pick Run Immediately, then the Send Clipboard shortcut. Tap your iPhone on the sticker by your keyboard and it’s sent.")),
+    ]
+
+    var body: some View {
+        ScrollView {
+            VStack(spacing: 12) {
+                ForEach(ways) { w in
+                    Card {
+                        HStack(alignment: .top, spacing: 14) {
+                            Image(systemName: w.symbol).font(.system(size: 19)).foregroundStyle(Ink.text).frame(width: 28)
+                            VStack(alignment: .leading, spacing: 5) {
+                                Text(w.id).font(.system(size: 16, weight: .semibold)).foregroundStyle(Ink.text)
+                                Text(w.text).font(.system(size: 14)).foregroundStyle(Ink.secondary)
+                            }
+                        }
+                    }
+                }
+            }
+            .padding(18)
+        }
+        .background(PageBackground())
+        .navigationTitle(tr("More ways to send"))
+        .navigationBarTitleDisplayMode(.inline)
+    }
+}

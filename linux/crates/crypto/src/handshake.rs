@@ -98,20 +98,20 @@ fn hkdf<const N: usize>(ikm: &[u8], salt: &[u8], info: &[&[u8]]) -> [u8; N] {
     out
 }
 
-/// Mode `qr`: `K = HMAC(S, "airbridge/v2/pair|" | clientId | "|" | hostId)`.
+/// Mode `qr`: `K = HMAC(S, "nexo/v2/pair|" | clientId | "|" | hostId)`.
 pub fn qr_pair_key(secret: &[u8], client_id: &str, host_id: &str) -> [u8; 32] {
-    hmac(secret, &[b"airbridge/v2/pair|", client_id.as_bytes(), b"|", host_id.as_bytes()])
+    hmac(secret, &[b"nexo/v2/pair|", client_id.as_bytes(), b"|", host_id.as_bytes()])
 }
 
-/// Mode `confirm`: `K = HKDF(Z, salt = cNonce | hNonce, info = "airbridge/v2/pairkey|" | clientId | "|" | hostId)`.
+/// Mode `confirm`: `K = HKDF(Z, salt = cNonce | hNonce, info = "nexo/v2/pairkey|" | clientId | "|" | hostId)`.
 pub fn confirm_pair_key(z: &[u8], c_nonce: &[u8], h_nonce: &[u8], client_id: &str, host_id: &str) -> [u8; 32] {
     let salt = [c_nonce, h_nonce].concat();
-    hkdf(z, &salt, &[b"airbridge/v2/pairkey|", client_id.as_bytes(), b"|", host_id.as_bytes()])
+    hkdf(z, &salt, &[b"nexo/v2/pairkey|", client_id.as_bytes(), b"|", host_id.as_bytes()])
 }
 
-/// The 6 digits both users compare: first 4 bytes of `HMAC(Z, "airbridge/v2/confirm|" | T)` mod 1 000 000.
+/// The 6 digits both users compare: first 4 bytes of `HMAC(Z, "nexo/v2/confirm|" | T)` mod 1 000 000.
 pub fn confirm_digits(z: &[u8], t: &[u8]) -> String {
-    let m = hmac(z, &[b"airbridge/v2/confirm|", t]);
+    let m = hmac(z, &[b"nexo/v2/confirm|", t]);
     format!("{:06}", u32::from_be_bytes([m[0], m[1], m[2], m[3]]) % 1_000_000)
 }
 
@@ -128,10 +128,10 @@ pub fn pair_ack_proof(k: &[u8], t: &[u8]) -> [u8; 32] {
     hmac(k, &[b"pair_ack|", t])
 }
 
-/// §3.6: `(k_c2h, k_h2c)` from `HKDF(Z, salt = cNonce | hNonce, info = "airbridge/v2/session|" | T, 64)`.
+/// §3.6: `(k_c2h, k_h2c)` from `HKDF(Z, salt = cNonce | hNonce, info = "nexo/v2/session|" | T, 64)`.
 pub fn session_keys(z: &[u8], c_nonce: &[u8], h_nonce: &[u8], t: &[u8]) -> ([u8; 32], [u8; 32]) {
     let salt = [c_nonce, h_nonce].concat();
-    let k: [u8; 64] = hkdf(z, &salt, &[b"airbridge/v2/session|", t]);
+    let k: [u8; 64] = hkdf(z, &salt, &[b"nexo/v2/session|", t]);
     (k[..32].try_into().unwrap(), k[32..].try_into().unwrap())
 }
 

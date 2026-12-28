@@ -10,7 +10,7 @@ macOS   Assets.xcassets/MenuBarIcon.imageset/MenuBarIcon{,@2x,@3x}.png   (one co
 Android mipmap-<density>/ic_launcher.png and ic_launcher_round.png (the old .webp files and the adaptive-icon
         XMLs go, so the launcher shows this icon as it is)
 Android drawable-<density>/ic_stat_name.png      (the status bar / notification icon)
-Windows windows/AirBridge/icon.ico
+Windows windows/Nexo/icon.ico
 Linux   linux/crates/app/assets/icon-{32,64,256}.png
 """
 import os
@@ -44,10 +44,10 @@ def remove(path):
 def main():
     print("README:")
     copy_once(src("icon_1024.png"), os.path.join(ROOT, "docs/nexo-icon.png"))
-    remove(os.path.join(ROOT, "docs/airbridge.jpg"))      # the old banner, with the old name on it
+    remove(os.path.join(ROOT, "docs/nexo.jpg"))      # the old banner, with the old name on it
 
     print("macOS:")
-    mac = os.path.join(ROOT, "macOS/AirBridge/Assets.xcassets/AppIcon.appiconset")
+    mac = os.path.join(ROOT, "macOS/Nexo/Assets.xcassets/AppIcon.appiconset")
     for name, size in (("16.png", "icon_16x16.png"), ("32.png", "icon_32x32.png"),
                        ("64.png", "icon_32x32@2x.png"), ("128.png", "icon_128x128.png"),
                        ("256.png", "icon_256x256.png"), ("512.png", "icon_256x256@2x.png"),
@@ -55,7 +55,7 @@ def main():
         copy_once(src("AppIcon.iconset", size), os.path.join(mac, name))
 
     print("macOS, menu bar:")
-    bar = os.path.join(ROOT, "macOS/AirBridge/Assets.xcassets/MenuBarIcon.imageset")
+    bar = os.path.join(ROOT, "macOS/Nexo/Assets.xcassets/MenuBarIcon.imageset")
     for name in ("MenuBarIcon.png", "MenuBarIcon@2x.png", "MenuBarIcon@3x.png"):
         copy_once(src("menubar", name), os.path.join(bar, name))
 
@@ -80,7 +80,7 @@ def main():
                 remove(os.path.join(anydpi, f))
 
     print("Windows:")
-    copy_once(src("icon.ico"), os.path.join(ROOT, "windows/AirBridge/icon.ico"))
+    copy_once(src("icon.ico"), os.path.join(ROOT, "windows/Nexo/icon.ico"))
 
     print("Linux:")
     linux = os.path.join(ROOT, "linux/crates/app/assets")

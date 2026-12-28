@@ -1,6 +1,6 @@
 #!/bin/sh
 # Downloads the two third-party files Pro mirroring bundles, verifies them against pinned checksums and puts
-# them in AirBridge/ProMirror/Vendor. Run with --verify to only check the files already there.
+# them in Nexo/ProMirror/Vendor. Run with --verify to only check the files already there.
 #
 # Updating scrcpy: the client protocol is version-locked. Change SCRCPY_VERSION and SCRCPY_SHA256 here, rename
 # the file, then update Scrcpy.version / serverResource / serverSHA256 / devicePath in ScrcpyProtocol.swift,
@@ -15,7 +15,7 @@ PT_ZIP_SHA256=ee39ad5967e95c2a07f04dbcbde96b1a0c916ba376096db5d2f498b7727a5d1d
 ADB_SHA256=1811e253b21b12cbfda7201ebaf86c10e7ddcb5c606a7a81f7c82b4c429c2d3b
 
 here=$(cd "$(dirname "$0")" && pwd)
-vendor="$here/../AirBridge/ProMirror/Vendor"
+vendor="$here/../Nexo/ProMirror/Vendor"
 sha256() { shasum -a 256 "$1" | cut -d' ' -f1; }
 need() { [ "$(sha256 "$1")" = "$2" ] || { echo "checksum mismatch: $1" >&2; exit 1; }; }
 

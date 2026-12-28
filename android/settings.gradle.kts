@@ -22,6 +22,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "AirBridge"
+rootProject.name = "Nexo"
 include(":app")
  

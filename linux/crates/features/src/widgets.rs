@@ -1,4 +1,4 @@
-//! What AirBridge's desktop widgets show (Batteries, Screen Time), like the Mac's and Windows' widgets: every connected
+//! What Nexo's desktop widgets show (Batteries, Screen Time), like the Mac's and Windows' widgets: every connected
 //! device's battery and this computer's, and today's screen time summed across devices. Pure.
 
 use crate::screentime::{amount, Board};

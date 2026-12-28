@@ -2,9 +2,9 @@
 <!-- Where received files live before Android 10 (see Saver.create): the public Downloads folder, or the app's own
      external or internal files when that permission is missing. -->
 <paths>
-    <external-path name="downloads" path="Download/AirBridge Transfers/" />
-    <external-files-path name="app_downloads" path="Download/AirBridge Transfers/" />
-    <files-path name="internal" path="AirBridge Transfers/" />
+    <external-path name="downloads" path="Download/Nexo Transfers/" />
+    <external-files-path name="app_downloads" path="Download/Nexo Transfers/" />
+    <files-path name="internal" path="Nexo Transfers/" />
     <!-- Clipboard images and files from other devices (docs/protocol.md 5.1), see ClipStore. -->
     <cache-path name="clipboard" path="clipboard/" />
 </paths>

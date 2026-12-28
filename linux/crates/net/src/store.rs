@@ -1,4 +1,4 @@
-//! This device's identity and its paired devices, in `$XDG_CONFIG_HOME/airbridge` (else `~/.config/airbridge`).
+//! This device's identity and its paired devices, in `$XDG_CONFIG_HOME/nexo` (else `~/.config/nexo`).
 //! The files are readable only by the user (0600): the same on every distribution, no keyring service needed.
 
 use base64::engine::general_purpose::STANDARD as B64;
@@ -47,7 +47,7 @@ pub fn default_dir() -> PathBuf {
         .filter(|v| !v.is_empty())
         .map(PathBuf::from)
         .unwrap_or_else(|| PathBuf::from(std::env::var_os("HOME").unwrap_or_default()).join(".config"))
-        .join("airbridge")
+        .join("nexo")
 }
 
 fn write_private(path: &Path, data: &[u8]) -> io::Result<()> {

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Puts Nexo's neon palette into the Mac app: the Theme block in AirBridgeApp.swift.
+"""Puts Nexo's neon palette into the Mac app: the Theme block in NexoApp.swift.
 
     python3 tools/neon_theme.py            # show what would change
     python3 tools/neon_theme.py --apply
@@ -12,7 +12,7 @@ import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 APPLY = "--apply" in sys.argv
-FILE = os.path.join(ROOT, "macOS/AirBridge/AirBridgeApp.swift")
+FILE = os.path.join(ROOT, "macOS/Nexo/NexoApp.swift")
 
 OLD = """enum Theme {
     static let accent = Color(red: 0x5B / 255, green: 0x9D / 255, blue: 0xFF / 255)
@@ -50,7 +50,7 @@ def main():
     if OLD not in text:
         print("не нашёл старый блок Theme — файл изменился, ничего не делаю")
         sys.exit(1)
-    print("заменю блок Theme в macOS/AirBridge/AirBridgeApp.swift")
+    print("заменю блок Theme в macOS/Nexo/NexoApp.swift")
     if APPLY:
         with io.open(FILE, "w", encoding="utf-8", newline="") as f:
             f.write(text.replace(OLD, NEW))

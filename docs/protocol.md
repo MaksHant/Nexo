@@ -95,7 +95,7 @@ avoided; prefer IPv4 when both are present.
 Hosts display a QR encoding:
 
 ```
-airbridge://pair?v=2&id=<hostId>&name=<urlencoded name>&plat=<plat>&addr=<ip>&port=<port>&k=<base64url secret>
+nexo://pair?v=2&id=<hostId>&name=<urlencoded name>&plat=<plat>&addr=<ip>&port=<port>&k=<base64url secret>
 ```
 
 - `k` is 32 random bytes, base64url without padding. It is the **pairing secret** (§3.3). A secret lives at
@@ -224,13 +224,13 @@ peer `pk`) (32 bytes). There are two pairing modes:
 
 | Mode | How the long-term key `K` is derived | User action |
 |------|--------------------------------------|-------------|
-| `qr` | `K = HMAC-SHA256(key = S, data = "airbridge/v2/pair|" \| clientId \| "|" \| hostId)` where `S` = the 32 raw bytes from the QR's `k` | scanning the QR is consent; no prompt on the host |
-| `confirm` | `K = HKDF-SHA256(ikm = Z, salt = cNonce \| hNonce, info = "airbridge/v2/pairkey|" \| clientId \| "|" \| hostId, 32 bytes)` | both devices show the same 6 digits; both users confirm |
+| `qr` | `K = HMAC-SHA256(key = S, data = "nexo/v2/pair|" \| clientId \| "|" \| hostId)` where `S` = the 32 raw bytes from the QR's `k` | scanning the QR is consent; no prompt on the host |
+| `confirm` | `K = HKDF-SHA256(ikm = Z, salt = cNonce \| hNonce, info = "nexo/v2/pairkey|" \| clientId \| "|" \| hostId, 32 bytes)` | both devices show the same 6 digits; both users confirm |
 
 The confirmation digits for mode `confirm`:
 
 ```
-confirm = decimal( first 4 bytes of HMAC-SHA256(key = Z, data = "airbridge/v2/confirm|" | T) as u32 big-endian ) mod 1_000_000, zero-padded to 6 digits
+confirm = decimal( first 4 bytes of HMAC-SHA256(key = Z, data = "nexo/v2/confirm|" | T) as u32 big-endian ) mod 1_000_000, zero-padded to 6 digits
 ```
 
 An active MITM yields different `Z` on the two sides, hence different digits, which the users notice. A passive
@@ -277,7 +277,7 @@ in any UI sends this if connected, then deletes locally.
 Once `auth_ok`/`pair_ok` has been exchanged, both sides derive session keys with forward secrecy:
 
 ```
-keys  = HKDF-SHA256(ikm = Z, salt = cNonce | hNonce, info = "airbridge/v2/session|" | T, length = 64)
+keys  = HKDF-SHA256(ikm = Z, salt = cNonce | hNonce, info = "nexo/v2/session|" | T, length = 64)
 k_c2h = keys[0..32)     // client → host
 k_h2c = keys[32..64)    // host → client
 ```
@@ -922,7 +922,7 @@ Android asks before every screen share (§8.7) unless the app holds the `PROJECT
 a Mac over its Pro mirroring link (§8.9), a Windows PC with platform-tools installed over USB debugging.
 
 ```json
-{"t":"mirror_trust","op":"grant","pkg":"com.shazan.airbridge"}      // phone → computer ("revoke" undoes it)
+{"t":"mirror_trust","op":"grant","pkg":"com.maks.nexo"}      // phone → computer ("revoke" undoes it)
 {"t":"mirror_trust_result","op":"grant","ok":true}                  // computer → phone
 {"t":"mirror_trust_result","op":"grant","ok":false,"why":"setup","msg":"Finish setting up Pro mirroring…"}
 ```
@@ -932,7 +932,7 @@ a Mac over its Pro mirroring link (§8.9), a Windows PC with platform-tools inst
   `unreachable` = adb couldn't reach the phone (Wireless debugging off, other network), `failed` = the command ran
   but the app-op isn't allowed. `msg` is a sentence the phone may show.
 - The computer runs `appops set <pkg> PROJECT_MEDIA allow` (`default` for revoke) and only for Nexo's own
-  package (`com.shazan.airbridge` or a name under it); it reports success only when `appops get` reads `allow`.
+  package (`com.maks.nexo` or a name under it); it reports success only when `appops get` reads `allow`.
 - The app-op persists until the app is uninstalled. With it granted, the phone starts a share without any prompt while
   its "Mirror without asking" switch is on, and asks with its own Allow / Not now dialog while it is off. The ongoing
   "Showing your screen" notification is shown either way.
@@ -1016,7 +1016,7 @@ successful start), `wfd_join` (can join one; Android API ≥ 29).
 SSID + security type, so a changing SSID would bring the approval dialog back every time):
 
 ```
-wk   = HKDF-SHA256(ikm = K, salt = "airbridge/v2/wfd", info = hostId | "|" | clientId | "|" | u8(gen), 32 bytes)
+wk   = HKDF-SHA256(ikm = K, salt = "nexo/v2/wfd", info = hostId | "|" | clientId | "|" | u8(gen), 32 bytes)
 ssid = "DIRECT-AB-" + base32(HMAC-SHA256(wk, "ssid")[0..5))      // RFC 4648 base32, 8 chars, no padding
 psk  = base64url(HMAC-SHA256(wk, "psk")[0..24))                  // 32 ASCII chars
 ```
@@ -1056,7 +1056,7 @@ Each app is split into a **network half** (discovery, sessions, pairing, clipboa
 half** (controller + target behaviour, layouts, trackpad/keyboard UI). They meet through one small bus object
 so the halves can be developed in parallel. The exact shapes are in each repo's `PeerBus` file:
 
-- Android: `app/src/main/java/com/shazan/airbridge/net/PeerBus.kt`
+- Android: `app/src/main/java/com/shazan/nexo/net/PeerBus.kt`
 - macOS: `Nexo/PeerBus.swift`
 - Windows: `Nexo/PeerBus.cs`
 
@@ -1293,7 +1293,7 @@ the message arrived to `idle_ms`. The phone is **in use** when `screen && !locke
 **Proximity beacon (`call_beacon`).** While calls are on, a `call_ring` sink is connected and Bluetooth advertising is
 allowed, the phone advertises a non-connectable BLE beacon (Android: low-power mode, medium TX power): the advertisement
 holds the 128-bit service UUID above and the TX power level; the scan response holds service data for that UUID: an
-8-byte rotating id = the first 8 bytes of HMAC-SHA256(`key`, ASCII `airbridge-beacon` ‖ `epoch` as 8 bytes big-endian),
+8-byte rotating id = the first 8 bytes of HMAC-SHA256(`key`, ASCII `nexo-beacon` ‖ `epoch` as 8 bytes big-endian),
 `epoch` = ⌊unix seconds / `period`⌋. `key` is random per phone (16 bytes), created once and sent only inside the
 encrypted session; the advertisement is restarted with a new id at each epoch. `on:false` = not advertising (calls
 off, no permission or no BLE advertiser); the sink then stops looking for that phone. Sinks scan only while their ring
@@ -1479,7 +1479,7 @@ by default) scans for it, connects and stays subscribed.
 | `…E003` | write | the iPhone's tag, written right after connecting |
 | `…E004` | notify | one byte, changed whenever something is waiting |
 
-- A **tag** is the first 16 bytes of SHA-256(`"airbridge-wake|"` + device id). The iPhone leaves a computer whose tag matches
+- A **tag** is the first 16 bytes of SHA-256(`"nexo-wake|"` + device id). The iPhone leaves a computer whose tag matches
   none of its paired devices and doesn't connect to it again; a computer ignores an unknown phone tag.
 - Nothing else goes over Bluetooth. A signal carries no content and proves nothing: the iPhone just connects over Wi-Fi with
   the usual handshake (§3), so a forged one costs it a moment of battery and no more.

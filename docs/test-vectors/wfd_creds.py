@@ -11,8 +11,8 @@ def manual_hkdf(ikm, salt, info, n):
 
 def derive(k, host, client, gen):
     info = host.encode() + b"|" + client.encode() + b"|" + bytes([gen])
-    wk = HKDF(algorithm=hashes.SHA256(), length=32, salt=b"airbridge/v2/wfd", info=info).derive(k)
-    assert wk == manual_hkdf(k, b"airbridge/v2/wfd", info, 32)
+    wk = HKDF(algorithm=hashes.SHA256(), length=32, salt=b"nexo/v2/wfd", info=info).derive(k)
+    assert wk == manual_hkdf(k, b"nexo/v2/wfd", info, 32)
     ssid_mac = hmac.new(wk, b"ssid", hashlib.sha256).digest()
     psk_mac = hmac.new(wk, b"psk", hashlib.sha256).digest()
     ssid = "DIRECT-AB-" + base64.b32encode(ssid_mac[:5]).decode().rstrip("=")
@@ -33,7 +33,7 @@ for name, k, h, c, gen in [
     r = derive(k, h, c, gen)
     cases.append({"name": name, "k": k.hex(), "hostId": h, "clientId": c, "gen": gen, **r})
 print(json.dumps({
-  "description": "AirBridge protocol.md §10.1 Wi-Fi Direct credential derivation test vectors. Computed with Python 'cryptography' HKDF (cross-checked against a stdlib-hmac RFC 5869 implementation).",
-  "spec": "wk = HKDF-SHA256(ikm=K, salt=\"airbridge/v2/wfd\", info=hostId|\"|\"|clientId|\"|\"|u8(gen), 32); ssid = \"DIRECT-AB-\" + base32(HMAC-SHA256(wk,\"ssid\")[0..5)) (RFC 4648, no padding); psk = base64url(HMAC-SHA256(wk,\"psk\")[0..24)) (no padding)",
+  "description": "Nexo protocol.md §10.1 Wi-Fi Direct credential derivation test vectors. Computed with Python 'cryptography' HKDF (cross-checked against a stdlib-hmac RFC 5869 implementation).",
+  "spec": "wk = HKDF-SHA256(ikm=K, salt=\"nexo/v2/wfd\", info=hostId|\"|\"|clientId|\"|\"|u8(gen), 32); ssid = \"DIRECT-AB-\" + base32(HMAC-SHA256(wk,\"ssid\")[0..5)) (RFC 4648, no padding); psk = base64url(HMAC-SHA256(wk,\"psk\")[0..24)) (no padding)",
   "encoding": {"k": "hex", "wk": "hex", "ids": "UTF-8 strings, lowercase as on the wire", "gen": "integer 0..255, one byte"},
   "cases": cases}, indent=2))

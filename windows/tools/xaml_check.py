@@ -10,7 +10,7 @@ Exit code 0 = clean.
 """
 import re, sys, pathlib
 
-root = pathlib.Path(__file__).resolve().parent.parent / "AirBridge"
+root = pathlib.Path(__file__).resolve().parent.parent / "Nexo"
 keys_re = re.compile(r'x:Key="([^"]+)"')
 theme = set(keys_re.findall((root / "Theme.xaml").read_text(encoding="utf-8")))
 app = root / "App.xaml"

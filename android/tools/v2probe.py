@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""AirBridge Protocol v2 (rev 2) reference probe.
+"""Nexo Protocol v2 (rev 2) reference probe.
 
 A minimal, spec-exact peer used to test the real apps from a laptop. It can act as a
 HOST (listen, accept clients, show pairing digits) or as a CLIENT (dial a host, pair, then
@@ -11,14 +11,14 @@ Requires: python3 >= 3.9, `websockets` (>= 10) and `cryptography`.
 
   python3 tools/v2probe.py host [--port 47632] [--name Probe] [--auto-accept]
   python3 tools/v2probe.py client ws://192.168.1.20:47632          # confirm-mode pairing (shows digits)
-  python3 tools/v2probe.py client 'airbridge://pair?v=2&id=...'    # QR-mode pairing
+  python3 tools/v2probe.py client 'nexo://pair?v=2&id=...'    # QR-mode pairing
 
 Interactive commands (client): clip <text> | send <path> | sendclip <path> (as a clipboard transfer, §5.1) | ping | enter <edge> <rel> |
   move <dx> <dy> | scroll <dx> <dy> | btn <b> <down|up> | click <b> [n] | abs <x> <y> |
   key <hid> [text] | mkey <hid> [mods] | kd|ku <hid> [mods] | action <name> | mirror [w h fps] | mirror_stop | leave | unpair | quit
 
-State (device id + peer keys) is kept in ~/.airbridge-probe.json (override: AIRBRIDGE_PROBE_STATE).
-Received files go to ~/Downloads/AirBridge Transfers (override: AIRBRIDGE_PROBE_DOWNLOADS).
+State (device id + peer keys) is kept in ~/.nexo-probe.json (override: NEXO_PROBE_STATE).
+Received files go to ~/Downloads/Nexo Transfers (override: NEXO_PROBE_DOWNLOADS).
 """
 import argparse
 import asyncio
@@ -43,8 +43,8 @@ from cryptography.hazmat.primitives.asymmetric import ec
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from cryptography.hazmat.primitives.kdf.hkdf import HKDF
 
-STATE_PATH = Path(os.environ.get("AIRBRIDGE_PROBE_STATE", Path.home() / ".airbridge-probe.json"))
-DOWNLOAD_DIR = Path(os.environ.get("AIRBRIDGE_PROBE_DOWNLOADS", Path.home() / "Downloads" / "AirBridge Transfers"))
+STATE_PATH = Path(os.environ.get("NEXO_PROBE_STATE", Path.home() / ".nexo-probe.json"))
+DOWNLOAD_DIR = Path(os.environ.get("NEXO_PROBE_DOWNLOADS", Path.home() / "Downloads" / "Nexo Transfers"))
 CHUNK = 512 * 1024
 WINDOW = 8 * 1024 * 1024
 PORT_BASE = 47632
@@ -176,7 +176,7 @@ class Session:
         return pt[0], pt[1:]
 
     def derive_session_keys(self, z: bytes, salt: bytes, T: bytes, client_id: str, host_id: str):
-        keys = hkdf(z, salt, b"airbridge/v2/session|" + T, 64)
+        keys = hkdf(z, salt, b"nexo/v2/session|" + T, 64)
         c2h, h2c = keys[:32], keys[32:]
         self.tx_key, self.rx_key = (h2c, c2h) if self.is_host else (c2h, h2c)
 
@@ -191,7 +191,7 @@ class Session:
 
     @staticmethod
     def confirm_digits(z: bytes, T: bytes) -> str:
-        v = struct.unpack(">I", hmac256(z, b"airbridge/v2/confirm|" + T)[:4])[0] % 1_000_000
+        v = struct.unpack(">I", hmac256(z, b"nexo/v2/confirm|" + T)[:4])[0] % 1_000_000
         return f"{v:06d}"
 
     # -- handshake -----------------------------------------------------------
@@ -221,10 +221,10 @@ class Session:
                 return False
         else:
             if qr_secret:
-                self.k = hmac256(qr_secret, f"airbridge/v2/pair|{self.my_id}|{h['id']}".encode())
+                self.k = hmac256(qr_secret, f"nexo/v2/pair|{self.my_id}|{h['id']}".encode())
                 mode = "qr"
             else:
-                self.k = hkdf(z, c_nonce + h_nonce, f"airbridge/v2/pairkey|{self.my_id}|{h['id']}".encode(), 32)
+                self.k = hkdf(z, c_nonce + h_nonce, f"nexo/v2/pairkey|{self.my_id}|{h['id']}".encode(), 32)
                 mode = "confirm"
                 await self.send_plain({"t": "pair_start", "mode": "confirm"})
                 log(f"PAIRING DIGITS: {self.confirm_digits(z, T)}  (confirm on the host; the probe auto-confirms)")
@@ -285,9 +285,9 @@ class Session:
             mode = r.get("mode", "confirm")
             log("pair request mode=", mode)
             if mode == "qr":
-                cands = [hmac256(s, f"airbridge/v2/pair|{h['id']}|{self.my_id}".encode()) for s in self.pairing.secrets()]
+                cands = [hmac256(s, f"nexo/v2/pair|{h['id']}|{self.my_id}".encode()) for s in self.pairing.secrets()]
             else:
-                cands = [hkdf(z, c_nonce + h_nonce, f"airbridge/v2/pairkey|{h['id']}|{self.my_id}".encode(), 32)]
+                cands = [hkdf(z, c_nonce + h_nonce, f"nexo/v2/pairkey|{h['id']}|{self.my_id}".encode(), 32)]
             ok = next((k for k in cands if hmac.compare_digest(b64(hmac256(k, b"pair|" + T)), r.get("proof", ""))), None)
             if ok is None:
                 log("pair proof did not verify (mode", mode, ")")
@@ -513,7 +513,7 @@ class Pairing:
 
     def qr(self, host_id, name, addr, port):
         k = base64.urlsafe_b64encode(self.secret).decode().rstrip("=")
-        return f"airbridge://pair?v=2&id={host_id}&name={name}&plat=linux&addr={addr}&port={port}&k={k}"
+        return f"nexo://pair?v=2&id={host_id}&name={name}&plat=linux&addr={addr}&port={port}&k={k}"
 
 
 async def run_command(s: "Session", st: dict, cmd: str, rest: str) -> bool:
@@ -650,7 +650,7 @@ async def run_host(args):
 async def run_client(args):
     st = load_state()
     url, qr_secret = args.target, None
-    if url.startswith("airbridge://"):
+    if url.startswith("nexo://"):
         q = parse_qs(urlparse(url).query)
         url = f"ws://{q['addr'][0]}:{q['port'][0]}/v2"
         qr_secret = b64url_decode(q["k"][0])
@@ -741,7 +741,7 @@ def main():
     h.add_argument("--auto-accept", action="store_true", help="accept confirm-mode pairings without asking")
     h.add_argument("--bonjour", action="store_true", help="advertise over Bonjour (off by default: it shows up as a real device on other phones)")
     c = sub.add_parser("client")
-    c.add_argument("target", help="ws://host:port[/v2] or an airbridge://pair?... url")
+    c.add_argument("target", help="ws://host:port[/v2] or an nexo://pair?... url")
     c.add_argument("--name", default="Probe Client")
     args = ap.parse_args()
     try:

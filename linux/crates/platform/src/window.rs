@@ -76,7 +76,7 @@ pub fn keep_on_desktop(title: &str) -> bool {
 }
 
 /// A drag starting anywhere on the desktop (X11: the XDND selection gets a new owner, which every file manager sets as
-/// a drag begins) and ending (no button held any more). For the drop dock: AirBridge comes forward to be dropped on.
+/// a drag begins) and ending (no button held any more). For the drop dock: Nexo comes forward to be dropped on.
 pub fn watch_drags(on: impl Fn(bool) + Send + 'static) -> bool {
     use x11rb::protocol::xfixes::{ConnectionExt as _, SelectionEventMask};
     use x11rb::protocol::Event;
@@ -194,7 +194,7 @@ pub fn watch_drag_edge(on: impl Fn(bool) + Send + 'static) -> bool {
                     let _ = conn.send_event(false, source, EventMask::NO_EVENT, ev);
                     let _ = conn.flush();
                 };
-                if std::env::var_os("AIRBRIDGE_DRAG_EDGE").is_some() {
+                if std::env::var_os("NEXO_DRAG_EDGE").is_some() {
                     eprintln!("drag edge: message {} from {source:#x}", m.type_);
                 }
                 if m.type_ == enter {

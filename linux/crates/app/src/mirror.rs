@@ -127,7 +127,7 @@ fn stream(sessions: Sessions, peer: String, req: mirror::Request, cursor_shapes:
                         let now = cap.cursor_name().map(|n| mirror::cursor_shape(&n)).unwrap_or("arrow");
                         if now != shape {
                             shape = now;
-                            eprintln!("airbridge: cursor shape → {shape}");
+                            eprintln!("nexo: cursor shape → {shape}");
                             sessions.send(&peer, mirror::cursor_message(shape));
                         }
                     }

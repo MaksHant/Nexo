@@ -52,7 +52,7 @@ Install Nexo on two devices on the same Wi-Fi, open it on both, pick the other d
 
 ## Links
 
-- [Website](https://shazanzaidi.com/airbridge/)
+- [Website](https://shazanzaidi.com/nexo/)
 - [Source code and README](https://github.com/MaksHant/Nexo)
 - [Latest release](https://github.com/MaksHant/Nexo/releases/latest)
 - [Protocol specification](https://github.com/MaksHant/Nexo/blob/main/docs/protocol.md)

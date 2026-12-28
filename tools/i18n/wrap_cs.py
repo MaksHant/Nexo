@@ -30,7 +30,7 @@ def arg(a):
         if c == '"': break
     return a.strip()
 n = 0
-for f in glob.glob('windows/AirBridge/**/*.cs', recursive=True):
+for f in glob.glob('windows/Nexo/**/*.cs', recursive=True):
     if SKIP.search(f): continue
     raw = open(f, 'rb').read(); bom = raw[:3] == b'\xef\xbb\xbf'; s = raw.decode('utf-8-sig'); out = []
     for line in s.split('\n'):
@@ -43,7 +43,7 @@ for f in glob.glob('windows/AirBridge/**/*.cs', recursive=True):
                 e = line.find('"', i+1); e = len(line) if e < 0 else e; r += line[i:e+1]; i = e + 1; continue
             e, key, args = literal(line, i); lit = line[i:e+1]; d = i > 0 and line[i-1] == '$'
             lead = key[:len(key)-len(key.lstrip())]; tail = key[len(key.rstrip()):]
-            if norm(key) in keys and not lead and not tail and not re.fullmatch('[a-z_]+|AirBridge Transfers', key) and not r.endswith('Words.T('):
+            if norm(key) in keys and not lead and not tail and not re.fullmatch('[a-z_]+|Nexo Transfers', key) and not r.endswith('Words.T('):
                 if d: r = r[:-1]
                 esc = key.replace('\\', '\\\\').replace('"', '\\"').replace('\n', '\\n')
                 r += 'Words.T("' + esc + '"' + ''.join(', ' + arg(a) for a in args) + ')'; n += 1
@@ -53,7 +53,7 @@ for f in glob.glob('windows/AirBridge/**/*.cs', recursive=True):
     t = '\n'.join(out)
     if t != s: open(f, 'w', encoding='utf-8-sig' if bom else 'utf-8', newline='').write(t)
 from html import unescape, escape
-for f in glob.glob('windows/AirBridge/**/*.xaml', recursive=True):
+for f in glob.glob('windows/Nexo/**/*.xaml', recursive=True):
     if SKIP.search(f): continue
     raw = open(f, 'rb').read(); bom = raw[:3] == b'\xef\xbb\xbf'; s = raw.decode('utf-8-sig')
     def sub(m):
@@ -64,6 +64,6 @@ for f in glob.glob('windows/AirBridge/**/*.xaml', recursive=True):
         return m.group(1) + '="{w:T \'' + escape(k.replace('\\', '\\\\').replace("'", "\\'"), quote=False).replace('"', '&quot;') + '\'}"'
     t = re.sub(r'\b(Text|Content|ToolTip|Title|Header|AutomationProperties\.Name)="([^"{][^"]*)"', sub, s)
     if t != s:
-        if 'xmlns:w=' not in t: t = t.replace('xmlns:x=', 'xmlns:w="clr-namespace:AirBridge"\n        xmlns:x=', 1)
+        if 'xmlns:w=' not in t: t = t.replace('xmlns:x=', 'xmlns:w="clr-namespace:Nexo"\n        xmlns:x=', 1)
         open(f, 'w', encoding='utf-8-sig' if bom else 'utf-8', newline='').write(t)
 print(n, 'texts')

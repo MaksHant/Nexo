@@ -1,4 +1,4 @@
-// airbridge-relay is a self-hosted rendezvous and data relay for AirBridge.
+// nexo-relay is a self-hosted rendezvous and data relay for Nexo.
 //
 // It does two things, and nothing else:
 //
@@ -9,7 +9,7 @@
 //     connect to the data port, send their token, and the server copies bytes
 //     between them until one of them hangs up.
 //
-// The pipe is opaque. AirBridge's own handshake (docs/protocol.md) runs inside
+// The pipe is opaque. Nexo's own handshake (docs/protocol.md) runs inside
 // it unchanged: both peers send a fresh P-256 key in `hello`, and the transcript
 // covered by the HMACs in `auth` / `pair_ok` contains both of those keys. A relay
 // that swapped them would fail that check instead of reading anything. After
@@ -178,7 +178,7 @@ func (h *Hub) RoomCount() int {
 }
 
 // CreateRoom opens a room. The device that calls this is the host: it runs the
-// AirBridge WebSocket server inside the pipe, as it already does on the LAN.
+// Nexo WebSocket server inside the pipe, as it already does on the LAN.
 func (h *Hub) CreateRoom(name, pin string) (*Room, string, error) {
 	if !validRoomName(name) {
 		return nil, "", errors.New("bad_room_name")
@@ -214,7 +214,7 @@ func (h *Hub) CreateRoom(name, pin string) (*Room, string, error) {
 	return r, tok, nil
 }
 
-// JoinRoom is the second device. It becomes the guest: the AirBridge client, the
+// JoinRoom is the second device. It becomes the guest: the Nexo client, the
 // one that dials. Wrong PINs add up and lock the room for a while, so a 6-digit
 // PIN cannot be guessed online.
 func (h *Hub) JoinRoom(name, pin string) (*Room, string, error) {
@@ -587,7 +587,7 @@ func main() {
 		ReadTimeout:       20 * time.Second,
 		WriteTimeout:      20 * time.Second,
 	}
-	log.Printf("airbridge-relay: rooms on %s, pipe on %s, room lifetime %s",
+	log.Printf("nexo-relay: rooms on %s, pipe on %s, room lifetime %s",
 		cfg.HTTPAddr, cfg.DataAddr, cfg.RoomTTL)
 	if err := srv.ListenAndServe(); err != nil {
 		log.Fatalf("rooms api: %v", err)

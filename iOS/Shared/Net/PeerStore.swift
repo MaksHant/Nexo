@@ -11,7 +11,7 @@ nonisolated struct StoredPeer: Equatable, Sendable {
 }
 
 /// Long-term peer keys (§3.3). Keychain generic passwords:
-/// service `com.shazan.AirBridge.peers`, account = peer id, data = raw 32-byte K,
+/// service `com.maks.nexo.peers`, account = peer id, data = raw 32-byte K,
 /// generic attribute = JSON `{"name":..,"plat":..}`, label = "Nexo – <name>".
 nonisolated final class PeerStore: @unchecked Sendable {
     static let shared = PeerStore()
@@ -138,7 +138,7 @@ nonisolated final class PeerStore: @unchecked Sendable {
 }
 
 nonisolated enum PairingDebug {
-    /// Test hook: `AIRBRIDGE_DEBUG_AUTO_ACCEPT=1` confirms mode-`confirm` pairings without showing a prompt. Never set in
+    /// Test hook: `NEXO_DEBUG_AUTO_ACCEPT=1` confirms mode-`confirm` pairings without showing a prompt. Never set in
     /// normal use.
-    static let autoAccept = ProcessInfo.processInfo.environment["AIRBRIDGE_DEBUG_AUTO_ACCEPT"] == "1"
+    static let autoAccept = ProcessInfo.processInfo.environment["NEXO_DEBUG_AUTO_ACCEPT"] == "1"
 }

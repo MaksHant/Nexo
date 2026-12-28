@@ -16,10 +16,10 @@ import sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 APPLY = "--apply" in sys.argv
 
-MAC_SESSION = "macOS/AirBridge/Net/Session.swift"
-MAC_PEERS = "macOS/AirBridge/Net/PeerManager.swift"
-ANDROID_HUB = "android/app/src/main/java/com/shazan/airbridge/connection/ConnectionHub.kt"
-ANDROID_RELAY = "android/app/src/main/java/com/shazan/airbridge/connection/transport/Relay.kt"
+MAC_SESSION = "macOS/Nexo/Net/Session.swift"
+MAC_PEERS = "macOS/Nexo/Net/PeerManager.swift"
+ANDROID_HUB = "android/app/src/main/java/com/shazan/nexo/connection/ConnectionHub.kt"
+ANDROID_RELAY = "android/app/src/main/java/com/shazan/nexo/connection/transport/Relay.kt"
 
 EDITS = [
     # macOS: route the message
@@ -45,7 +45,7 @@ EDITS = [
      """        when {
             t == "clip" -> ClipboardSync.onRemote(s, m)""",
      """        when {
-            t == "relay_info" -> com.shazan.airbridge.connection.transport.Relay.adopt(app, m)
+            t == "relay_info" -> com.maks.nexo.connection.transport.Relay.adopt(app, m)
             t == "clip" -> ClipboardSync.onRemote(s, m)"""),
 
     # Android: send it once the session is ready
@@ -55,7 +55,7 @@ EDITS = [
      """    fun onReady(s: Session) {
         val id = s.peerId ?: return
         // Our own server, so a device paired straight over the network (no QR code) learns it as well.
-        com.shazan.airbridge.connection.transport.Relay.announcement(app)?.let { s.send(it) }"""),
+        com.maks.nexo.connection.transport.Relay.announcement(app)?.let { s.send(it) }"""),
 
     # Android: adopt / announce
     (ANDROID_RELAY,

@@ -16,7 +16,7 @@ fn token_path() -> PathBuf {
         .filter(|v| !v.is_empty())
         .map(PathBuf::from)
         .unwrap_or_else(|| PathBuf::from(std::env::var_os("HOME").unwrap_or_default()).join(".config"))
-        .join("airbridge/screencast.token")
+        .join("nexo/screencast.token")
 }
 
 #[derive(Default)]
@@ -67,7 +67,7 @@ impl PortalCapture {
                             s.lock().unwrap().size = size;
                             let _ = ready.send(Ok(()));
                             if let Err(e) = run_stream(fd, node, s, stopped) {
-                                eprintln!("airbridge: PipeWire stream ended: {e}");
+                                eprintln!("nexo: PipeWire stream ended: {e}");
                             }
                         }
                         Err(e) => {
@@ -76,7 +76,7 @@ impl PortalCapture {
                     }
                     // Nobody mirrors this computer any more: the desktop stops sharing the screen.
                     let _ = session.close().await;
-                    eprintln!("airbridge: screen sharing ended");
+                    eprintln!("nexo: screen sharing ended");
                 });
             })
             .map_err(|e| e.to_string())?;
@@ -125,7 +125,7 @@ fn run_stream(fd: OwnedFd, node: u32, shared: Arc<Mutex<Shared>>, stop: pw::chan
     let core = context.connect_fd(fd, None)?;
     let stream = pw::stream::Stream::new(
         &core,
-        "airbridge-screen",
+        "nexo-screen",
         pw::properties::properties! {
             *pw::keys::MEDIA_TYPE => "Video",
             *pw::keys::MEDIA_CATEGORY => "Capture",
@@ -136,7 +136,7 @@ fn run_stream(fd: OwnedFd, node: u32, shared: Arc<Mutex<Shared>>, stop: pw::chan
         .add_local_listener_with_user_data(shared)
         .state_changed(move |_, shared, _, new| {
             if matches!(new, pw::stream::StreamState::Error(_) | pw::stream::StreamState::Unconnected) {
-                eprintln!("airbridge: the desktop ended screen sharing: {new:?}");
+                eprintln!("nexo: the desktop ended screen sharing: {new:?}");
                 shared.lock().unwrap().frame = None;
                 ended.quit();
             }
