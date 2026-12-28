@@ -46,6 +46,7 @@ nonisolated enum CableNet {
     }
 
     /// Runs a short tool (networksetup, route) and waits for it: they all answer at once.
+    @discardableResult
     static func run(_ path: String, _ args: [String]) -> (status: Int32, text: String) {
         let p = Process()
         p.executableURL = URL(fileURLWithPath: path)
@@ -107,6 +108,13 @@ nonisolated enum CableNet {
         return serviceList().first { $0.device == device }?.name
     }
 
+    /// Where the proxy goes: on the service this Mac goes out through, or - when there is no network at all - on
+    /// the one that can be brought up without a network behind it (see `carrierService`).
+    static func proxyServices() -> [String] {
+        if let active = activeService() { return [active] }
+        return services()
+    }
+
     /// macOS takes proxy settings only from a service that has an address, and with no Wi-Fi in reach there is
     /// none. This Mac's Thunderbolt Bridge is up even with nothing plugged into it, so it gets an address for the
     /// time the cable is in use; on a machine without one, a service for the cable is made.
@@ -129,6 +137,7 @@ nonisolated enum CableNet {
     /// HTTP and HTTPS proxies, not SOCKS: in a SOCKS request the Mac has to look the host name up itself, and over
     /// a cable with no network of its own there is nobody to ask (that was "no internet" with a working tunnel). An
     /// HTTP proxy gets the name inside the request and the phone resolves it.
+    @discardableResult
     static func setProxy(_ service: String, on: Bool) -> Answer {
         if on {
             run("/usr/sbin/networksetup", ["-setwebproxy", service, "127.0.0.1", String(port)])
