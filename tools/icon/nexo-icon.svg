@@ -1,21 +1,42 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
-  <!-- Nexo icon, variant knot: two dots (green, blue) joined by one line whose colour travels between them.
-       The gradient starts at the edge of one dot and ends at the edge of the other - the visible stretch.
-       Numbers match tools/icon/make_icons.py -->
+  <!-- Nexo Astra: three bright stars joined by neon beams (an A). Numbers match tools/icon/make_icons.py -->
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#1B1F2A"/>
-      <stop offset="1" stop-color="#090A0E"/>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0B121E"/>
+      <stop offset="1" stop-color="#04060A"/>
     </linearGradient>
-    <linearGradient id="link" x1="424" y1="605" x2="600" y2="419" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#3EE7C8"/>
-      <stop offset="0.5" stop-color="#36C1E3"/>
-      <stop offset="1" stop-color="#2E9BFF"/>
+    <linearGradient id="beamL" x1="276" y1="737" x2="512" y2="276" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5FF3FF"/>
+      <stop offset="1" stop-color="#3E8BFF"/>
     </linearGradient>
+    <linearGradient id="beamR" x1="512" y1="276" x2="748" y2="737" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5FF3FF"/>
+      <stop offset="1" stop-color="#3E8BFF"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
   </defs>
 
-  <rect x="0" y="0" width="1024" height="1024" rx="230" fill="url(#bg)"/>
-  <line x1="343" y1="691" x2="681" y2="333" stroke="url(#link)" stroke-width="70" stroke-linecap="butt"/>
-  <circle cx="343" cy="691" r="118" fill="#3EE7C8"/>
-  <circle cx="681" cy="333" r="118" fill="#2E9BFF"/>
+  <rect x="0" y="0" width="1024" height="1024" rx="230" fill="url(#sky)"/>
+
+  <!-- the two beams, first the halo then the hot core -->
+  <g filter="url(#glow)" opacity="0.75">
+    <line x1="276" y1="737" x2="512" y2="276" stroke="#5FF3FF" stroke-width="54" stroke-linecap="round"/>
+    <line x1="512" y1="276" x2="748" y2="737" stroke="#3E8BFF" stroke-width="54" stroke-linecap="round"/>
+  </g>
+  <line x1="276" y1="737" x2="512" y2="276" stroke="url(#beamL)" stroke-width="23" stroke-linecap="round"/>
+  <line x1="512" y1="276" x2="748" y2="737" stroke="url(#beamR)" stroke-width="23" stroke-linecap="round"/>
+
+  <!-- three four-pointed stars -->
+  <g fill="#FFFFFF" filter="url(#glow)" opacity="0.8">
+    <path transform="translate(276 737)" d="M0 -108 Q19 -19 108 0 Q19 19 0 108 Q-19 19 -108 0 Q-19 -19 0 -108Z"/>
+    <path transform="translate(748 737) scale(0.86)" d="M0 -108 Q19 -19 108 0 Q19 19 0 108 Q-19 19 -108 0 Q-19 -19 0 -108Z"/>
+    <path transform="translate(512 276) scale(1.19)" d="M0 -108 Q19 -19 108 0 Q19 19 0 108 Q-19 19 -108 0 Q-19 -19 0 -108Z"/>
+  </g>
+  <g fill="#FFFFFF">
+    <path transform="translate(276 737)" d="M0 -108 Q19 -19 108 0 Q19 19 0 108 Q-19 19 -108 0 Q-19 -19 0 -108Z"/>
+    <path transform="translate(748 737) scale(0.86)" d="M0 -108 Q19 -19 108 0 Q19 19 0 108 Q-19 19 -108 0 Q-19 -19 0 -108Z"/>
+    <path transform="translate(512 276) scale(1.19)" d="M0 -108 Q19 -19 108 0 Q19 19 0 108 Q-19 19 -108 0 Q-19 -19 0 -108Z"/>
+  </g>
 </svg>
