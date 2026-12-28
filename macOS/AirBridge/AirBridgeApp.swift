@@ -636,7 +636,7 @@ struct ExpandRowStyle: ButtonStyle {
             .padding(.vertical, 5)
             .contentShape(Rectangle())
             .background(RoundedRectangle(cornerRadius: 6)
-                .fill(Color.primary.opacity(highlight ? (configuration.isPressed ? 0.14 : (hovering ? 0.08 : 0)) : 0)))
+                .fill(Theme.accent.opacity(highlight ? (configuration.isPressed ? 0.26 : (hovering ? 0.14 : 0)) : 0)))
             .onHover { h in
                 if reduceMotion { hovering = h } else { withAnimation(Theme.motion) { hovering = h } }
             }
