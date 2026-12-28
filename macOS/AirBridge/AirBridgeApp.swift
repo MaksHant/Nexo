@@ -668,8 +668,8 @@ struct SectionHeader: View {
     var body: some View {
         Text(title.uppercased())
             .font(.caption2.weight(.semibold))
-            .foregroundStyle(.secondary)
-            .tracking(0.6)
+            .foregroundStyle(Theme.accent)
+            .tracking(0.8)
             .accessibilityAddTraits(.isHeader)
     }
 }
