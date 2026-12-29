@@ -403,6 +403,11 @@ class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCenterDele
             }
             // nexo://debug/airweb_stop - closes AirWeb.
             if url.path == "/airweb_stop" { AirWebWindow.shared.stop() }
+            // nexo://debug/usb_dump?out=/tmp/usb.txt - every USB interface this Mac sees, with its pipes
+            // (stage 1 of the cable internet: find the phone's RNDIS interface).
+            if url.path == "/usb_dump", let out = q.first(where: { $0.name == "out" })?.value {
+                try? CableUSB.dump().write(toFile: out, atomically: true, encoding: .utf8)
+            }
             // nexo://debug/pro_setup?to=ID - the Pro Mirroring setup window.
             if url.path == "/pro_setup", let peer { ProMirrorSetupWindow.shared.show(peerId: peer.id, name: peer.name) }
             // nexo://debug/phone_route?dev=speaker - the Audio menu's pick of one of the phone's routes.
